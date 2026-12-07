@@ -1,0 +1,86 @@
+{
+  "id": "mcp-github-official",
+  "title": "GitHub Official MCP Server",
+  "titleAr": "خادم GitHub MCP الرسمي",
+  "description": "Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.",
+  "kind": "mcp",
+  "category": "Developer Tools",
+  "region": "global",
+  "tags": [
+    "mcp",
+    "github",
+    "git",
+    "pr"
+  ],
+  "owner": "github",
+  "repo": "github-mcp-server",
+  "repoUrl": "https://github.com/github/github-mcp-server",
+  "license": "MIT",
+  "githubStars": 29400,
+  "installCmd": "npx skilltrust install mcp-github-official",
+  "auditDepth": "deep-source",
+  "featured": true,
+  "trust": {
+    "score": 98,
+    "grade": "A",
+    "stars": 5,
+    "verified": true,
+    "quarantined": false,
+    "sha256": "61e62f6807f78ed584b3f41abbf69b2c8f0e56d794a1beab5a7f2945be918eed",
+    "summary": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "pillars": {
+      "provenance": {
+        "score": 30,
+        "max": 30,
+        "notes": [
+          "Open & human-auditable source",
+          "Verified publisher (github)",
+          "Declared license: MIT",
+          "High community adoption (29,400★)"
+        ]
+      },
+      "integrity": {
+        "score": 25,
+        "max": 25,
+        "notes": [
+          "SHA-256 pinned (61e62f6807f7…)",
+          "Valid structured manifest metadata",
+          "Deterministic content digest"
+        ]
+      },
+      "security": {
+        "score": 35,
+        "max": 35,
+        "notes": [
+          "Zero dangerous patterns across all static rules"
+        ]
+      },
+      "permissions": {
+        "score": 8,
+        "max": 10,
+        "notes": [
+          "Standard MCP tool boundary"
+        ]
+      }
+    }
+  },
+  "shard": "9",
+  "path": "mcp.json",
+  "fetchMode": "verified-core",
+  "compatibleAgents": [
+    "Antigravity (agy)",
+    "Claude Code",
+    "Cursor",
+    "VS Code"
+  ],
+  "findings": [],
+  "contentRedacted": false,
+  "contentPreview": "{\n  \"name\": \"github-mcp-server\",\n  \"description\": \"Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
+  "scannedAt": "2026-12-07T21:46:07.699Z"
+}

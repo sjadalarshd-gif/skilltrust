@@ -1,0 +1,87 @@
+{
+  "id": "cloudflare-workers-edge",
+  "title": "Cloudflare Workers & Pages Edge",
+  "titleAr": "تطوير Cloudflare Workers و Pages",
+  "description": "Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers.",
+  "kind": "skill",
+  "category": "Cloud & DevOps",
+  "region": "global",
+  "tags": [
+    "cloudflare",
+    "workers",
+    "edge",
+    "pages"
+  ],
+  "owner": "cloudflare",
+  "repo": "skills",
+  "repoUrl": "https://github.com/cloudflare/skills",
+  "license": "Apache-2.0",
+  "githubStars": 9600,
+  "installCmd": "npx skilltrust install cloudflare-workers-edge",
+  "auditDepth": "deep-source",
+  "featured": true,
+  "trust": {
+    "score": 100,
+    "grade": "A",
+    "stars": 5,
+    "verified": true,
+    "quarantined": false,
+    "sha256": "c8b33d6702a0a8d3c72b5968042959758af028668cef17c7f5808b4884efbec3",
+    "summary": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "pillars": {
+      "provenance": {
+        "score": 30,
+        "max": 30,
+        "notes": [
+          "Open & human-auditable source",
+          "Verified publisher (cloudflare)",
+          "Declared license: Apache-2.0",
+          "High community adoption (9,600★)"
+        ]
+      },
+      "integrity": {
+        "score": 25,
+        "max": 25,
+        "notes": [
+          "SHA-256 pinned (c8b33d6702a0…)",
+          "Valid YAML frontmatter block",
+          "Spec-valid skill name: cloudflare-workers",
+          "Clear progressive-disclosure description"
+        ]
+      },
+      "security": {
+        "score": 35,
+        "max": 35,
+        "notes": [
+          "Zero dangerous patterns across all static rules"
+        ]
+      },
+      "permissions": {
+        "score": 10,
+        "max": 10,
+        "notes": [
+          "Scoped allowed-tools (Read, Write, Edit, Glob)"
+        ]
+      }
+    }
+  },
+  "shard": "a",
+  "path": "skills/workers/SKILL.md",
+  "fetchMode": "verified-core",
+  "compatibleAgents": [
+    "Antigravity (agy)",
+    "Claude Code",
+    "Cursor",
+    "Codex CLI"
+  ],
+  "findings": [],
+  "contentRedacted": false,
+  "contentPreview": "---\nname: cloudflare-workers\ndescription: Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers.\nlicense: Apache-2.0\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: cloudflare\n  version: \"1.5.0\"\n---\n\n# Cloudflare Edge Development\nUse Web Standards APIs and configure _headers with strict CSP and X-Content-Type-Options for static Pages deployments.\n",
+  "scannedAt": "2026-12-07T21:46:07.698Z"
+}

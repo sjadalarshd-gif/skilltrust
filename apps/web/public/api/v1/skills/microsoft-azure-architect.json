@@ -1,0 +1,87 @@
+{
+  "id": "microsoft-azure-architect",
+  "title": "Azure & TypeScript SDK Grounding",
+  "titleAr": "هندسة Azure و TypeScript SDK",
+  "description": "Ground coding agents on current Azure SDK for JavaScript/TypeScript patterns, DefaultAzureCredential auth, and typed infrastructure templates.",
+  "kind": "skill",
+  "category": "Cloud & DevOps",
+  "region": "global",
+  "tags": [
+    "azure",
+    "typescript",
+    "cloud",
+    "official"
+  ],
+  "owner": "microsoft",
+  "repo": "skills",
+  "repoUrl": "https://github.com/microsoft/skills",
+  "license": "MIT",
+  "githubStars": 11400,
+  "installCmd": "npx skilltrust install microsoft-azure-architect",
+  "auditDepth": "deep-source",
+  "featured": true,
+  "trust": {
+    "score": 100,
+    "grade": "A",
+    "stars": 5,
+    "verified": true,
+    "quarantined": false,
+    "sha256": "8e3a272e1dc3817d044aae0e1fb34359a08983dd5ee9bb0d6a7bab9e572ce1fc",
+    "summary": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "pillars": {
+      "provenance": {
+        "score": 30,
+        "max": 30,
+        "notes": [
+          "Open & human-auditable source",
+          "Verified publisher (microsoft)",
+          "Declared license: MIT",
+          "High community adoption (11,400★)"
+        ]
+      },
+      "integrity": {
+        "score": 25,
+        "max": 25,
+        "notes": [
+          "SHA-256 pinned (8e3a272e1dc3…)",
+          "Valid YAML frontmatter block",
+          "Spec-valid skill name: azure-typescript",
+          "Clear progressive-disclosure description"
+        ]
+      },
+      "security": {
+        "score": 35,
+        "max": 35,
+        "notes": [
+          "Zero dangerous patterns across all static rules"
+        ]
+      },
+      "permissions": {
+        "score": 10,
+        "max": 10,
+        "notes": [
+          "Scoped allowed-tools (Read, Glob, Grep, Edit)"
+        ]
+      }
+    }
+  },
+  "shard": "j",
+  "path": "skills/azure-typescript/SKILL.md",
+  "fetchMode": "verified-core",
+  "compatibleAgents": [
+    "Antigravity (agy)",
+    "GitHub Copilot",
+    "Claude Code",
+    "Cursor"
+  ],
+  "findings": [],
+  "contentRedacted": false,
+  "contentPreview": "---\nname: azure-typescript\ndescription: Ground coding agents on current Azure SDK for JavaScript/TypeScript patterns, DefaultAzureCredential auth, and typed infrastructure templates.\nlicense: MIT\nallowed-tools: Read Glob Grep Edit\nmetadata:\n  author: microsoft\n  version: \"1.1.0\"\n---\n\n# Azure TypeScript Grounding\nAlways use DefaultAzureCredential instead of hardcoded connection strings. Pin SDK major versions and handle transient errors cleanly.\n",
+  "scannedAt": "2026-12-07T21:46:07.698Z"
+}

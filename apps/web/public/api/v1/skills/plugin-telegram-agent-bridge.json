@@ -1,0 +1,85 @@
+{
+  "id": "plugin-telegram-agent-bridge",
+  "title": "Telegram Commerce & Bot Automation Plugin",
+  "titleAr": "إضافة أتمتة بوتات تليجرام والمجتمعات",
+  "description": "Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows.",
+  "kind": "plugin",
+  "category": "MENA & Arabic",
+  "region": "mena",
+  "tags": [
+    "telegram",
+    "bot",
+    "automation",
+    "mena"
+  ],
+  "owner": "skilltrust-mena",
+  "repo": "telegram-commerce-plugin",
+  "repoUrl": "https://github.com/skilltrust-mena/telegram-commerce-plugin",
+  "license": "MIT",
+  "githubStars": 195,
+  "installCmd": "npx skilltrust install plugin-telegram-agent-bridge",
+  "auditDepth": "deep-source",
+  "featured": true,
+  "trust": {
+    "score": 88,
+    "grade": "B",
+    "stars": 4.5,
+    "verified": false,
+    "quarantined": false,
+    "sha256": "0573bcd865557a55b917032d64a199283d70c9dbdbb5fe90367f0e265b16c8b3",
+    "summary": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "pillars": {
+      "provenance": {
+        "score": 22,
+        "max": 30,
+        "notes": [
+          "Open & human-auditable source",
+          "Public repository (skilltrust-mena/telegram-commerce-plugin)",
+          "Declared license: MIT",
+          "Active community adoption (195★)"
+        ]
+      },
+      "integrity": {
+        "score": 25,
+        "max": 25,
+        "notes": [
+          "SHA-256 pinned (0573bcd86555…)",
+          "Valid structured manifest metadata",
+          "Deterministic content digest"
+        ]
+      },
+      "security": {
+        "score": 35,
+        "max": 35,
+        "notes": [
+          "Zero dangerous patterns across all static rules"
+        ]
+      },
+      "permissions": {
+        "score": 6,
+        "max": 10,
+        "notes": [
+          "Standard workspace permission inheritance"
+        ]
+      }
+    }
+  },
+  "shard": "w",
+  "path": "plugin.json",
+  "fetchMode": "verified-core",
+  "compatibleAgents": [
+    "Antigravity (agy)",
+    "Claude Code",
+    "Cursor"
+  ],
+  "findings": [],
+  "contentRedacted": false,
+  "contentPreview": "{\n  \"name\": \"telegram-commerce-plugin\",\n  \"description\": \"Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows.\",\n  \"license\": \"MIT\",\n  \"version\": \"1.1.0\",\n  \"capabilities\": [\n    \"skills\",\n    \"hooks\"\n  ]\n}",
+  "scannedAt": "2026-12-07T21:46:07.702Z"
+}

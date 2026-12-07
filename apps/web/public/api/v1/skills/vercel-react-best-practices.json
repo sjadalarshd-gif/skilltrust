@@ -1,0 +1,87 @@
+{
+  "id": "vercel-react-best-practices",
+  "title": "React & Next.js Performance Patterns",
+  "titleAr": "أفضل ممارسات أداء React و Next.js",
+  "description": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring ",
+  "kind": "skill",
+  "category": "Frontend",
+  "region": "global",
+  "tags": [
+    "react",
+    "nextjs",
+    "performance",
+    "vercel"
+  ],
+  "owner": "vercel-labs",
+  "repo": "agent-skills",
+  "repoUrl": "https://github.com/vercel-labs/agent-skills",
+  "license": "MIT",
+  "githubStars": 18200,
+  "installCmd": "npx skilltrust install vercel-react-best-practices",
+  "auditDepth": "deep-source",
+  "featured": true,
+  "trust": {
+    "score": 96,
+    "grade": "A",
+    "stars": 5,
+    "verified": true,
+    "quarantined": false,
+    "sha256": "71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355",
+    "summary": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "pillars": {
+      "provenance": {
+        "score": 30,
+        "max": 30,
+        "notes": [
+          "Open & human-auditable source",
+          "Verified publisher (vercel-labs)",
+          "Declared license: MIT",
+          "High community adoption (18,200★)"
+        ]
+      },
+      "integrity": {
+        "score": 25,
+        "max": 25,
+        "notes": [
+          "SHA-256 pinned (71ed7794962f…)",
+          "Valid YAML frontmatter block",
+          "Spec-valid skill name: vercel-react-best-practices",
+          "Clear progressive-disclosure description"
+        ]
+      },
+      "security": {
+        "score": 35,
+        "max": 35,
+        "notes": [
+          "Zero dangerous patterns across all static rules"
+        ]
+      },
+      "permissions": {
+        "score": 6,
+        "max": 10,
+        "notes": [
+          "Standard workspace permission inheritance"
+        ]
+      }
+    }
+  },
+  "shard": "i",
+  "path": "skills/react-best-practices/SKILL.md",
+  "fetchMode": "live-github",
+  "compatibleAgents": [
+    "Antigravity (agy)",
+    "Claude Code",
+    "Cursor",
+    "Codex CLI"
+  ],
+  "findings": [],
+  "contentRedacted": false,
+  "contentPreview": "---\nname: vercel-react-best-practices\ndescription: React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.\nlicense: MIT\nmetadata:\n  author: vercel\n  version: \"1.0.0\"\n---\n\n# Vercel React Best Practices\n\nComprehensive performance optimization guide for React and Next.js applications, maintained by Vercel. Contains 70 rules across 8 categories, prioritized by impact to guide automated refactoring and code generation.\n\n## When to Apply\n\nReference these guidelines when:\n- Writing new React components or Next.js pages\n- Implementing data fetching (client or server-side)\n- Reviewing code for performance issues\n- Refactoring existing React/Next.js code\n- Optimizing bundle size or load times\n\n## Rule Categories by Priority\n\n| Priority | Category | Impact | Prefix |\n|----------|----------|--------|--------|\n| 1 | Eliminating Waterfalls | CRITICAL | `async-` |\n| 2 | Bundle Size Optimization | CRITICAL | `bundle-` |\n| 3 | Server-Side Performance | HIGH | `server-` |\n| 4 | Client-Side Data Fetching | MEDIUM-HIGH | `client-` |\n| 5 | Re-render Optimization | MEDIUM | `rerender-` |\n| 6 | Rendering Performance | MEDIUM | `rendering-` |\n| 7 | JavaScript Performance | LOW-MEDIUM | `js-` |\n| 8 | Advanced Patterns | LOW | `advanced-` |\n\n## Quick Reference\n\n### 1. Eliminating Waterfalls (CRITICAL)\n\n- `async-cheap-condition-before-await` - Check cheap sync conditions before awaiting flags or remote values\n- `async-defer-await` - Move await into branches where actually used\n- `async-parallel` - Use Promise.all() for independent operations\n- `async-dependencies` - Use better-all for partial dependencies\n- `async-api-routes` - Start promises early, await late in API routes\n- `async-suspense-boundaries` - Use Suspense to stream content\n\n### 2. Bundle Size Optimization (CRITICAL)\n\n- `bundle-barrel-imports` - Import directly, avoid barrel files\n- `bundle-analyzable-paths` - Prefer statically analyzable import and file-system paths to avoid broad bundles and traces\n- `bundle-dynamic-imports` - Use next/dynamic for heavy components\n- `bundle-defer-third-party` - Load analytics/logging after hydration\n- `bundle-conditional` - Load modules only when feature is activated\n- `bundle-preload` - Preload on hover/focus for perceived speed\n\n### 3. Server-Side Performance (HIGH)\n\n- `server-auth-actions` - Authenticate server actions like API routes\n- `server-cache-react` - Use React.cache() for per-request deduplication\n- `server-cache-lru` - Use LRU cache for cross-request caching\n- `server-dedup-props` - Avoid duplicate serialization in RSC props\n- `server-hoist-static-io` - Hoist static I/O (fonts, logos) to module level\n- `server-no-shared-module-state` - Avoid module-level mutable request state in RSC/SSR\n- `server-serialization` - Minimize data passed to client components\n- `server-parallel-fetching` - Restructure components to parallelize fetches\n- `server-parallel-nested-fetching` - Chain nested fetches per item in Promise.all\n- `server-after-nonblocking` - Use after() for non-blocking operations\n\n### 4. Client-Side Data Fetching (MEDIUM-HIGH)\n\n- `client-swr-dedup` - Use SWR for automatic request deduplication\n- `client-event-listeners` - Deduplicate global event listeners\n- `client-passive-event-listeners` - Use passive listeners for scroll\n- `client-localstorage-schema` - Version and minimize localStorage data\n\n### 5. Re-render Optimization (MEDIUM)\n\n- `rerender-defer-reads` - Don't subscribe to state only used in callbacks\n- `rerender-memo` - Extract expensive work into memoized components\n- `rerender-memo-with-default-value` - Hoist default non-primitive props\n- `rerender-dependencies` - Use primitive dependencies in effects\n- `rerender-derived-state` - Subscribe to derived booleans, no",
+  "scannedAt": "2026-12-07T21:46:07.697Z"
+}

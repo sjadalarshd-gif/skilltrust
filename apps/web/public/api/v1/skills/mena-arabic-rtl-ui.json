@@ -1,0 +1,87 @@
+{
+  "id": "mena-arabic-rtl-ui",
+  "title": "Arabic RTL & Bilingual Design System",
+  "titleAr": "تصميم واجهات عربية RTL وثنائية اللغة",
+  "description": "Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation, and s",
+  "kind": "skill",
+  "category": "MENA & Arabic",
+  "region": "mena",
+  "tags": [
+    "arabic",
+    "rtl",
+    "i18n",
+    "tailwind"
+  ],
+  "owner": "skilltrust-mena",
+  "repo": "arabic-agent-skills",
+  "repoUrl": "https://github.com/skilltrust-mena/arabic-agent-skills",
+  "license": "MIT",
+  "githubStars": 420,
+  "installCmd": "npx skilltrust install mena-arabic-rtl-ui",
+  "auditDepth": "deep-source",
+  "featured": true,
+  "trust": {
+    "score": 92,
+    "grade": "A",
+    "stars": 4.5,
+    "verified": false,
+    "quarantined": false,
+    "sha256": "9e882b6828394cf5002baece5b0fe75464b043531c91e392781f534c81cdbb19",
+    "summary": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "pillars": {
+      "provenance": {
+        "score": 22,
+        "max": 30,
+        "notes": [
+          "Open & human-auditable source",
+          "Public repository (skilltrust-mena/arabic-agent-skills)",
+          "Declared license: MIT",
+          "Active community adoption (420★)"
+        ]
+      },
+      "integrity": {
+        "score": 25,
+        "max": 25,
+        "notes": [
+          "SHA-256 pinned (9e882b682839…)",
+          "Valid YAML frontmatter block",
+          "Spec-valid skill name: arabic-rtl-ui",
+          "Clear progressive-disclosure description"
+        ]
+      },
+      "security": {
+        "score": 35,
+        "max": 35,
+        "notes": [
+          "Zero dangerous patterns across all static rules"
+        ]
+      },
+      "permissions": {
+        "score": 10,
+        "max": 10,
+        "notes": [
+          "Scoped allowed-tools (Read, Write, Edit, Glob)"
+        ]
+      }
+    }
+  },
+  "shard": "b",
+  "path": "skills/arabic-rtl-ui/SKILL.md",
+  "fetchMode": "verified-core",
+  "compatibleAgents": [
+    "Antigravity (agy)",
+    "Claude Code",
+    "Cursor",
+    "Codex CLI"
+  ],
+  "findings": [],
+  "contentRedacted": false,
+  "contentPreview": "---\nname: arabic-rtl-ui\ndescription: Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation, and seamless RTL/LTR switching.\nlicense: MIT\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: skilltrust-mena\n  version: \"1.1.0\"\n---\n\n# Arabic RTL & Bilingual UI Craft\n1. Always use CSS logical properties (inline-start, inline-end, ps-*, pe-*).\n2. Wrap code blocks, CLI commands, and SHA-256 hashes in dir=\"ltr\".\n",
+  "scannedAt": "2026-12-07T21:46:07.701Z"
+}

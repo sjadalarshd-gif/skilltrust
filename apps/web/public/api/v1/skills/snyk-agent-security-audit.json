@@ -1,0 +1,87 @@
+{
+  "id": "snyk-agent-security-audit",
+  "title": "Agentic Code & Dependency Audit",
+  "titleAr": "تدقيق أمان الكود والاعتماديات للوكلاء",
+  "description": "Perform OWASP Top 10 static code review, secret scanning, and dependency vulnerability triage on repositories before merging pull requests.",
+  "kind": "skill",
+  "category": "Security",
+  "region": "global",
+  "tags": [
+    "security",
+    "sast",
+    "audit",
+    "owasp"
+  ],
+  "owner": "snyk",
+  "repo": "agent-skills",
+  "repoUrl": "https://github.com/snyk/agent-skills",
+  "license": "Apache-2.0",
+  "githubStars": 7400,
+  "installCmd": "npx skilltrust install snyk-agent-security-audit",
+  "auditDepth": "deep-source",
+  "featured": true,
+  "trust": {
+    "score": 100,
+    "grade": "A",
+    "stars": 5,
+    "verified": true,
+    "quarantined": false,
+    "sha256": "4a9bf15d2596f579792f83a9ca1b434efeb8df212b8ed17632682d740593fe7d",
+    "summary": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "pillars": {
+      "provenance": {
+        "score": 30,
+        "max": 30,
+        "notes": [
+          "Open & human-auditable source",
+          "Verified publisher (snyk)",
+          "Declared license: Apache-2.0",
+          "High community adoption (7,400★)"
+        ]
+      },
+      "integrity": {
+        "score": 25,
+        "max": 25,
+        "notes": [
+          "SHA-256 pinned (4a9bf15d2596…)",
+          "Valid YAML frontmatter block",
+          "Spec-valid skill name: security-audit",
+          "Clear progressive-disclosure description"
+        ]
+      },
+      "security": {
+        "score": 35,
+        "max": 35,
+        "notes": [
+          "Zero dangerous patterns across all static rules"
+        ]
+      },
+      "permissions": {
+        "score": 10,
+        "max": 10,
+        "notes": [
+          "Scoped allowed-tools (Read, Glob, Grep)"
+        ]
+      }
+    }
+  },
+  "shard": "z",
+  "path": "skills/security-audit/SKILL.md",
+  "fetchMode": "verified-core",
+  "compatibleAgents": [
+    "Antigravity (agy)",
+    "Claude Code",
+    "Cursor",
+    "Codex CLI"
+  ],
+  "findings": [],
+  "contentRedacted": false,
+  "contentPreview": "---\nname: security-audit\ndescription: Perform OWASP Top 10 static code review, secret scanning, and dependency vulnerability triage on repositories before merging pull requests.\nlicense: Apache-2.0\nallowed-tools: Read Glob Grep\nmetadata:\n  author: snyk\n  version: \"2.0.1\"\n---\n\n# Security Audit Workflow\nScan for hardcoded credentials, SQL string interpolation, and unsafe deserialization; report file path, line number, and minimal safe patch.\n",
+  "scannedAt": "2026-12-07T21:46:07.699Z"
+}

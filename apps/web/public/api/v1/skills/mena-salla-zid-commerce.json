@@ -1,0 +1,86 @@
+{
+  "id": "mena-salla-zid-commerce",
+  "title": "Salla & Zid E-Commerce Webhook Guide",
+  "titleAr": "تكامل متاجر سلة وزد والـ Webhooks",
+  "description": "Build HMAC-verified webhook handlers, inventory sync workers, and order status automations for Saudi Salla and Zid e-commerce storefronts.",
+  "kind": "skill",
+  "category": "MENA & Arabic",
+  "region": "mena",
+  "tags": [
+    "salla",
+    "zid",
+    "ecommerce",
+    "saudi"
+  ],
+  "owner": "skilltrust-mena",
+  "repo": "arabic-agent-skills",
+  "repoUrl": "https://github.com/skilltrust-mena/arabic-agent-skills",
+  "license": "MIT",
+  "githubStars": 310,
+  "installCmd": "npx skilltrust install mena-salla-zid-commerce",
+  "auditDepth": "deep-source",
+  "featured": true,
+  "trust": {
+    "score": 92,
+    "grade": "A",
+    "stars": 4.5,
+    "verified": false,
+    "quarantined": false,
+    "sha256": "7a04464afa4ab17f36f09e0f3cc84b1c9f44383b92d8b1d202ef03e7f72af544",
+    "summary": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "pillars": {
+      "provenance": {
+        "score": 22,
+        "max": 30,
+        "notes": [
+          "Open & human-auditable source",
+          "Public repository (skilltrust-mena/arabic-agent-skills)",
+          "Declared license: MIT",
+          "Active community adoption (310★)"
+        ]
+      },
+      "integrity": {
+        "score": 25,
+        "max": 25,
+        "notes": [
+          "SHA-256 pinned (7a04464afa4a…)",
+          "Valid YAML frontmatter block",
+          "Spec-valid skill name: salla-zid-commerce",
+          "Clear progressive-disclosure description"
+        ]
+      },
+      "security": {
+        "score": 35,
+        "max": 35,
+        "notes": [
+          "Zero dangerous patterns across all static rules"
+        ]
+      },
+      "permissions": {
+        "score": 10,
+        "max": 10,
+        "notes": [
+          "Scoped allowed-tools (Read, Write, Edit, Glob)"
+        ]
+      }
+    }
+  },
+  "shard": "u",
+  "path": "skills/salla-zid-commerce/SKILL.md",
+  "fetchMode": "verified-core",
+  "compatibleAgents": [
+    "Antigravity (agy)",
+    "Claude Code",
+    "Cursor"
+  ],
+  "findings": [],
+  "contentRedacted": false,
+  "contentPreview": "---\nname: salla-zid-commerce\ndescription: Build HMAC-verified webhook handlers, inventory sync workers, and order status automations for Saudi Salla and Zid e-commerce storefronts.\nlicense: MIT\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: skilltrust-mena\n  version: \"1.0.2\"\n---\n\n# Salla & Zid Commerce Integration\nVerify webhook HMAC signatures using constant-time comparison and enforce idempotency keys on order events.\n",
+  "scannedAt": "2026-12-07T21:46:07.701Z"
+}

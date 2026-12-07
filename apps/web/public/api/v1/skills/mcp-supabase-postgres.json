@@ -1,0 +1,85 @@
+{
+  "id": "mcp-supabase-postgres",
+  "title": "Supabase & PostgreSQL MCP Server",
+  "titleAr": "خادم Supabase و PostgreSQL MCP",
+  "description": "Inspect PostgreSQL schemas, generate migrations, review RLS policies, and query Supabase projects with read-only safety modes.",
+  "kind": "mcp",
+  "category": "Databases",
+  "region": "global",
+  "tags": [
+    "mcp",
+    "supabase",
+    "postgres",
+    "sql"
+  ],
+  "owner": "supabase",
+  "repo": "mcp-server-supabase",
+  "repoUrl": "https://github.com/supabase-community/supabase-mcp",
+  "license": "Apache-2.0",
+  "githubStars": 8900,
+  "installCmd": "npx skilltrust install mcp-supabase-postgres",
+  "auditDepth": "deep-source",
+  "featured": true,
+  "trust": {
+    "score": 98,
+    "grade": "A",
+    "stars": 5,
+    "verified": true,
+    "quarantined": false,
+    "sha256": "60b74232245af3e8d170d7b9e925d8c8da6fef7c681da114528766b145b15d14",
+    "summary": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "pillars": {
+      "provenance": {
+        "score": 30,
+        "max": 30,
+        "notes": [
+          "Open & human-auditable source",
+          "Verified publisher (supabase)",
+          "Declared license: Apache-2.0",
+          "High community adoption (8,900★)"
+        ]
+      },
+      "integrity": {
+        "score": 25,
+        "max": 25,
+        "notes": [
+          "SHA-256 pinned (60b74232245a…)",
+          "Valid structured manifest metadata",
+          "Deterministic content digest"
+        ]
+      },
+      "security": {
+        "score": 35,
+        "max": 35,
+        "notes": [
+          "Zero dangerous patterns across all static rules"
+        ]
+      },
+      "permissions": {
+        "score": 8,
+        "max": 10,
+        "notes": [
+          "Standard MCP tool boundary"
+        ]
+      }
+    }
+  },
+  "shard": "c",
+  "path": "mcp.json",
+  "fetchMode": "verified-core",
+  "compatibleAgents": [
+    "Antigravity (agy)",
+    "Claude Code",
+    "Cursor"
+  ],
+  "findings": [],
+  "contentRedacted": false,
+  "contentPreview": "{\n  \"name\": \"supabase-mcp\",\n  \"description\": \"Inspect PostgreSQL schemas, generate migrations, review RLS policies, and query Supabase projects with read-only safety modes.\",\n  \"license\": \"Apache-2.0\",\n  \"transport\": \"stdio\"\n}",
+  "scannedAt": "2026-12-07T21:46:07.700Z"
+}

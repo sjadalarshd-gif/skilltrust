@@ -1,0 +1,21 @@
+{
+  "name": "@skilltrust/scanner",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-LLM deterministic security scanner and trust-score engine for SKILL.md, MCP servers, and AI agent plugins",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/scanner.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

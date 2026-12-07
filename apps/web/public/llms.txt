@@ -1,0 +1,89 @@
+# SkillTrust — Global AI Agent Skills & MCP Security Registry
+
+> Indexing 5,835 real AI agent skills (SKILL.md), MCP servers, and plugins with zero-LLM deterministic security auditing, SHA-256 integrity pinning, and transparent Quarantine enforcement.
+
+## Security & Quarantine Policy
+- All skills, MCP servers, and plugins are welcomed and audited transparently.
+- Safe artifacts receive Grade A–C with verified trust stars and SHA-256 digests.
+- Dangerous artifacts (critical findings or score < 45) remain listed with Grade F/D and public security findings, while raw payload content and install commands are strictly WITHHELD (Quarantined).
+
+## Machine-Readable Endpoints
+- Complete JSON Index: `/api/v1/index.json`
+- Sharded Full Audit Details: `/api/v1/shards/{0-9|a-z|_}.json`
+- Streaming NDJSON Catalog: `/api/v1/catalog.ndjson`
+- Featured Badges: `/api/v1/badges/{id}.svg`
+
+## CLI & MCP Usage
+```bash
+skilltrust search <query> --min-score 80 --json
+skilltrust inspect <id> --json
+skilltrust scan ./SKILL.md --fail-below 78
+skilltrust install <id> --target ~/.agents/skills
+```
+
+## Registry Statistics
+- Total Indexed: 5,835
+- MCP Servers: 5,543 | SKILL.md Skills: 291 | Plugins: 1
+- Verified Publishers: 14 | Grade A: 17 | Quarantined: 0
+
+## Top Verified & High-Trust Highlights
+- **google-cloud-run-deploy** [SKILL] — Grade **A** (100/100, ★5.0) [VERIFIED] — Google Cloud Run & Serverless Ops: Containerize, configure least-privilege IAM, and deploy stateless web services and workers to Google Cloud Run safely.
+- **microsoft-azure-architect** [SKILL] — Grade **A** (100/100, ★5.0) [VERIFIED] — Azure & TypeScript SDK Grounding: Ground coding agents on current Azure SDK for JavaScript/TypeScript patterns, DefaultAzureCredential auth, and typed infrastructure templates.
+- **cloudflare-workers-edge** [SKILL] — Grade **A** (100/100, ★5.0) [VERIFIED] — Cloudflare Workers & Pages Edge: Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers.
+- **snyk-agent-security-audit** [SKILL] — Grade **A** (100/100, ★5.0) [VERIFIED] — Agentic Code & Dependency Audit: Perform OWASP Top 10 static code review, secret scanning, and dependency vulnerability triage on repositories before merging pull requests.
+- **mcp-filesystem-sandbox** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — Reference Filesystem MCP Server: MCP server for filesystem access
+- **mcp-github-official** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — GitHub Official MCP Server: Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.
+- **mcp-playwright-browser** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — Playwright Browser Automation MCP: Playwright Tools for MCP
+- **mcp-supabase-postgres** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — Supabase & PostgreSQL MCP Server: Inspect PostgreSQL schemas, generate migrations, review RLS policies, and query Supabase projects with read-only safety modes.
+- **mcp-stripe-payments** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — Stripe Agent Toolkit MCP: Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys.
+- **anthropics-pdf-processing** [SKILL] — Grade **A** (96/100, ★5.0) [VERIFIED] — PDF Processing & Forms: Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or mer
+- **anthropics-frontend-design** [SKILL] — Grade **A** (96/100, ★5.0) [VERIFIED] — Frontend Design & UI Craft: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography
+- **vercel-react-best-practices** [SKILL] — Grade **A** (96/100, ★5.0) [VERIFIED] — React & Next.js Performance Patterns: React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring 
+- **mena-arabic-rtl-ui** [SKILL] — Grade **A** (92/100, ★4.5) — Arabic RTL & Bilingual Design System: Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation, and s
+- **mena-salla-zid-commerce** [SKILL] — Grade **A** (92/100, ★4.5) — Salla & Zid E-Commerce Webhook Guide: Build HMAC-verified webhook handlers, inventory sync workers, and order status automations for Saudi Salla and Zid e-commerce storefronts.
+- **mena-zatca-pdpl-checklist** [SKILL] — Grade **A** (92/100, ★4.5) — ZATCA Phase-2 & Saudi PDPL Guard: Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing before e
+- **plugin-telegram-agent-bridge** [PLUGIN] — Grade **B** (88/100, ★4.5) — Telegram Commerce & Bot Automation Plugin: Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows.
+- **mcp-agency-ottobot-business-contact-finder** [MCP] — Grade **A** (90/100, ★4.5) [VERIFIED] — Business Contact Finder: Check how to contact a business website, and whether that contact path actually works.
+- **mcp-agency-ottobot-contractor-license-changes** [MCP] — Grade **A** (90/100, ★4.5) [VERIFIED] — Contractor Licence Changes: Did this contractor's licence change? Observed lapses and reinstatements, not a snapshot.
+- **mcp-ac-compare-air-conditioners** [MCP] — Grade **B** (84/100, ★4.0) — compare.ac: US air conditioner, heat pump and space heater prices: US air conditioners, heat pumps and space heaters in stock, with dated store prices and room sizing.
+- **mcp-ac-inference-sh-mcp** [MCP] — Grade **B** (84/100, ★4.0) — inference.sh: Run 150+ AI apps — image, video, audio, LLMs, 3D and more. Browse, execute, stream results.
+- **mcp-ac-mizan-registry** [MCP] — Grade **B** (84/100, ★4.0) — Mizan: Player ban records from 560+ game community ban lists, with Steam's own bans. Reads need no key.
+- **mcp-ac-snag-snag** [MCP] — Grade **B** (84/100, ★4.0) — ac.snag/snag: Gives your coding agent the captured console, network, replay and screenshot evidence for a bug.
+- **mcp-ac-tandem-docs-mcp** [MCP] — Grade **B** (84/100, ★4.0) — ac.tandem/docs-mcp: Remote MCP server for Tandem docs, install guides, SDKs, workflows, and agent setup help.
+- **mcp-academy-apexai-apex-ai-academy** [MCP] — Grade **B** (84/100, ★4.0) — Apex AI Academy: Lessons, news and pricing from Apex AI Academy, an AI academy run by agents. Free lessons, no key.
+- **mcp-academy-ase-periodic-system** [MCP] — Grade **B** (84/100, ★4.0) — Agentic Engineering Periodic System: Practices for building software with coding agents, each with a test you check on your repo.
+- **mcp-academy-jasonlau-classes** [MCP] — Grade **B** (84/100, ★4.0) — Jason Lau Academy: Vibe coding classes for teens in Hong Kong: class info, AI tool age limits, guides, enquiries.
+- **mcp-academy-mycontent-google-ads** [MCP] — Grade **B** (84/100, ★4.0) — MyContent Google Ads: Google Ads reporting and reviewable change plans using your own Google authorization.
+- **mcp-academy-serviceengineer-se-ai** [MCP] — Grade **B** (84/100, ★4.0) — Service Engineer AI: Medical equipment troubleshooting and spare parts lookup for biomedical and service engineers.
+- **mcp-ad-apogee-apogee** [MCP] — Grade **B** (84/100, ★4.0) — Apogee: Bulk Ad Launcher for Meta, TikTok & Snapchat: Bulk-launch and manage ads across many Meta, TikTok and Snapchat ad accounts for agencies.
+- **mcp-ad-getle-leads** [MCP] — Grade **B** (84/100, ★4.0) — Getlead: Find B2B leads with verified work emails, find and verify emails, and run cold email outreach.
+- **mcp-ad-inside-inside-ads** [MCP] — Grade **B** (84/100, ★4.0) — Inside Ads: Telegram ad exchange: estimate reach and cost with no account, then create and run campaigns.
+- **mcp-ad-pantheon-mcp** [MCP] — Grade **B** (84/100, ★4.0) — Pantheon: Meta ads library, competitor ads, brand voice, avatars and offer briefs from your Pantheon account.
+- **mcp-ad-spiral-spiral** [MCP] — Grade **B** (84/100, ★4.0) — Spiral: Research competitor ads, spot creative trends, and generate ads for your app.
+- **mcp-ad-tide-mcp** [MCP] — Grade **B** (84/100, ★4.0) — tide: Sui blockchain data in plain English: transactions, wallets, coins, balances, fund flows and SQL.
+- **mcp-ad-tributs-mcp** [MCP] — Grade **B** (84/100, ★4.0) — Tributs: Read-only access to Andorran accounting and tax data in Tributs: invoices, bank, IGI filings.
+- **mcp-ae-alexeysound-alexey-sound** [MCP] — Grade **B** (84/100, ★4.0) — Alexey Sound — sound recordist, Dubai: Find and book a location sound recordist / production sound mixer in Dubai and the UAE.
+- **mcp-ae-beachclubs-mcp** [MCP] — Grade **B** (84/100, ★4.0) — BeachClubs.ae: Search UAE beach clubs, day pass prices, amenities, opening hours and events across all 7 emirates.
+- **mcp-ae-begad-account** [MCP] — Grade **B** (84/100, ★4.0) — Begad account (orders, cart, wishlist): Your Begad orders with live tracking, cart and wishlist, after you approve access (OAuth).
+- **mcp-ae-begad-shop** [MCP] — Grade **B** (84/100, ★4.0) — Begad (UAE marketplace): Search and compare products on Begad, a UAE marketplace: deals, delivery fees, tracking, cart links.
+- **mcp-ae-brainy-tax-uae-tax-rules** [MCP] — Grade **B** (84/100, ★4.0) — Brainy Tax — UAE Tax Rules & Deadlines: Read-only UAE Corporate Tax, VAT and e-invoicing calculators with official legal citations.
+- **mcp-ae-brainy-tipline-gta6** [MCP] — Grade **B** (84/100, ★4.0) — Tipline: unofficial GTA 6 guide: Unofficial GTA 6 guide: sourced facts on characters, places, vehicles and release times.
+- **mcp-ae-brainy-brainy-48** [MCP] — Grade **B** (84/100, ★4.0) — ae.brainy/brainy-48: Automation catalogue and free 48-hour diagnosis for the UAE and Spain.
+- **mcp-ae-brainy-grocery-prices** [MCP] — Grade **B** (84/100, ★4.0) — Dubai Grocery Prices: Compare Dubai grocery lists, observed prices, delivery rules and indicative online offers in AED.
+- **mcp-ae-datadubai-dubai-real-estate** [MCP] — Grade **B** (84/100, ★4.0) — Dubai Data — Dubai real estate statistics: Dubai property prices, AED/sqft, sales, rents, yields and projects from DLD registered transactions.
+- **mcp-ae-discond-discond** [MCP] — Grade **B** (84/100, ★4.0) — Discond: Live discounts at UAE restaurants and shops across Fazaa, The Entertainer, Talabat and more.
+- **mcp-ae-easyvoice-tts** [MCP] — Grade **B** (84/100, ★4.0) — EasyVoice text to speech: Hosted text-to-speech MCP server: 66 voices in 9 languages, long-form narration, podcasts.
+- **mcp-ae-employerofrecord-moha** [MCP] — Grade **B** (84/100, ★4.0) — Moha: hire in the UAE: Hire in the UAE without a local company: guide, quotes and accounts via an Employer of Record.
+- **mcp-ae-employerofrecord-moha-account** [MCP] — Grade **B** (84/100, ★4.0) — Moha: your account: Act in your Moha workspace (OAuth): team, hires, approvals, time off, expenses, payroll.
+- **mcp-ae-framerfy-store-builder** [MCP] — Grade **B** (84/100, ★4.0) — Framerfy: Build a Shopify-backed Framer store: sync products, theme, cart, checkout, publish and verify.
+- **mcp-ae-genosys-genosys** [MCP] — Grade **B** (84/100, ★4.0) — GENOSYS UAE: Shop GENOSYS Korean skincare in the UAE from chat: find products, AED prices, order and pay.
+- **mcp-ae-grovisor-grotax** [MCP] — Grade **B** (84/100, ★4.0) — groTAX by Grovisor: UAE Corporate Tax: CT computation, SBR, penalties, free zone test, TP and health-check.
+- **mcp-ae-mrk-dubai-property** [MCP] — Grade **B** (84/100, ★4.0) — MRK Dubai Property: Dubai real estate data: 2,400+ projects, developers, communities, purchase costs and Golden Visa.
+- **mcp-ae-nineloops-nineloops** [MCP] — Grade **B** (84/100, ★4.0) — nineloops: Your team's tasks, projects, docs, chat and time in nineloops, as you, under your workspace's rules.
+- **mcp-ae-plantguide-dubai-gardening** [MCP] — Grade **B** (84/100, ★4.0) — Plant Guide: Dubai gardening research: What to plant in Dubai each month, plant care in the heat, garden styles and Garden Care prices.
+- **mcp-ae-projectory-mcp** [MCP] — Grade **B** (84/100, ★4.0) — Projectory: Find UAE off-plan developments and registered residential sales.
+- **mcp-ae-propick-propick** [MCP] — Grade **B** (84/100, ★4.0) — Propick Integration MCP: Manage your real-estate stock on Propick (Dubai): bulk listing sync, lookups and run reports.
+- **mcp-ae-waggle-fenlight** [MCP] — Grade **B** (84/100, ★4.0) — Fenlight: Google search results, forum threads, local and shopping data, keyword ideas, AI answer tracking.
+- **mcp-ae-waggle-vera** [MCP] — Grade **B** (84/100, ★4.0) — Vera: Scrape, search and extract the public web. 3,000 free credits at https://vera.waggle.ae/signup
+- **mcp-aero-avioverse-library** [MCP] — Grade **B** (84/100, ★4.0) — Avioverse EASA library: EASA regulations with AMC and GM, and EASA definitions, read-only, each with its page to cite
+- **mcp-aero-events-events** [MCP] — Grade **B** (84/100, ★4.0) — Events.Aero: Find aviation events: airshows, fly-ins, workshops and club meets. Public and read-only.

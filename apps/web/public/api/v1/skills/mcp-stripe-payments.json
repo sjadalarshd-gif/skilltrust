@@ -1,0 +1,85 @@
+{
+  "id": "mcp-stripe-payments",
+  "title": "Stripe Agent Toolkit MCP",
+  "titleAr": "خادم Stripe MCP للمدفوعات والاشتراكات",
+  "description": "Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys.",
+  "kind": "mcp",
+  "category": "Payments & Commerce",
+  "region": "global",
+  "tags": [
+    "mcp",
+    "stripe",
+    "billing",
+    "saas"
+  ],
+  "owner": "stripe",
+  "repo": "agent-toolkit",
+  "repoUrl": "https://github.com/stripe/agent-toolkit",
+  "license": "MIT",
+  "githubStars": 6300,
+  "installCmd": "npx skilltrust install mcp-stripe-payments",
+  "auditDepth": "deep-source",
+  "featured": true,
+  "trust": {
+    "score": 98,
+    "grade": "A",
+    "stars": 5,
+    "verified": true,
+    "quarantined": false,
+    "sha256": "3eec3689dcde9158253fd9f716949a4f48516937912074ab73016195c4b07cbb",
+    "summary": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "pillars": {
+      "provenance": {
+        "score": 30,
+        "max": 30,
+        "notes": [
+          "Open & human-auditable source",
+          "Verified publisher (stripe)",
+          "Declared license: MIT",
+          "High community adoption (6,300★)"
+        ]
+      },
+      "integrity": {
+        "score": 25,
+        "max": 25,
+        "notes": [
+          "SHA-256 pinned (3eec3689dcde…)",
+          "Valid structured manifest metadata",
+          "Deterministic content digest"
+        ]
+      },
+      "security": {
+        "score": 35,
+        "max": 35,
+        "notes": [
+          "Zero dangerous patterns across all static rules"
+        ]
+      },
+      "permissions": {
+        "score": 8,
+        "max": 10,
+        "notes": [
+          "Standard MCP tool boundary"
+        ]
+      }
+    }
+  },
+  "shard": "t",
+  "path": "mcp.json",
+  "fetchMode": "verified-core",
+  "compatibleAgents": [
+    "Antigravity (agy)",
+    "Claude Code",
+    "Cursor"
+  ],
+  "findings": [],
+  "contentRedacted": false,
+  "contentPreview": "{\n  \"name\": \"stripe-agent-toolkit\",\n  \"description\": \"Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
+  "scannedAt": "2026-12-07T21:46:07.700Z"
+}
