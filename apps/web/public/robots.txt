@@ -1,0 +1,24 @@
+# SkillTrust — Open Global AI Skills, MCP & Plugins Security Registry
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://sjadalarshd-gif.github.io/skilltrust/sitemap.xml
+# AI Agent Entrypoint: https://sjadalarshd-gif.github.io/skilltrust/llms.txt

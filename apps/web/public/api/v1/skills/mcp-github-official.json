@@ -82,5 +82,5 @@
   "findings": [],
   "contentRedacted": false,
   "contentPreview": "{\n  \"name\": \"github-mcp-server\",\n  \"description\": \"Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
-  "scannedAt": "2026-12-07T21:46:07.699Z"
+  "scannedAt": "2026-12-07T22:58:49.620Z"
 }

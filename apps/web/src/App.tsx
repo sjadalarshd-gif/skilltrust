@@ -5,7 +5,10 @@ import {
   ChevronRight,
   Copy,
   Globe,
+  Mail,
+  PlusCircle,
   Search,
+  Share2,
   Shield,
   ShieldCheck,
   Sparkles,
@@ -14,12 +17,15 @@ import {
 } from 'lucide-react';
 import type { ArtifactKind, TrustGrade } from '@skilltrust/scanner';
 import type { Lang, RegistryIndex, RegistryItem } from './types';
+import { appBaseUrl } from './types';
 import { getCopy } from './i18n';
 import { SkillCard } from './components/SkillCard';
 import { SkillDetailModal } from './components/SkillDetailModal';
 import { LiveScanner } from './components/LiveScanner';
 import { AgentsDocs } from './components/AgentsDocs';
 import { PricingView } from './components/PricingView';
+import { CONTACT_EMAIL, EmailCheckoutModal, type PaidPlanId } from './components/EmailCheckoutModal';
+import { SubmitArtifactModal } from './components/SubmitArtifactModal';
 
 type Tab = 'registry' | 'scanner' | 'agents' | 'pricing';
 const PAGE_SIZE = 36;
@@ -36,9 +42,15 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('registry');
   const [registry, setRegistry] = useState<RegistryIndex | null>(null);
   const [selected, setSelected] = useState<RegistryItem | null>(null);
+  const [checkoutState, setCheckoutState] = useState<{ plan: PaidPlanId; repoUrl?: string } | null>(null);
+  const [submitOpen, setSubmitOpen] = useState(false);
+  const [siteShared, setSiteShared] = useState(false);
 
   // Filters & Pagination
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('q') || '';
+  });
   const [kindFilter, setKindFilter] = useState<'all' | ArtifactKind>('all');
   const [gradeFilter, setGradeFilter] = useState<'all' | TrustGrade | 'quarantined'>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
@@ -53,7 +65,15 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  }, [lang]);
+    if (selected) {
+      document.title = `${selected.title} (${selected.trust.grade} · ${selected.trust.score}/100) — SkillTrust`;
+    } else {
+      document.title =
+        lang === 'ar'
+          ? 'SkillTrust — أوسع وأوثق فهرس عالمي لمهارات وخوادم MCP وإضافات الذكاء الاصطناعي'
+          : 'SkillTrust — The Broadest & Most Trusted Global AI Skills, MCP & Plugins Security Registry';
+    }
+  }, [lang, selected]);
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}api/v1/index.json`)
@@ -137,6 +157,22 @@ export default function App() {
     setTimeout(() => setHeroCopied(false), 1600);
   };
 
+  const shareSite = () => {
+    const shareUrl = `${appBaseUrl()}/`;
+    const shareTitle = 'SkillTrust — Global AI Agent Skills, MCP & Plugins Security Registry';
+    const shareText =
+      lang === 'ar'
+        ? `اكتشف أكثر من ${registry ? registry.stats.total.toLocaleString() : '26,000'} مهارة وخادم MCP وإضافة ذكاء اصطناعي مفحوصة أمنياً على SkillTrust:`
+        : `Explore ${registry ? registry.stats.total.toLocaleString() : '26,000+'} security-audited AI agent skills, MCP servers & plugins on SkillTrust:`;
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).catch(() => {});
+    } else {
+      navigator.clipboard?.writeText(`${shareText} ${shareUrl}`).catch(() => {});
+    }
+    setSiteShared(true);
+    setTimeout(() => setSiteShared(false), 1800);
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       {/* Sticky Top Navbar */}
@@ -154,7 +190,7 @@ export default function App() {
               <div className="flex items-center gap-1.5">
                 <span className="text-base font-extrabold tracking-tight text-white">SkillTrust</span>
                 <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
-                  v1.0
+                  v1.1
                 </span>
               </div>
               <p className="hidden text-[11px] text-slate-400 sm:block">{t.brandSub}</p>
@@ -179,6 +215,14 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSubmitOpen(true)}
+              className="hidden items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/12 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20 lg:inline-flex"
+            >
+              <PlusCircle className="h-3.5 w-3.5" />
+              <span>{lang === 'ar' ? 'أضف أداة' : 'Submit'}</span>
+            </button>
             <a
               href={`${import.meta.env.BASE_URL}llms.txt`}
               target="_blank"
@@ -256,22 +300,43 @@ export default function App() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => setSubmitOpen(true)}
+                    className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/12 px-5 py-2.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+                  >
+                    <PlusCircle className="h-4 w-4" />
+                    {lang === 'ar' ? 'أضف مهارتك أو خادمك مجاناً' : 'Submit Skill / MCP Free'}
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setTab('agents')}
                     className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-cyan-500/50 hover:text-cyan-300"
                   >
                     <Terminal className="h-4 w-4" />
                     {t.hero.ctaAgents}
                   </button>
+                  <button
+                    type="button"
+                    onClick={shareSite}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-slate-600 hover:text-white"
+                  >
+                    {siteShared ? <Check className="h-4 w-4 text-emerald-400" /> : <Share2 className="h-4 w-4" />}
+                    <span>{siteShared ? (lang === 'ar' ? 'تم النسخ' : 'Shared') : lang === 'ar' ? 'مشاركة' : 'Share'}</span>
+                  </button>
                 </div>
               </div>
 
               {registry && (
-                <div className="mt-8 grid grid-cols-2 gap-3 border-t border-slate-800/80 pt-6 sm:grid-cols-4">
+                <div className="mt-8 grid grid-cols-2 gap-3 border-t border-slate-800/80 pt-6 sm:grid-cols-3 lg:grid-cols-5">
                   {[
                     { label: t.stats.indexed, value: registry.stats.total.toLocaleString(), accent: 'text-white' },
                     { label: t.stats.mcps, value: registry.stats.mcps.toLocaleString(), accent: 'text-cyan-400' },
                     { label: t.stats.skills, value: registry.stats.skills.toLocaleString(), accent: 'text-emerald-400' },
-                    { label: t.stats.verified, value: registry.stats.verified.toLocaleString(), accent: 'text-amber-300' },
+                    { label: t.stats.plugins, value: registry.stats.plugins.toLocaleString(), accent: 'text-indigo-400' },
+                    {
+                      label: t.stats.ecosystems,
+                      value: `${registry.stats.activeSources || 20}+`,
+                      accent: 'text-amber-300',
+                    },
                   ].map((s) => (
                     <div
                       key={s.label}
@@ -458,20 +523,66 @@ export default function App() {
         {tab === 'pricing' && (
           <PricingView
             lang={lang}
+            stats={registry?.stats}
             onGoScanner={() => setTab('scanner')}
-            onGoAgents={() => setTab('agents')}
+            onSelectPlan={(plan) => setCheckoutState({ plan })}
           />
         )}
       </main>
 
-      <footer className="mt-16 border-t border-slate-800/80 bg-[#05070b] py-6">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6">
-          <span>{t.footer.note}</span>
-          <span className="font-mono text-[11px] text-slate-500">{t.footer.builtWith}</span>
+      <footer className="mt-16 border-t border-slate-800/80 bg-[#05070b] py-7">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:px-6">
+          <div className="flex w-full flex-col items-center justify-between gap-2 sm:flex-row">
+            <span>{t.footer.note}</span>
+            <span className="font-mono text-[11px] text-slate-500">{t.footer.builtWith}</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-slate-800/60 pt-4 font-mono text-[11px]" dir="ltr">
+            <a href={`${import.meta.env.BASE_URL}llms.txt`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">
+              /llms.txt
+            </a>
+            <a href={`${import.meta.env.BASE_URL}llms-full.txt`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">
+              /llms-full.txt
+            </a>
+            <a href={`${import.meta.env.BASE_URL}api/v1/openapi.json`} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300">
+              /openapi.json
+            </a>
+            <a href={`${import.meta.env.BASE_URL}sitemap.xml`} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300">
+              /sitemap.xml
+            </a>
+            <a href={`${import.meta.env.BASE_URL}feed.xml`} target="_blank" rel="noopener noreferrer" className="hover:text-amber-300">
+              /feed.xml
+            </a>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300">
+              <Mail className="h-3 w-3" />
+              {CONTACT_EMAIL}
+            </a>
+          </div>
         </div>
       </footer>
 
-      {selected && <SkillDetailModal item={selected} lang={lang} onClose={() => setSelected(null)} />}
+      {selected && (
+        <SkillDetailModal
+          item={selected}
+          lang={lang}
+          onClose={() => setSelected(null)}
+          onRequestVerified={(repoUrl) => setCheckoutState({ plan: 'publisher', repoUrl })}
+        />
+      )}
+      {checkoutState && (
+        <EmailCheckoutModal
+          plan={checkoutState.plan}
+          lang={lang}
+          initialRepoUrl={checkoutState.repoUrl}
+          onClose={() => setCheckoutState(null)}
+        />
+      )}
+      {submitOpen && (
+        <SubmitArtifactModal
+          lang={lang}
+          onClose={() => setSubmitOpen(false)}
+          onRequestVerified={(repoUrl) => setCheckoutState({ plan: 'publisher', repoUrl })}
+        />
+      )}
     </div>
   );
 }

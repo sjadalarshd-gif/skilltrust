@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "SkillTrust Security Registry",
+  "name_for_model": "skilltrust",
+  "description_for_human": "Search and verify security trust scores across 26,188 AI agent skills, MCP servers, and plugins.",
+  "description_for_model": "Read-only global security registry indexing 26,188 audited SKILL.md skills, MCP servers, and plugins with zero-LLM trust scores (0-100, Grade A-F) and SHA-256 digests.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/openapi.json"
+  },
+  "logo_url": "https://sjadalarshd-gif.github.io/skilltrust/favicon.svg",
+  "contact_email": "sjadalarshd@gmail.com",
+  "legal_info_url": "https://sjadalarshd-gif.github.io/skilltrust/"
+}

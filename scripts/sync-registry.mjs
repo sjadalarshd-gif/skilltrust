@@ -36,10 +36,13 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'apps', 'web', 'public');
+const WELL_KNOWN_DIR = path.join(PUBLIC_DIR, '.well-known');
 const API_DIR = path.join(PUBLIC_DIR, 'api', 'v1');
 const SKILLS_DIR = path.join(API_DIR, 'skills');
 const SHARDS_DIR = path.join(API_DIR, 'shards');
 const BADGES_DIR = path.join(API_DIR, 'badges');
+const SITE_URL = (process.env.SKILLTRUST_SITE_URL || 'https://sjadalarshd-gif.github.io/skilltrust').replace(/\/$/, '');
+const CONTACT_EMAIL = 'sjadalarshd@gmail.com';
 
 // Clean curated core & MENA/Arabic real skills (always included + fetched live where available)
 const CORE_SOURCES = [
@@ -567,14 +570,23 @@ async function tryFetchText(url, timeoutMs = 5000) {
   }
 }
 
+function escapeXml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 /**
- * 1. Fetch from Official MCP Registry API (paginated cursor)
+ * 1. Fetch from Official MCP Registry API (paginated cursor, version=latest for max unique coverage)
  */
-async function fetchOfficialMcpRegistry(maxPages = 10) {
+async function fetchOfficialMcpRegistry(maxPages = 140) {
   const results = [];
   let cursor = '';
   for (let page = 0; page < maxPages; page++) {
-    const url = `https://registry.modelcontextprotocol.io/v0.1/servers?limit=100${
+    const url = `https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100${
       cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''
     }`;
     const res = await fetchWithTimeout(url, 8000);
@@ -619,8 +631,10 @@ async function fetchOfficialMcpRegistry(maxPages = 10) {
         title: cleanText(srv.title || srv.name).slice(0, 90),
         kind: 'mcp',
         category: normalizeCategory(srv.description || srv.name),
-        region: 'global',
-        tags: ['mcp', 'official-registry', ...slugify(srv.name).split('-').slice(0, 3)].filter(Boolean),
+        region: /arab|mena|saudi|iraq|egypt|uae|rtl|salla|zid|zatca|hijri/i.test(`${srv.name} ${srv.description || ''}`)
+          ? 'mena'
+          : 'global',
+        tags: ['mcp', 'official-registry', ...slugify(srv.name).split('-').slice(0, 2)].filter(Boolean),
         owner,
         repo,
         repoUrl: safeRepoUrl,
@@ -641,46 +655,137 @@ async function fetchOfficialMcpRegistry(maxPages = 10) {
 }
 
 /**
- * 2. Parse Markdown Awesome Lists (punkpeye/awesome-mcp-servers & heilcheng/awesome-agent-skills)
+ * 2. Fetch structured Antigravity / Agent Skills JSON index (3,300+ real SKILL.md entries)
+ */
+async function fetchAntigravitySkillsIndex() {
+  const res = await fetchWithTimeout(
+    'https://raw.githubusercontent.com/sickn33/antigravity-awesome-skills/main/skills_index.json',
+    12000
+  );
+  if (!res) return [];
+  let list;
+  try {
+    list = await res.json();
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(list)) return [];
+
+  const results = [];
+  for (const s of list) {
+    if (!s?.id || !s?.name) continue;
+    const slug = slugify(s.id);
+    if (!slug || slug.length < 2) continue;
+    const id = `skill-${slug}`;
+    const desc = cleanText(s.description || `Agent Skill: ${s.name}`).slice(0, 320);
+    const category = normalizeCategory(s.category || desc);
+    const relPath = typeof s.path === 'string' && s.path.startsWith('skills/') ? s.path : `skills/${s.id}`;
+    const repoUrl = `https://github.com/sickn33/antigravity-awesome-skills/tree/main/${relPath}`;
+    const rawTags = Array.isArray(s.tags) ? s.tags.map((t) => slugify(t)).filter(Boolean) : [];
+    const targets = s.plugin?.targets || {};
+    const compat = ['Antigravity (agy)'];
+    if (targets.claude === 'supported') compat.push('Claude Code');
+    if (targets.codex === 'supported') compat.push('Codex CLI');
+    compat.push('Cursor');
+
+    const syntheticDoc = `---\nname: ${slug}\ndescription: ${desc}\n---\n\n# ${cleanText(s.name)}\n\nSource: ${repoUrl}\nCategory: ${category}\n`;
+
+    results.push({
+      id,
+      title: cleanText(s.name).slice(0, 90),
+      kind: 'skill',
+      category,
+      region: /arab|mena|saudi|iraq|egypt|uae|rtl|salla|zid|zatca|hijri/i.test(`${s.name} ${desc}`) ? 'mena' : 'global',
+      tags: ['skill', 'agentskills', ...rawTags].slice(0, 4),
+      owner: 'sickn33',
+      repo: `antigravity-awesome-skills/${slug}`,
+      repoUrl,
+      path: `${relPath}/SKILL.md`,
+      license: 'MIT',
+      stars: 0,
+      auditDepth: 'manifest',
+      compatibleAgents: compat,
+      fetchMode: 'live-antigravity-skills',
+      content: syntheticDoc,
+      allowSubpathRepo: true,
+    });
+  }
+  return results;
+}
+
+/**
+ * 3. Parse Markdown Awesome Lists (GitHub repos + officialskills.sh + clawskills.sh)
  */
 async function fetchAwesomeMarkdown(rawUrl, kind, sourceTag) {
-  const md = await tryFetchText(rawUrl, 10000);
+  const md = await tryFetchText(rawUrl, 12000);
   if (!md) return [];
 
   const results = [];
   let currentCategory = 'General';
   const lines = md.split('\n');
+  const prefix = kind === 'skill' ? 'skill' : kind === 'plugin' ? 'plugin' : 'mcp';
 
   for (const line of lines) {
     const hMatch = line.match(/^#{2,3}\s+(.+)$/);
     if (hMatch) {
       const cat = normalizeCategory(hMatch[1]);
-      if (!/table of contents|contributing|license|sponsor|about|what is/i.test(cat)) {
+      if (!/table of contents|contributing|license|sponsor|about|what is|star history/i.test(cat)) {
         currentCategory = cat;
       }
       continue;
     }
 
-    // Match markdown list items pointing to a GitHub repo
+    // Match markdown list items pointing to GitHub, officialskills.sh, or clawskills.sh
     const itemMatch = line.match(
-      /^[-*]\s+(?:\*\*)?\[([^\]]{2,100})\]\((https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)(?:[^)]*))\)(?:\*\*)?(.*)$/
+      /^\s*[-*]\s+(?:\*\*)?\[([^\]]{2,110})\]\((https:\/\/[^)\s]+)\)(?:\*\*)?(.*)$/
     );
     if (!itemMatch) continue;
 
     const rawTitle = cleanText(itemMatch[1]);
     const fullUrl = itemMatch[2];
-    const owner = itemMatch[3];
-    const repo = itemMatch[4].replace(/\.git$/, '');
-    let desc = cleanText(itemMatch[5].replace(/^[\s:–—-]+/, ''));
+    let desc = cleanText(itemMatch[3].replace(/^[\s:–—-]+/, ''));
 
-    if (!owner || !repo || owner.toLowerCase() === 'sponsors') continue;
-    if (desc.length < 10) {
-      desc = `${kind === 'skill' ? 'Agent Skill' : 'MCP Server'} from ${owner}/${repo} in ${currentCategory}.`;
+    let owner = '';
+    let repo = '';
+    let id = '';
+    let allowSubpathRepo = false;
+
+    const ghMatch = fullUrl.match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)(?:\/(?:tree|blob)\/[^/]+\/([^)#?\s]+))?/i);
+    const officialSkillMatch = fullUrl.match(/^https:\/\/officialskills\.sh\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/i);
+    const clawSkillMatch = fullUrl.match(/^https:\/\/clawskills\.sh\/skills\/([A-Za-z0-9_.-]+)/i);
+
+    if (ghMatch) {
+      owner = ghMatch[1];
+      repo = ghMatch[2].replace(/\.git$/, '');
+      const subpath = ghMatch[3] ? slugify(ghMatch[3].split('/').slice(-2).join('-')) : '';
+      if (!owner || !repo || /^(sponsors|topics|orgs|marketplace|features|pricing|settings)$/i.test(owner)) continue;
+      if (subpath) {
+        id = `${prefix}-${slugify(`${owner}-${repo}-${subpath}`)}`;
+        allowSubpathRepo = true;
+      } else {
+        id = `${prefix}-${slugify(`${owner}-${repo}`)}`;
+      }
+    } else if (officialSkillMatch && kind === 'skill') {
+      owner = officialSkillMatch[1];
+      repo = `${officialSkillMatch[2]}/${officialSkillMatch[3]}`;
+      id = `skill-${slugify(`${owner}-${officialSkillMatch[3]}`)}`;
+      allowSubpathRepo = true;
+    } else if (clawSkillMatch && kind === 'skill') {
+      const slug = clawSkillMatch[1];
+      const parts = slug.split('-');
+      owner = parts[0] || 'openclaw';
+      repo = slug;
+      id = `skill-claw-${slugify(slug)}`;
+      allowSubpathRepo = true;
+    } else {
+      continue;
     }
 
-    const prefix = kind === 'skill' ? 'skill' : 'mcp';
-    const id = `${prefix}-${slugify(`${owner}-${repo}`)}`;
     if (!id || id.length < 6) continue;
+    if (desc.length < 10) {
+      const kindLabel = kind === 'skill' ? 'Agent Skill' : kind === 'plugin' ? 'AI Agent Plugin' : 'MCP Server';
+      desc = `${kindLabel} from ${owner}/${repo} in ${currentCategory}.`;
+    }
 
     const syntheticDoc =
       kind === 'skill'
@@ -691,7 +796,8 @@ async function fetchAwesomeMarkdown(rawUrl, kind, sourceTag) {
               description: desc.slice(0, 320),
               repository: fullUrl,
               category: currentCategory,
-              transport: 'stdio',
+              type: kind,
+              transport: kind === 'mcp' ? 'stdio' : 'plugin',
             },
             null,
             2
@@ -702,23 +808,50 @@ async function fetchAwesomeMarkdown(rawUrl, kind, sourceTag) {
       title: rawTitle.slice(0, 90),
       kind,
       category: currentCategory,
-      region: /arab|mena|saudi|rtl|salla|zid|zatca|hijri/i.test(`${rawTitle} ${desc}`) ? 'mena' : 'global',
+      region: /arab|mena|saudi|iraq|egypt|uae|rtl|salla|zid|zatca|hijri/i.test(`${rawTitle} ${desc}`) ? 'mena' : 'global',
       tags: [kind, sourceTag, slugify(currentCategory)].filter(Boolean),
       owner,
       repo,
       repoUrl: fullUrl,
-      path: kind === 'skill' ? 'SKILL.md' : 'README.md',
+      path: kind === 'skill' ? 'SKILL.md' : kind === 'plugin' ? 'plugin.json' : 'README.md',
       license: '',
       stars: 0,
       auditDepth: 'metadata-index',
       compatibleAgents: ['Antigravity (agy)', 'Claude Code', 'Cursor', 'Codex CLI'],
       fetchMode: `live-${sourceTag}`,
       content: syntheticDoc,
+      allowSubpathRepo,
     });
   }
 
   return results;
 }
+
+const AWESOME_FEEDS = [
+  // MCP Server Ecosystems
+  { url: 'https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/README.md', kind: 'mcp', tag: 'punkpeye-mcp' },
+  { url: 'https://raw.githubusercontent.com/wong2/awesome-mcp-servers/main/README.md', kind: 'mcp', tag: 'wong2-mcp' },
+  { url: 'https://raw.githubusercontent.com/rohitg00/awesome-mcp-servers/main/README.md', kind: 'mcp', tag: 'rohitg00-mcp' },
+  { url: 'https://raw.githubusercontent.com/appcypher/awesome-mcp-servers/main/README.md', kind: 'mcp', tag: 'appcypher-mcp' },
+  { url: 'https://raw.githubusercontent.com/modelcontextprotocol/servers/main/README.md', kind: 'mcp', tag: 'official-mcp-ref' },
+
+  // Agent Skills (SKILL.md) Ecosystems
+  { url: 'https://raw.githubusercontent.com/VoltAgent/awesome-agent-skills/main/README.md', kind: 'skill', tag: 'voltagent-skills' },
+  { url: 'https://raw.githubusercontent.com/VoltAgent/awesome-openclaw-skills/main/README.md', kind: 'skill', tag: 'openclaw-skills' },
+  { url: 'https://raw.githubusercontent.com/heilcheng/awesome-agent-skills/main/README.md', kind: 'skill', tag: 'heilcheng-skills' },
+  { url: 'https://raw.githubusercontent.com/BehiSecc/awesome-claude-skills/main/README.md', kind: 'skill', tag: 'claude-skills' },
+  { url: 'https://raw.githubusercontent.com/ComposioHQ/awesome-claude-skills/master/README.md', kind: 'skill', tag: 'composio-skills' },
+  { url: 'https://raw.githubusercontent.com/travisvn/awesome-claude-skills/main/README.md', kind: 'skill', tag: 'travisvn-skills' },
+  { url: 'https://raw.githubusercontent.com/PatrickJS/awesome-cursorrules/main/README.md', kind: 'skill', tag: 'cursorrules' },
+
+  // AI Agent Plugins, Clients, Hooks & Extensions Ecosystems
+  { url: 'https://raw.githubusercontent.com/hesreallyhim/awesome-claude-code/main/README.md', kind: 'plugin', tag: 'claude-code-plugins' },
+  { url: 'https://raw.githubusercontent.com/punkpeye/awesome-mcp-clients/main/README.md', kind: 'plugin', tag: 'mcp-clients' },
+  { url: 'https://raw.githubusercontent.com/e2b-dev/awesome-ai-agents/main/README.md', kind: 'plugin', tag: 'e2b-ai-agents' },
+  { url: 'https://raw.githubusercontent.com/kyrolabs/awesome-agents/main/README.md', kind: 'plugin', tag: 'kyrolabs-agents' },
+  { url: 'https://raw.githubusercontent.com/kyrolabs/awesome-langchain/main/README.md', kind: 'plugin', tag: 'langchain-plugins' },
+  { url: 'https://raw.githubusercontent.com/Shubhamsaboo/awesome-llm-apps/main/README.md', kind: 'plugin', tag: 'llm-agent-apps' },
+];
 
 async function main() {
   // Clean previous outputs to ensure no stale files remain
@@ -728,9 +861,10 @@ async function main() {
   fs.mkdirSync(SKILLS_DIR, { recursive: true });
   fs.mkdirSync(SHARDS_DIR, { recursive: true });
   fs.mkdirSync(BADGES_DIR, { recursive: true });
+  fs.mkdirSync(WELL_KNOWN_DIR, { recursive: true });
 
   const byId = new Map();
-  const seenRepos = new Set();
+  const seenReposByKind = new Set();
   const featuredIds = new Set();
   let liveGithubCore = 0;
 
@@ -749,51 +883,56 @@ async function main() {
 
     byId.set(item.id, { ...item, content, fetchMode, featured: true });
     featuredIds.add(item.id);
-    seenRepos.add(`${item.owner.toLowerCase()}/${item.repo.toLowerCase()}`);
+    seenReposByKind.add(`${item.kind}:${item.owner.toLowerCase()}/${item.repo.toLowerCase()}`);
   }
 
-  // Step 2: Live Global Ingestion (Official MCP Registry + Awesome MCP + Awesome Agent Skills)
+  // Step 2: Live Global Multi-Ecosystem Ingestion (Official MCP Registry + Antigravity Skills + 18 Awesome Feeds)
   let officialMcpCount = 0;
+  let antigravitySkillsCount = 0;
   let awesomeMcpCount = 0;
   let awesomeSkillsCount = 0;
+  let awesomePluginsCount = 0;
+  let activeFeeds = 0;
 
   if (process.env.SKILLTRUST_OFFLINE !== '1') {
-    const [officialMcps, awesomeMcps, awesomeSkills] = await Promise.all([
-      fetchOfficialMcpRegistry(10),
-      fetchAwesomeMarkdown(
-        'https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/README.md',
-        'mcp',
-        'awesome-mcp'
-      ),
-      fetchAwesomeMarkdown(
-        'https://raw.githubusercontent.com/heilcheng/awesome-agent-skills/main/README.md',
-        'skill',
-        'awesome-skills'
-      ),
+    const [officialMcps, antigravitySkills, ...feedResults] = await Promise.all([
+      fetchOfficialMcpRegistry(140),
+      fetchAntigravitySkillsIndex(),
+      ...AWESOME_FEEDS.map((f) => fetchAwesomeMarkdown(f.url, f.kind, f.tag)),
     ]);
+
+    if (officialMcps.length > 0) activeFeeds++;
+    if (antigravitySkills.length > 0) activeFeeds++;
 
     for (const item of officialMcps) {
       if (!byId.has(item.id)) {
         byId.set(item.id, item);
+        seenReposByKind.add(`mcp:${item.owner.toLowerCase()}/${item.repo.toLowerCase()}`);
         officialMcpCount++;
       }
     }
 
-    for (const item of awesomeSkills) {
-      const repoKey = `${item.owner.toLowerCase()}/${item.repo.toLowerCase()}`;
-      if (!byId.has(item.id) && !seenRepos.has(repoKey)) {
+    for (const item of antigravitySkills) {
+      if (!byId.has(item.id)) {
         byId.set(item.id, item);
-        seenRepos.add(repoKey);
-        awesomeSkillsCount++;
+        antigravitySkillsCount++;
       }
     }
 
-    for (const item of awesomeMcps) {
-      const repoKey = `${item.owner.toLowerCase()}/${item.repo.toLowerCase()}`;
-      if (!byId.has(item.id) && !seenRepos.has(repoKey)) {
+    for (let i = 0; i < feedResults.length; i++) {
+      const feed = AWESOME_FEEDS[i];
+      const items = feedResults[i];
+      if (items.length > 0) activeFeeds++;
+
+      for (const item of items) {
+        const repoKey = `${item.kind}:${item.owner.toLowerCase()}/${item.repo.toLowerCase()}`;
+        if (byId.has(item.id)) continue;
+        if (!item.allowSubpathRepo && seenReposByKind.has(repoKey)) continue;
         byId.set(item.id, item);
-        seenRepos.add(repoKey);
-        awesomeMcpCount++;
+        if (!item.allowSubpathRepo) seenReposByKind.add(repoKey);
+        if (feed.kind === 'mcp') awesomeMcpCount++;
+        else if (feed.kind === 'skill') awesomeSkillsCount++;
+        else if (feed.kind === 'plugin') awesomePluginsCount++;
       }
     }
   }
@@ -820,12 +959,11 @@ async function main() {
     const isQuarantined = report.quarantined;
     const installCmd = isQuarantined ? null : `npx skilltrust install ${raw.id}`;
 
-    // Ultra-lean summary for fast index.json browsing across 5,000+ entries
     const compact = {
       id: raw.id,
       title: raw.title,
       titleAr: raw.titleAr || undefined,
-      description: cleanText(report.parsed.description || raw.content.slice(0, 150)).slice(0, 145),
+      description: cleanText(report.parsed.description || raw.content.slice(0, 145)).slice(0, 140),
       kind: raw.kind,
       category: raw.category,
       region: raw.region,
@@ -852,8 +990,6 @@ async function main() {
 
     compactItems.push(compact);
 
-    // Full audit detail stored inside balanced 36-bucket shard (and individual file for featured items)
-    // QUARANTINE POLICY: Withhold raw payload content while publishing full audit findings & trust score!
     const fullDetail = {
       ...compact,
       titleAr: raw.titleAr || raw.title,
@@ -867,7 +1003,7 @@ async function main() {
       },
       findings: report.findings,
       contentRedacted: isQuarantined,
-      contentPreview: isQuarantined ? null : raw.content.slice(0, 4000),
+      contentPreview: isQuarantined ? null : raw.content.slice(0, 2500),
       scannedAt: report.scannedAt,
     };
 
@@ -896,7 +1032,7 @@ async function main() {
     fs.writeFileSync(path.join(SHARDS_DIR, `${shardKey}.json`), JSON.stringify(mapObj));
   }
 
-  // Compute global stats
+  const nowIso = new Date().toISOString();
   const categoriesSet = new Set(compactItems.map((i) => i.category));
   const stats = {
     total: compactItems.length,
@@ -909,26 +1045,33 @@ async function main() {
     plugins: compactItems.filter((e) => e.kind === 'plugin').length,
     mena: compactItems.filter((e) => e.region === 'mena').length,
     categories: categoriesSet.size,
+    activeSources: activeFeeds + 1,
     sources: {
       liveGithubCore,
       officialMcpRegistry: officialMcpCount,
+      antigravitySkills: antigravitySkillsCount,
       awesomeMcpServers: awesomeMcpCount,
       awesomeAgentSkills: awesomeSkillsCount,
+      awesomePlugins: awesomePluginsCount,
     },
   };
 
   // Write compact index.json
   const indexPayload = {
-    schemaVersion: '1.0.0',
+    schemaVersion: '1.1.0',
     registry: 'SkillTrust',
-    generatedAt: new Date().toISOString(),
+    siteUrl: SITE_URL,
+    generatedAt: nowIso,
     endpoints: {
-      index: '/api/v1/index.json',
-      shardTemplate: '/api/v1/shards/{firstChar}.json',
-      featuredSkillTemplate: '/api/v1/skills/{id}.json',
-      badgeTemplate: '/api/v1/badges/{id}.svg',
-      catalogNdjson: '/api/v1/catalog.ndjson',
-      llmsTxt: '/llms.txt',
+      index: `${SITE_URL}/api/v1/index.json`,
+      shardTemplate: `${SITE_URL}/api/v1/shards/{firstChar}.json`,
+      featuredSkillTemplate: `${SITE_URL}/api/v1/skills/{id}.json`,
+      badgeTemplate: `${SITE_URL}/api/v1/badges/{id}.svg`,
+      catalogNdjson: `${SITE_URL}/api/v1/catalog.ndjson`,
+      openapi: `${SITE_URL}/api/v1/openapi.json`,
+      llmsTxt: `${SITE_URL}/llms.txt`,
+      llmsFullTxt: `${SITE_URL}/llms-full.txt`,
+      rssFeed: `${SITE_URL}/feed.xml`,
     },
     stats,
     items: compactItems,
@@ -939,48 +1082,255 @@ async function main() {
   const ndjson = compactItems.map((i) => JSON.stringify(i)).join('\n') + '\n';
   fs.writeFileSync(path.join(API_DIR, 'catalog.ndjson'), ndjson);
 
-  // Write concise agent-first llms.txt (top 60 verified/featured highlights + endpoint schema)
+  // Write OpenAPI 3.1 Spec for AI Agents, GPT Actions, and Developer Tooling
+  const openApiSpec = {
+    openapi: '3.1.0',
+    info: {
+      title: 'SkillTrust Global AI Agent Skills, MCP & Plugins Security Registry API',
+      version: '1.1.0',
+      description: `Zero-auth, CORS-enabled static registry indexing ${stats.total.toLocaleString()} audited AI agent skills (SKILL.md), MCP servers, and plugins with deterministic zero-LLM security scoring and SHA-256 pinning.`,
+      contact: { email: CONTACT_EMAIL, url: SITE_URL },
+    },
+    servers: [{ url: SITE_URL }],
+    paths: {
+      '/api/v1/index.json': {
+        get: {
+          operationId: 'getRegistryIndex',
+          summary: 'Fetch complete compact security-audited registry index',
+          responses: { '200': { description: 'Registry index JSON with stats and all audited artifacts' } },
+        },
+      },
+      '/api/v1/shards/{shard}.json': {
+        get: {
+          operationId: 'getRegistryShard',
+          summary: 'Fetch full 4-pillar security audit reports for a shard bucket (0-9, a-z, _)',
+          parameters: [{ name: 'shard', in: 'path', required: true, schema: { type: 'string' } }],
+          responses: { '200': { description: 'Map of artifact IDs to full audit details' } },
+        },
+      },
+      '/api/v1/skills/{id}.json': {
+        get: {
+          operationId: 'getFeaturedSkill',
+          summary: 'Fetch full deep-audited report for a curated/featured artifact',
+          parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+          responses: { '200': { description: 'Full artifact security audit JSON' } },
+        },
+      },
+      '/api/v1/catalog.ndjson': {
+        get: {
+          operationId: 'streamCatalogNdjson',
+          summary: 'Stream all audited artifacts as newline-delimited JSON',
+          responses: { '200': { description: 'NDJSON stream' } },
+        },
+      },
+      '/llms.txt': {
+        get: {
+          operationId: 'getLlmsTxt',
+          summary: 'Fetch concise agent-first llms.txt discovery entrypoint',
+          responses: { '200': { description: 'Plain text Markdown guide for LLMs and autonomous agents' } },
+        },
+      },
+    },
+  };
+  fs.writeFileSync(path.join(API_DIR, 'openapi.json'), JSON.stringify(openApiSpec, null, 2));
+
+  // Write concise llms.txt (AI Search & Autonomous Agent Discovery)
   const topHighlights = compactItems.filter((i) => !i.trust.quarantined).slice(0, 60);
   const llmsLines = [
-    '# SkillTrust — Global AI Agent Skills & MCP Security Registry',
+    '# SkillTrust — Global AI Agent Skills, MCP Servers & Plugins Security Registry',
     '',
-    `> Indexing ${stats.total.toLocaleString()} real AI agent skills (SKILL.md), MCP servers, and plugins with zero-LLM deterministic security auditing, SHA-256 integrity pinning, and transparent Quarantine enforcement.`,
+    `> Live Portal: ${SITE_URL}/`,
+    `> Indexing ${stats.total.toLocaleString()} real AI agent skills (SKILL.md), MCP servers, and plugins across ${stats.activeSources} authoritative open ecosystems with zero-LLM deterministic security auditing, SHA-256 integrity pinning, and transparent Quarantine enforcement.`,
     '',
-    '## Security & Quarantine Policy',
-    '- All skills, MCP servers, and plugins are welcomed and audited transparently.',
-    '- Safe artifacts receive Grade A–C with verified trust stars and SHA-256 digests.',
-    '- Dangerous artifacts (critical findings or score < 45) remain listed with Grade F/D and public security findings, while raw payload content and install commands are strictly WITHHELD (Quarantined).',
+    '## Coverage Summary (Updated Daily)',
+    `- Total Audited Artifacts: ${stats.total.toLocaleString()}`,
+    `- MCP Servers: ${stats.mcps.toLocaleString()}`,
+    `- Agent Skills (SKILL.md): ${stats.skills.toLocaleString()}`,
+    `- AI Agent Plugins & Extensions: ${stats.plugins.toLocaleString()}`,
+    `- MENA & Arabic Native Tools: ${stats.mena.toLocaleString()} | Categories: ${stats.categories}`,
+    `- Verified Publishers: ${stats.verified} | Grade A: ${stats.gradeA} | Grade B: ${stats.gradeB} | Quarantined: ${stats.quarantined}`,
     '',
-    '## Machine-Readable Endpoints',
-    '- Complete JSON Index: `/api/v1/index.json`',
-    '- Sharded Full Audit Details: `/api/v1/shards/{0-9|a-z|_}.json`',
-    '- Streaming NDJSON Catalog: `/api/v1/catalog.ndjson`',
-    '- Featured Badges: `/api/v1/badges/{id}.svg`',
+    '## Machine-Readable Endpoints (Zero Auth · CORS Enabled)',
+    `- Portal (EN): ${SITE_URL}/`,
+    `- Portal (AR): ${SITE_URL}/?lang=ar`,
+    `- Complete JSON Index: ${SITE_URL}/api/v1/index.json`,
+    `- Sharded Full Audit Details: ${SITE_URL}/api/v1/shards/{0-9|a-z|_}.json`,
+    `- Streaming NDJSON Catalog: ${SITE_URL}/api/v1/catalog.ndjson`,
+    `- OpenAPI 3.1 Spec: ${SITE_URL}/api/v1/openapi.json`,
+    `- Extended Agent Catalog: ${SITE_URL}/llms-full.txt`,
+    `- RSS Feed: ${SITE_URL}/feed.xml`,
+    `- A2A Agent Card: ${SITE_URL}/.well-known/agent-card.json`,
     '',
-    '## CLI & MCP Usage',
-    '```bash',
-    'skilltrust search <query> --min-score 80 --json',
-    'skilltrust inspect <id> --json',
-    'skilltrust scan ./SKILL.md --fail-below 78',
-    'skilltrust install <id> --target ~/.agents/skills',
-    '```',
-    '',
-    `## Registry Statistics`,
-    `- Total Indexed: ${stats.total.toLocaleString()}`,
-    `- MCP Servers: ${stats.mcps.toLocaleString()} | SKILL.md Skills: ${stats.skills.toLocaleString()} | Plugins: ${stats.plugins}`,
-    `- Verified Publishers: ${stats.verified} | Grade A: ${stats.gradeA} | Quarantined: ${stats.quarantined}`,
+    '## Verified Publisher & Enterprise Plans',
+    `- Verified Publisher ($29/mo) & Team Security Gate ($79/mo) — Direct Activation Contact: ${CONTACT_EMAIL}`,
     '',
     '## Top Verified & High-Trust Highlights',
     ...topHighlights.map(
       (e) =>
-        `- **${e.id}** [${e.kind.toUpperCase()}] — Grade **${e.trust.grade}** (${e.trust.score}/100, ★${e.trust.stars.toFixed(1)})${e.trust.verified ? ' [VERIFIED]' : ''} — ${e.title}: ${e.description}`
+        `- **${e.id}** [${e.kind.toUpperCase()}] — Grade **${e.trust.grade}** (${e.trust.score}/100, ★${e.trust.stars.toFixed(1)})${e.trust.verified ? ' [VERIFIED]' : ''} — ${e.title}: ${e.description} (${SITE_URL}/?skill=${encodeURIComponent(e.id)})`
     ),
     '',
   ];
   fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsLines.join('\n'));
 
+  // Write llms-full.txt (Extended AI Search / GEO Catalog)
+  const topExtended = compactItems.filter((i) => !i.trust.quarantined).slice(0, 250);
+  const llmsFullLines = [
+    '# SkillTrust — Extended Global AI Skills, MCP Servers & Plugins Security Catalog',
+    '',
+    `Generated: ${nowIso}`,
+    `Portal: ${SITE_URL}/`,
+    `Total Indexed: ${stats.total.toLocaleString()} (${stats.mcps.toLocaleString()} MCPs · ${stats.skills.toLocaleString()} Skills · ${stats.plugins.toLocaleString()} Plugins)`,
+    '',
+    '## Security Scoring Methodology (4 Deterministic Pillars · 0–100)',
+    '1. Source Provenance (25 pts): Official org verification, repository ownership, popularity.',
+    '2. Spec & SHA-256 Integrity (20 pts): Valid SKILL.md frontmatter / MCP manifest, license, immutable SHA-256 digest.',
+    '3. Static Security Scan (35 pts): 15+ deterministic rules detecting prompt injection, hidden Unicode smuggling, curl|bash RCE, credential exfiltration.',
+    '4. Permission Posture (20 pts): Least-privilege tool declarations vs wildcard/root access.',
+    '',
+    '## Top 250 Audited Artifacts Across Skills, MCPs & Plugins',
+    ...topExtended.map(
+      (e) =>
+        `- [${e.kind.toUpperCase()}] ${e.title} (\`${e.id}\`) | Grade ${e.trust.grade} (${e.trust.score}/100, ★${e.trust.stars.toFixed(1)}) | Category: ${e.category} | Owner: ${e.owner} | Report: ${SITE_URL}/?skill=${encodeURIComponent(e.id)} — ${e.description}`
+    ),
+    '',
+  ];
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), llmsFullLines.join('\n'));
+
+  // Write robots.txt (Welcome all search engines + AI search crawlers)
+  const robotsTxt = [
+    '# SkillTrust — Open Global AI Skills, MCP & Plugins Security Registry',
+    'User-agent: *',
+    'Allow: /',
+    '',
+    'User-agent: Googlebot',
+    'Allow: /',
+    '',
+    'User-agent: Bingbot',
+    'Allow: /',
+    '',
+    'User-agent: GPTBot',
+    'Allow: /',
+    '',
+    'User-agent: OAI-SearchBot',
+    'Allow: /',
+    '',
+    'User-agent: ClaudeBot',
+    'Allow: /',
+    '',
+    'User-agent: PerplexityBot',
+    'Allow: /',
+    '',
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
+    `# AI Agent Entrypoint: ${SITE_URL}/llms.txt`,
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), robotsTxt);
+
+  // Write sitemap.xml for Google, Bing, Yandex indexing
+  const sitemapUrls = [
+    { loc: `${SITE_URL}/`, priority: '1.0', changefreq: 'daily' },
+    { loc: `${SITE_URL}/?lang=ar`, priority: '0.95', changefreq: 'daily' },
+    { loc: `${SITE_URL}/llms.txt`, priority: '0.9', changefreq: 'daily' },
+    { loc: `${SITE_URL}/llms-full.txt`, priority: '0.85', changefreq: 'daily' },
+    { loc: `${SITE_URL}/feed.xml`, priority: '0.8', changefreq: 'daily' },
+    { loc: `${SITE_URL}/api/v1/openapi.json`, priority: '0.8', changefreq: 'weekly' },
+    ...compactItems.slice(0, 200).map((item) => ({
+      loc: `${SITE_URL}/?skill=${encodeURIComponent(item.id)}`,
+      priority: item.featured ? '0.9' : '0.7',
+      changefreq: 'daily',
+    })),
+  ];
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemapUrls.map(
+      (u) =>
+        `  <url><loc>${escapeXml(u.loc)}</loc><lastmod>${nowIso.slice(0, 10)}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`
+    ),
+    '</urlset>',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml);
+
+  // Write RSS 2.0 feed.xml
+  const feedItems = compactItems.filter((i) => !i.trust.quarantined).slice(0, 50);
+  const rssXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '  <channel>',
+    '    <title>SkillTrust — Global AI Agent Skills, MCP Servers &amp; Plugins Security Registry</title>',
+    `    <link>${escapeXml(SITE_URL)}/</link>`,
+    `    <atom:link href="${escapeXml(SITE_URL)}/feed.xml" rel="self" type="application/rss+xml" />`,
+    `    <description>Daily security-audited registry of ${stats.total.toLocaleString()} AI agent skills (SKILL.md), MCP servers, and plugins.</description>`,
+    `    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>`,
+    ...feedItems.map(
+      (item) => `    <item>
+      <title>${escapeXml(`[${item.kind.toUpperCase()} · Grade ${item.trust.grade} (${item.trust.score}/100)] ${item.title}`)}</title>
+      <link>${escapeXml(`${SITE_URL}/?skill=${encodeURIComponent(item.id)}`)}</link>
+      <guid isPermaLink="true">${escapeXml(`${SITE_URL}/?skill=${encodeURIComponent(item.id)}`)}</guid>
+      <description>${escapeXml(`${item.description} — Audited by SkillTrust (SHA-256: ${item.trust.sha256}, Category: ${item.category}, Owner: ${item.owner}).`)}</description>
+      <pubDate>${new Date().toUTCString()}</pubDate>
+    </item>`
+    ),
+    '  </channel>',
+    '</rss>',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'feed.xml'), rssXml);
+
+  // Write .well-known AI & Agent Discovery files + RFC 9116 security.txt
+  const aiPlugin = {
+    schema_version: 'v1',
+    name_for_human: 'SkillTrust Security Registry',
+    name_for_model: 'skilltrust',
+    description_for_human: `Search and verify security trust scores across ${stats.total.toLocaleString()} AI agent skills, MCP servers, and plugins.`,
+    description_for_model: `Read-only global security registry indexing ${stats.total.toLocaleString()} audited SKILL.md skills, MCP servers, and plugins with zero-LLM trust scores (0-100, Grade A-F) and SHA-256 digests.`,
+    auth: { type: 'none' },
+    api: { type: 'openapi', url: `${SITE_URL}/api/v1/openapi.json` },
+    logo_url: `${SITE_URL}/favicon.svg`,
+    contact_email: CONTACT_EMAIL,
+    legal_info_url: `${SITE_URL}/`,
+  };
+  fs.writeFileSync(path.join(WELL_KNOWN_DIR, 'ai-plugin.json'), JSON.stringify(aiPlugin, null, 2));
+
+  const agentCard = {
+    name: 'SkillTrust Global Security Registry',
+    description: `Global trust-scored security registry indexing ${stats.total.toLocaleString()} AI agent skills (SKILL.md), MCP servers, and plugins with deterministic zero-LLM scanning and SHA-256 integrity pinning.`,
+    url: `${SITE_URL}/`,
+    version: '1.1.0',
+    capabilities: { streaming: false, pushNotifications: false },
+    endpoints: {
+      index: `${SITE_URL}/api/v1/index.json`,
+      catalogNdjson: `${SITE_URL}/api/v1/catalog.ndjson`,
+      llmsTxt: `${SITE_URL}/llms.txt`,
+      llmsFullTxt: `${SITE_URL}/llms-full.txt`,
+      openapi: `${SITE_URL}/api/v1/openapi.json`,
+    },
+    stats: {
+      total: stats.total,
+      mcps: stats.mcps,
+      skills: stats.skills,
+      plugins: stats.plugins,
+      activeSources: stats.activeSources,
+    },
+    contact: { email: CONTACT_EMAIL },
+  };
+  fs.writeFileSync(path.join(WELL_KNOWN_DIR, 'agent-card.json'), JSON.stringify(agentCard, null, 2));
+
+  const securityTxt = [
+    `Contact: mailto:${CONTACT_EMAIL}`,
+    `Preferred-Languages: ar, en`,
+    `Canonical: ${SITE_URL}/.well-known/security.txt`,
+    `Policy: ${SITE_URL}/`,
+    'Expires: 2028-12-31T23:59:59.000Z',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(WELL_KNOWN_DIR, 'security.txt'), securityTxt);
+  fs.writeFileSync(path.join(PUBLIC_DIR, '.nojekyll'), '');
+
   console.log(
-    `[SkillTrust Global Sync] Indexed ${stats.total.toLocaleString()} artifacts (MCP Registry: ${officialMcpCount}, Awesome MCP: ${awesomeMcpCount}, Awesome Skills: ${awesomeSkillsCount}, Core: ${CORE_SOURCES.length}) | Verified: ${stats.verified} | Quarantined: ${stats.quarantined} | Shards: ${shards.size}`
+    `[SkillTrust Global Sync] Indexed ${stats.total.toLocaleString()} artifacts across ${stats.activeSources} ecosystems (MCPs: ${stats.mcps.toLocaleString()} | Skills: ${stats.skills.toLocaleString()} | Plugins: ${stats.plugins.toLocaleString()} | MENA: ${stats.mena}) | Verified: ${stats.verified} | Quarantined: ${stats.quarantined} | Shards: ${shards.size}`
   );
 }
 

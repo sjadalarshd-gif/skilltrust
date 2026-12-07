@@ -2,7 +2,7 @@
   "id": "mena-arabic-rtl-ui",
   "title": "Arabic RTL & Bilingual Design System",
   "titleAr": "تصميم واجهات عربية RTL وثنائية اللغة",
-  "description": "Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation, and s",
+  "description": "Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation, ",
   "kind": "skill",
   "category": "MENA & Arabic",
   "region": "mena",
@@ -83,5 +83,5 @@
   "findings": [],
   "contentRedacted": false,
   "contentPreview": "---\nname: arabic-rtl-ui\ndescription: Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation, and seamless RTL/LTR switching.\nlicense: MIT\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: skilltrust-mena\n  version: \"1.1.0\"\n---\n\n# Arabic RTL & Bilingual UI Craft\n1. Always use CSS logical properties (inline-start, inline-end, ps-*, pe-*).\n2. Wrap code blocks, CLI commands, and SHA-256 hashes in dir=\"ltr\".\n",
-  "scannedAt": "2026-12-07T21:46:07.701Z"
+  "scannedAt": "2026-12-07T22:58:49.628Z"
 }

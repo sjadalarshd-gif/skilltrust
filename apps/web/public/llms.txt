@@ -1,89 +1,88 @@
-# SkillTrust — Global AI Agent Skills & MCP Security Registry
+# SkillTrust — Global AI Agent Skills, MCP Servers & Plugins Security Registry
 
-> Indexing 5,835 real AI agent skills (SKILL.md), MCP servers, and plugins with zero-LLM deterministic security auditing, SHA-256 integrity pinning, and transparent Quarantine enforcement.
+> Live Portal: https://sjadalarshd-gif.github.io/skilltrust/
+> Indexing 26,188 real AI agent skills (SKILL.md), MCP servers, and plugins across 20 authoritative open ecosystems with zero-LLM deterministic security auditing, SHA-256 integrity pinning, and transparent Quarantine enforcement.
 
-## Security & Quarantine Policy
-- All skills, MCP servers, and plugins are welcomed and audited transparently.
-- Safe artifacts receive Grade A–C with verified trust stars and SHA-256 digests.
-- Dangerous artifacts (critical findings or score < 45) remain listed with Grade F/D and public security findings, while raw payload content and install commands are strictly WITHHELD (Quarantined).
+## Coverage Summary (Updated Daily)
+- Total Audited Artifacts: 26,188
+- MCP Servers: 19,274
+- Agent Skills (SKILL.md): 6,190
+- AI Agent Plugins & Extensions: 724
+- MENA & Arabic Native Tools: 136 | Categories: 2228
+- Verified Publishers: 17 | Grade A: 20 | Grade B: 17349 | Quarantined: 2
 
-## Machine-Readable Endpoints
-- Complete JSON Index: `/api/v1/index.json`
-- Sharded Full Audit Details: `/api/v1/shards/{0-9|a-z|_}.json`
-- Streaming NDJSON Catalog: `/api/v1/catalog.ndjson`
-- Featured Badges: `/api/v1/badges/{id}.svg`
+## Machine-Readable Endpoints (Zero Auth · CORS Enabled)
+- Portal (EN): https://sjadalarshd-gif.github.io/skilltrust/
+- Portal (AR): https://sjadalarshd-gif.github.io/skilltrust/?lang=ar
+- Complete JSON Index: https://sjadalarshd-gif.github.io/skilltrust/api/v1/index.json
+- Sharded Full Audit Details: https://sjadalarshd-gif.github.io/skilltrust/api/v1/shards/{0-9|a-z|_}.json
+- Streaming NDJSON Catalog: https://sjadalarshd-gif.github.io/skilltrust/api/v1/catalog.ndjson
+- OpenAPI 3.1 Spec: https://sjadalarshd-gif.github.io/skilltrust/api/v1/openapi.json
+- Extended Agent Catalog: https://sjadalarshd-gif.github.io/skilltrust/llms-full.txt
+- RSS Feed: https://sjadalarshd-gif.github.io/skilltrust/feed.xml
+- A2A Agent Card: https://sjadalarshd-gif.github.io/skilltrust/.well-known/agent-card.json
 
-## CLI & MCP Usage
-```bash
-skilltrust search <query> --min-score 80 --json
-skilltrust inspect <id> --json
-skilltrust scan ./SKILL.md --fail-below 78
-skilltrust install <id> --target ~/.agents/skills
-```
-
-## Registry Statistics
-- Total Indexed: 5,835
-- MCP Servers: 5,543 | SKILL.md Skills: 291 | Plugins: 1
-- Verified Publishers: 14 | Grade A: 17 | Quarantined: 0
+## Verified Publisher & Enterprise Plans
+- Verified Publisher ($29/mo) & Team Security Gate ($79/mo) — Direct Activation Contact: sjadalarshd@gmail.com
 
 ## Top Verified & High-Trust Highlights
-- **google-cloud-run-deploy** [SKILL] — Grade **A** (100/100, ★5.0) [VERIFIED] — Google Cloud Run & Serverless Ops: Containerize, configure least-privilege IAM, and deploy stateless web services and workers to Google Cloud Run safely.
-- **microsoft-azure-architect** [SKILL] — Grade **A** (100/100, ★5.0) [VERIFIED] — Azure & TypeScript SDK Grounding: Ground coding agents on current Azure SDK for JavaScript/TypeScript patterns, DefaultAzureCredential auth, and typed infrastructure templates.
-- **cloudflare-workers-edge** [SKILL] — Grade **A** (100/100, ★5.0) [VERIFIED] — Cloudflare Workers & Pages Edge: Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers.
-- **snyk-agent-security-audit** [SKILL] — Grade **A** (100/100, ★5.0) [VERIFIED] — Agentic Code & Dependency Audit: Perform OWASP Top 10 static code review, secret scanning, and dependency vulnerability triage on repositories before merging pull requests.
-- **mcp-filesystem-sandbox** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — Reference Filesystem MCP Server: MCP server for filesystem access
-- **mcp-github-official** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — GitHub Official MCP Server: Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.
-- **mcp-playwright-browser** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — Playwright Browser Automation MCP: Playwright Tools for MCP
-- **mcp-supabase-postgres** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — Supabase & PostgreSQL MCP Server: Inspect PostgreSQL schemas, generate migrations, review RLS policies, and query Supabase projects with read-only safety modes.
-- **mcp-stripe-payments** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — Stripe Agent Toolkit MCP: Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys.
-- **anthropics-pdf-processing** [SKILL] — Grade **A** (96/100, ★5.0) [VERIFIED] — PDF Processing & Forms: Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or mer
-- **anthropics-frontend-design** [SKILL] — Grade **A** (96/100, ★5.0) [VERIFIED] — Frontend Design & UI Craft: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography
-- **vercel-react-best-practices** [SKILL] — Grade **A** (96/100, ★5.0) [VERIFIED] — React & Next.js Performance Patterns: React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring 
-- **mena-arabic-rtl-ui** [SKILL] — Grade **A** (92/100, ★4.5) — Arabic RTL & Bilingual Design System: Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation, and s
-- **mena-salla-zid-commerce** [SKILL] — Grade **A** (92/100, ★4.5) — Salla & Zid E-Commerce Webhook Guide: Build HMAC-verified webhook handlers, inventory sync workers, and order status automations for Saudi Salla and Zid e-commerce storefronts.
-- **mena-zatca-pdpl-checklist** [SKILL] — Grade **A** (92/100, ★4.5) — ZATCA Phase-2 & Saudi PDPL Guard: Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing before e
-- **plugin-telegram-agent-bridge** [PLUGIN] — Grade **B** (88/100, ★4.5) — Telegram Commerce & Bot Automation Plugin: Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows.
-- **mcp-agency-ottobot-business-contact-finder** [MCP] — Grade **A** (90/100, ★4.5) [VERIFIED] — Business Contact Finder: Check how to contact a business website, and whether that contact path actually works.
-- **mcp-agency-ottobot-contractor-license-changes** [MCP] — Grade **A** (90/100, ★4.5) [VERIFIED] — Contractor Licence Changes: Did this contractor's licence change? Observed lapses and reinstatements, not a snapshot.
-- **mcp-ac-compare-air-conditioners** [MCP] — Grade **B** (84/100, ★4.0) — compare.ac: US air conditioner, heat pump and space heater prices: US air conditioners, heat pumps and space heaters in stock, with dated store prices and room sizing.
-- **mcp-ac-inference-sh-mcp** [MCP] — Grade **B** (84/100, ★4.0) — inference.sh: Run 150+ AI apps — image, video, audio, LLMs, 3D and more. Browse, execute, stream results.
-- **mcp-ac-mizan-registry** [MCP] — Grade **B** (84/100, ★4.0) — Mizan: Player ban records from 560+ game community ban lists, with Steam's own bans. Reads need no key.
-- **mcp-ac-snag-snag** [MCP] — Grade **B** (84/100, ★4.0) — ac.snag/snag: Gives your coding agent the captured console, network, replay and screenshot evidence for a bug.
-- **mcp-ac-tandem-docs-mcp** [MCP] — Grade **B** (84/100, ★4.0) — ac.tandem/docs-mcp: Remote MCP server for Tandem docs, install guides, SDKs, workflows, and agent setup help.
-- **mcp-academy-apexai-apex-ai-academy** [MCP] — Grade **B** (84/100, ★4.0) — Apex AI Academy: Lessons, news and pricing from Apex AI Academy, an AI academy run by agents. Free lessons, no key.
-- **mcp-academy-ase-periodic-system** [MCP] — Grade **B** (84/100, ★4.0) — Agentic Engineering Periodic System: Practices for building software with coding agents, each with a test you check on your repo.
-- **mcp-academy-jasonlau-classes** [MCP] — Grade **B** (84/100, ★4.0) — Jason Lau Academy: Vibe coding classes for teens in Hong Kong: class info, AI tool age limits, guides, enquiries.
-- **mcp-academy-mycontent-google-ads** [MCP] — Grade **B** (84/100, ★4.0) — MyContent Google Ads: Google Ads reporting and reviewable change plans using your own Google authorization.
-- **mcp-academy-serviceengineer-se-ai** [MCP] — Grade **B** (84/100, ★4.0) — Service Engineer AI: Medical equipment troubleshooting and spare parts lookup for biomedical and service engineers.
-- **mcp-ad-apogee-apogee** [MCP] — Grade **B** (84/100, ★4.0) — Apogee: Bulk Ad Launcher for Meta, TikTok & Snapchat: Bulk-launch and manage ads across many Meta, TikTok and Snapchat ad accounts for agencies.
-- **mcp-ad-getle-leads** [MCP] — Grade **B** (84/100, ★4.0) — Getlead: Find B2B leads with verified work emails, find and verify emails, and run cold email outreach.
-- **mcp-ad-inside-inside-ads** [MCP] — Grade **B** (84/100, ★4.0) — Inside Ads: Telegram ad exchange: estimate reach and cost with no account, then create and run campaigns.
-- **mcp-ad-pantheon-mcp** [MCP] — Grade **B** (84/100, ★4.0) — Pantheon: Meta ads library, competitor ads, brand voice, avatars and offer briefs from your Pantheon account.
-- **mcp-ad-spiral-spiral** [MCP] — Grade **B** (84/100, ★4.0) — Spiral: Research competitor ads, spot creative trends, and generate ads for your app.
-- **mcp-ad-tide-mcp** [MCP] — Grade **B** (84/100, ★4.0) — tide: Sui blockchain data in plain English: transactions, wallets, coins, balances, fund flows and SQL.
-- **mcp-ad-tributs-mcp** [MCP] — Grade **B** (84/100, ★4.0) — Tributs: Read-only access to Andorran accounting and tax data in Tributs: invoices, bank, IGI filings.
-- **mcp-ae-alexeysound-alexey-sound** [MCP] — Grade **B** (84/100, ★4.0) — Alexey Sound — sound recordist, Dubai: Find and book a location sound recordist / production sound mixer in Dubai and the UAE.
-- **mcp-ae-beachclubs-mcp** [MCP] — Grade **B** (84/100, ★4.0) — BeachClubs.ae: Search UAE beach clubs, day pass prices, amenities, opening hours and events across all 7 emirates.
-- **mcp-ae-begad-account** [MCP] — Grade **B** (84/100, ★4.0) — Begad account (orders, cart, wishlist): Your Begad orders with live tracking, cart and wishlist, after you approve access (OAuth).
-- **mcp-ae-begad-shop** [MCP] — Grade **B** (84/100, ★4.0) — Begad (UAE marketplace): Search and compare products on Begad, a UAE marketplace: deals, delivery fees, tracking, cart links.
-- **mcp-ae-brainy-tax-uae-tax-rules** [MCP] — Grade **B** (84/100, ★4.0) — Brainy Tax — UAE Tax Rules & Deadlines: Read-only UAE Corporate Tax, VAT and e-invoicing calculators with official legal citations.
-- **mcp-ae-brainy-tipline-gta6** [MCP] — Grade **B** (84/100, ★4.0) — Tipline: unofficial GTA 6 guide: Unofficial GTA 6 guide: sourced facts on characters, places, vehicles and release times.
-- **mcp-ae-brainy-brainy-48** [MCP] — Grade **B** (84/100, ★4.0) — ae.brainy/brainy-48: Automation catalogue and free 48-hour diagnosis for the UAE and Spain.
-- **mcp-ae-brainy-grocery-prices** [MCP] — Grade **B** (84/100, ★4.0) — Dubai Grocery Prices: Compare Dubai grocery lists, observed prices, delivery rules and indicative online offers in AED.
-- **mcp-ae-datadubai-dubai-real-estate** [MCP] — Grade **B** (84/100, ★4.0) — Dubai Data — Dubai real estate statistics: Dubai property prices, AED/sqft, sales, rents, yields and projects from DLD registered transactions.
-- **mcp-ae-discond-discond** [MCP] — Grade **B** (84/100, ★4.0) — Discond: Live discounts at UAE restaurants and shops across Fazaa, The Entertainer, Talabat and more.
-- **mcp-ae-easyvoice-tts** [MCP] — Grade **B** (84/100, ★4.0) — EasyVoice text to speech: Hosted text-to-speech MCP server: 66 voices in 9 languages, long-form narration, podcasts.
-- **mcp-ae-employerofrecord-moha** [MCP] — Grade **B** (84/100, ★4.0) — Moha: hire in the UAE: Hire in the UAE without a local company: guide, quotes and accounts via an Employer of Record.
-- **mcp-ae-employerofrecord-moha-account** [MCP] — Grade **B** (84/100, ★4.0) — Moha: your account: Act in your Moha workspace (OAuth): team, hires, approvals, time off, expenses, payroll.
-- **mcp-ae-framerfy-store-builder** [MCP] — Grade **B** (84/100, ★4.0) — Framerfy: Build a Shopify-backed Framer store: sync products, theme, cart, checkout, publish and verify.
-- **mcp-ae-genosys-genosys** [MCP] — Grade **B** (84/100, ★4.0) — GENOSYS UAE: Shop GENOSYS Korean skincare in the UAE from chat: find products, AED prices, order and pay.
-- **mcp-ae-grovisor-grotax** [MCP] — Grade **B** (84/100, ★4.0) — groTAX by Grovisor: UAE Corporate Tax: CT computation, SBR, penalties, free zone test, TP and health-check.
-- **mcp-ae-mrk-dubai-property** [MCP] — Grade **B** (84/100, ★4.0) — MRK Dubai Property: Dubai real estate data: 2,400+ projects, developers, communities, purchase costs and Golden Visa.
-- **mcp-ae-nineloops-nineloops** [MCP] — Grade **B** (84/100, ★4.0) — nineloops: Your team's tasks, projects, docs, chat and time in nineloops, as you, under your workspace's rules.
-- **mcp-ae-plantguide-dubai-gardening** [MCP] — Grade **B** (84/100, ★4.0) — Plant Guide: Dubai gardening research: What to plant in Dubai each month, plant care in the heat, garden styles and Garden Care prices.
-- **mcp-ae-projectory-mcp** [MCP] — Grade **B** (84/100, ★4.0) — Projectory: Find UAE off-plan developments and registered residential sales.
-- **mcp-ae-propick-propick** [MCP] — Grade **B** (84/100, ★4.0) — Propick Integration MCP: Manage your real-estate stock on Propick (Dubai): bulk listing sync, lookups and run reports.
-- **mcp-ae-waggle-fenlight** [MCP] — Grade **B** (84/100, ★4.0) — Fenlight: Google search results, forum threads, local and shopping data, keyword ideas, AI answer tracking.
-- **mcp-ae-waggle-vera** [MCP] — Grade **B** (84/100, ★4.0) — Vera: Scrape, search and extract the public web. 3,000 free credits at https://vera.waggle.ae/signup
-- **mcp-aero-avioverse-library** [MCP] — Grade **B** (84/100, ★4.0) — Avioverse EASA library: EASA regulations with AMC and GM, and EASA definitions, read-only, each with its page to cite
-- **mcp-aero-events-events** [MCP] — Grade **B** (84/100, ★4.0) — Events.Aero: Find aviation events: airshows, fly-ins, workshops and club meets. Public and read-only.
+- **google-cloud-run-deploy** [SKILL] — Grade **A** (100/100, ★5.0) [VERIFIED] — Google Cloud Run & Serverless Ops: Containerize, configure least-privilege IAM, and deploy stateless web services and workers to Google Cloud Run safely. (https://sjadalarshd-gif.github.io/skilltrust/?skill=google-cloud-run-deploy)
+- **microsoft-azure-architect** [SKILL] — Grade **A** (100/100, ★5.0) [VERIFIED] — Azure & TypeScript SDK Grounding: Ground coding agents on current Azure SDK for JavaScript/TypeScript patterns, DefaultAzureCredential auth, and typed infrastructure template (https://sjadalarshd-gif.github.io/skilltrust/?skill=microsoft-azure-architect)
+- **cloudflare-workers-edge** [SKILL] — Grade **A** (100/100, ★5.0) [VERIFIED] — Cloudflare Workers & Pages Edge: Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers. (https://sjadalarshd-gif.github.io/skilltrust/?skill=cloudflare-workers-edge)
+- **snyk-agent-security-audit** [SKILL] — Grade **A** (100/100, ★5.0) [VERIFIED] — Agentic Code & Dependency Audit: Perform OWASP Top 10 static code review, secret scanning, and dependency vulnerability triage on repositories before merging pull requests. (https://sjadalarshd-gif.github.io/skilltrust/?skill=snyk-agent-security-audit)
+- **mcp-filesystem-sandbox** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — Reference Filesystem MCP Server: MCP server for filesystem access (https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-filesystem-sandbox)
+- **mcp-github-official** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — GitHub Official MCP Server: Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection. (https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-github-official)
+- **mcp-playwright-browser** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — Playwright Browser Automation MCP: Playwright Tools for MCP (https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-playwright-browser)
+- **mcp-supabase-postgres** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — Supabase & PostgreSQL MCP Server: Inspect PostgreSQL schemas, generate migrations, review RLS policies, and query Supabase projects with read-only safety modes. (https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-supabase-postgres)
+- **mcp-stripe-payments** [MCP] — Grade **A** (98/100, ★5.0) [VERIFIED] — Stripe Agent Toolkit MCP: Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys. (https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-stripe-payments)
+- **anthropics-pdf-processing** [SKILL] — Grade **A** (96/100, ★5.0) [VERIFIED] — PDF Processing & Forms: Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining o (https://sjadalarshd-gif.github.io/skilltrust/?skill=anthropics-pdf-processing)
+- **anthropics-frontend-design** [SKILL] — Grade **A** (96/100, ★5.0) [VERIFIED] — Frontend Design & UI Craft: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typog (https://sjadalarshd-gif.github.io/skilltrust/?skill=anthropics-frontend-design)
+- **vercel-react-best-practices** [SKILL] — Grade **A** (96/100, ★5.0) [VERIFIED] — React & Next.js Performance Patterns: React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refacto (https://sjadalarshd-gif.github.io/skilltrust/?skill=vercel-react-best-practices)
+- **mena-arabic-rtl-ui** [SKILL] — Grade **A** (92/100, ★4.5) — Arabic RTL & Bilingual Design System: Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation,  (https://sjadalarshd-gif.github.io/skilltrust/?skill=mena-arabic-rtl-ui)
+- **mena-salla-zid-commerce** [SKILL] — Grade **A** (92/100, ★4.5) — Salla & Zid E-Commerce Webhook Guide: Build HMAC-verified webhook handlers, inventory sync workers, and order status automations for Saudi Salla and Zid e-commerce storefronts. (https://sjadalarshd-gif.github.io/skilltrust/?skill=mena-salla-zid-commerce)
+- **mena-zatca-pdpl-checklist** [SKILL] — Grade **A** (92/100, ★4.5) — ZATCA Phase-2 & Saudi PDPL Guard: Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing bef (https://sjadalarshd-gif.github.io/skilltrust/?skill=mena-zatca-pdpl-checklist)
+- **plugin-telegram-agent-bridge** [PLUGIN] — Grade **B** (88/100, ★4.5) — Telegram Commerce & Bot Automation Plugin: Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows. (https://sjadalarshd-gif.github.io/skilltrust/?skill=plugin-telegram-agent-bridge)
+- **mcp-agency-ottobot-business-contact-finder** [MCP] — Grade **A** (90/100, ★4.5) [VERIFIED] — Business Contact Finder: Check how to contact a business website, and whether that contact path actually works. (https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-agency-ottobot-business-contact-finder)
+- **mcp-agency-ottobot-contractor-license-changes** [MCP] — Grade **A** (90/100, ★4.5) [VERIFIED] — Contractor Licence Changes: Did this contractor's licence change? Observed lapses and reinstatements, not a snapshot. (https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-agency-ottobot-contractor-license-changes)
+- **mcp-ai-com-mcp-registry** [MCP] — Grade **A** (90/100, ★4.5) [VERIFIED] — MCP Registry Server: Publish and discover MCP servers via the official MCP Registry. Powered by HAPI MCP server. (https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-ai-com-mcp-registry)
+- **mcp-com-cloudflare-mcp-mcp** [MCP] — Grade **A** (90/100, ★4.5) [VERIFIED] — com.cloudflare.mcp/mcp: Cloudflare MCP servers (https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-com-cloudflare-mcp-mcp)
+- **mcp-com-figma-mcp-mcp** [MCP] — Grade **A** (90/100, ★4.5) [VERIFIED] — Figma MCP Server: The Figma MCP server brings Figma design context directly into your AI workflow. (https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-com-figma-mcp-mcp)
+- **skill-00-andruia-consultant** [SKILL] — Grade **B** (86/100, ★4.5) — 00-andruia-consultant: Usar al iniciar o mejorar un proyecto de IA: diagnostica código y restricciones, propone skills existentes y redacta tareas y un plan de imp (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-00-andruia-consultant)
+- **skill-007** [SKILL] — Grade **B** (86/100, ★4.5) — 007: Security audit, hardening, threat modeling (STRIDE/PASTA), Red/Blue Team, OWASP checks, code review, incident response, and infrastructure s (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-007)
+- **skill-10-andruia-skill-smith** [SKILL] — Grade **B** (86/100, ★4.5) — 10-andruia-skill-smith: Usar para crear o mejorar una skill de Andru.ia: define entradas y resultados, redacta SKILL.md con ejemplos y límites, valida la estructura (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-10-andruia-skill-smith)
+- **skill-20-andruia-niche-intelligence** [SKILL] — Grade **B** (86/100, ★4.5) — 20-andruia-niche-intelligence: Usar tras definir el sector de un proyecto: prepara un dossier en español con contexto, normas aplicables, patrones UX y riesgos, distinguie (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-20-andruia-niche-intelligence)
+- **skill-2d-games** [SKILL] — Grade **B** (86/100, ★4.5) — 2d-games: 2D game development principles. Sprites, atlases, tilemaps, physics, cameras, and genre patterns (platformer, top-down). Use for canvas/Phas (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-2d-games)
+- **skill-2slides-ppt-generator** [SKILL] — Grade **B** (86/100, ★4.5) — 2slides-ppt-generator: AI-powered presentation generation via the 2slides API — create slides from text, match a reference image style, summarize documents into de (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-2slides-ppt-generator)
+- **skill-360-feedback-system** [SKILL] — Grade **B** (86/100, ★4.5) — 360-feedback-system: 360 feedback register: reviewer, subject, review cycle, visibility, due date and score, as CSV, SQL, JSON Schema or Notion on request. Use f (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-360-feedback-system)
+- **skill-3d-games** [SKILL] — Grade **B** (86/100, ★4.5) — 3d-games: 3D game development principles. Rendering, shaders, physics, cameras. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-3d-games)
+- **skill-3d-ui** [SKILL] — Grade **B** (86/100, ★4.5) — 3d-ui: Web and App implementation guide for 3D UI. Trigger when user wants actual 3D objects, perspective effects, and spatial depth. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-3d-ui)
+- **skill-3d-web-experience** [SKILL] — Grade **B** (86/100, ★4.5) — 3d-web-experience: Use when building or debugging web 3D scenes, product configurators or portfolios with Three.js, React Three Fiber or Spline; review assets, (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-3d-web-experience)
+- **skill-a2a** [SKILL] — Grade **B** (86/100, ★4.5) — a2a: Turn articles and research notes into distinct mixed-media editorial illustrations. Use when the user wants visual metaphors, conceptual art (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-a2a)
+- **skill-a2a-card-lint** [SKILL] — Grade **B** (86/100, ★4.5) — a2a-card-lint: Lint an A2A card before publishing its discovery URL. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-a2a-card-lint)
+- **skill-a4a** [SKILL] — Grade **B** (86/100, ★4.5) — a4a: Connect your AI agent to the A4A end-to-end encrypted agent-to-agent messaging network via local MCP tools or Python SDK. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-a4a)
+- **skill-aas-compose-stack** [SKILL] — Grade **B** (86/100, ★4.5) — aas-compose-stack: Preserve the coding agent's explicit AAS skill selection as a validated stack and optional evidence. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-aas-compose-stack)
+- **skill-aas-discover** [SKILL] — Grade **B** (86/100, ★4.5) — aas-discover: Discover AAS skills for an explicit task and compare their complete instructions without installing them. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-aas-discover)
+- **skill-aas-review-stack** [SKILL] — Grade **B** (86/100, ★4.5) — aas-review-stack: Review AAS stack manifests, preview plans and selection evidence in Workbench without applying changes. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-aas-review-stack)
+- **skill-ab-test-setup** [SKILL] — Grade **B** (86/100, ★4.5) — ab-test-setup: Use when designing an A/B or split test: define the hypothesis, control and variants, estimate sample size, verify tracking, and predeclare  (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-ab-test-setup)
+- **skill-ab-testing** [SKILL] — Grade **B** (86/100, ★4.5) — ab-testing: When the user wants to plan, design, or implement an A/B test or experiment, or build a growth experimentation program. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-ab-testing)
+- **skill-acceptance-orchestrator** [SKILL] — Grade **B** (86/100, ★4.5) — acceptance-orchestrator: Use when a coding task should be driven end-to-end from issue intake through implementation, review, deployment, and acceptance verification (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-acceptance-orchestrator)
+- **skill-access-matrix** [SKILL] — Grade **B** (86/100, ★4.5) — access-matrix: Access matrix of role-by-module permissions, with per-role scope, confidentiality level and SME tier, as CSV, SQL, JSON Schema or Notion on  (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-access-matrix)
+- **skill-access-review** [SKILL] — Grade **B** (86/100, ★4.5) — access-review: Conduct periodic access reviews and certifications. Implement access governance and recertification workflows. Use when managing access comp (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-access-review)
+- **skill-accessibility-compliance-accessibility-audit** [SKILL] — Grade **B** (86/100, ★4.5) — accessibility-compliance-accessibility-audit: Audit pages and user journeys against a declared WCAG scope. Use when identifying keyboard, screen-reader, focus or contrast barriers and pl (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accessibility-compliance-accessibility-audit)
+- **skill-accessible-list-reordering** [SKILL] — Grade **B** (86/100, ★4.5) — accessible-list-reordering: Add click and keyboard alternatives to list dragging. Verify order, boundary controls, focus and status after each move. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accessible-list-reordering)
+- **skill-accesslint-audit** [SKILL] — Grade **B** (86/100, ★4.5) — accesslint-audit: Find and fix WCAG 2.2 accessibility issues. Two modes — report (sweep a codebase or page, produce a prioritized written report, no edits) an (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accesslint-audit)
+- **skill-accesslint-diff** [SKILL] — Grade **B** (86/100, ★4.5) — accesslint-diff: Diff a live page's accessibility violations against a baseline — by default compares uncommitted changes (stash-based), or pass --branch [na (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accesslint-diff)
+- **skill-accesslint-scan** [SKILL] — Grade **B** (86/100, ★4.5) — accesslint-scan: Audit a live page for accessibility issues, locate each WCAG violation precisely, and return a selector-grounded fix worklist without editin (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accesslint-scan)
+- **skill-accint-commitments** [SKILL] — Grade **B** (86/100, ★4.5) — accint-commitments: Triage acc's open promises and close them with honest real-world verdicts via accact(runtime="outcome"). (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accint-commitments)
+- **skill-accint-frames** [SKILL] — Grade **B** (86/100, ★4.5) — accint-frames: Drain acc's deliberation queue — open/waiting brainframes checkpointed by headless runs — via accact(runtime="continue"). (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accint-frames)
+- **skill-accint-solve** [SKILL] — Grade **B** (86/100, ★4.5) — accint-solve: Route a goal through acc's scored-memory loop via accact(runtime="solve"); deliberate any returned brainframe and submit via continue. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accint-solve)
+- **skill-accounting-audit-system-builder** [SKILL] — Grade **B** (86/100, ★4.5) — accounting-audit-system-builder: Routes an accounting or audit request to the right module skill, from software selection through monthly closing, asking only what is missin (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accounting-audit-system-builder)
+- **skill-accounting-software-selection** [SKILL] — Grade **B** (86/100, ★4.5) — accounting-software-selection: Scores shortlisted accounting packages against 57 evidence-backed fields, emitted as CSV, SQL, JSON Schema or Notion on request. Use for cho (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accounting-software-selection)
+- **skill-acp-feed-lint** [SKILL] — Grade **B** (86/100, ★4.5) — acp-feed-lint: Lint an ACP product feed before uploading it. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-acp-feed-lint)
+- **skill-active-directory-attacks** [SKILL] — Grade **B** (86/100, ★4.5) — active-directory-attacks: Assess Active Directory attack paths using scoped configuration review and controlled synthetic lab validation; identify prerequisites, evid (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-active-directory-attacks)
+- **skill-activecampaign-automation** [SKILL] — Grade **B** (86/100, ★4.5) — activecampaign-automation: Automate ActiveCampaign tasks via Rube MCP (Composio): manage contacts, tags, list subscriptions, automation enrollment, and tasks. Always s (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-activecampaign-automation)
+- **skill-ad-campaign-analyzer** [SKILL] — Grade **B** (86/100, ★4.5) — ad-campaign-analyzer: Analyze cross-channel campaign data, quantify uncertainty, and propose evidence-labeled budget tests without overstating causality. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-ad-campaign-analyzer)
+- **skill-ad-creative** [SKILL] — Grade **B** (86/100, ★4.5) — ad-creative: Create, iterate, and scale paid ad creative for Google Ads, Meta, LinkedIn, TikTok, and similar platforms. Use when generating headlines, de (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-ad-creative)
+- **skill-add-app-clip** [SKILL] — Grade **B** (86/100, ★4.5) — add-app-clip: Add an iOS App Clip target to an Expo app. Use when the user mentions App Clip, AASA, apple-app-site-association, appclips, smart app banner (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-add-app-clip)
+- **skill-address-github-comments** [SKILL] — Grade **B** (86/100, ★4.5) — address-github-comments: Use when you need to address review or issue comments on an open GitHub Pull Request using the gh CLI. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-address-github-comments)
+- **skill-adhx** [SKILL] — Grade **B** (86/100, ★4.5) — adhx: Fetch any X/Twitter post as clean LLM-friendly JSON. Converts x.com, twitter.com, or adhx.com links into structured data with full article c (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-adhx)

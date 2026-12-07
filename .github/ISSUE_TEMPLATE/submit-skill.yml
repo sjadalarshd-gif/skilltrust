@@ -1,0 +1,47 @@
+name: Submit Skill, MCP Server, or Plugin
+description: Submit a public SKILL.md, MCP server, or AI agent plugin to be audited and indexed in SkillTrust.
+title: "[Submit] "
+labels: ["submission", "audit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit any public **SKILL.md**, **MCP server**, or **AI Agent Plugin** to SkillTrust.
+        All submissions undergo deterministic zero-LLM security auditing, SHA-256 pinning, and 4-pillar trust scoring.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Artifact Type
+      options:
+        - SKILL.md (Agent Skill)
+        - MCP Server
+        - AI Agent Plugin / Extension
+    validations:
+      required: true
+  - type: input
+    id: repo_url
+    attributes:
+      label: Public Repository URL (HTTPS)
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      placeholder: e.g. PostgreSQL Safe Inspector MCP
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description & Security Notes
+      placeholder: Briefly describe what this skill/MCP/plugin does and what permissions it requires.
+    validations:
+      required: true
+  - type: checkboxes
+    id: verified_opt
+    attributes:
+      label: Optional Priority Verification
+      options:
+        - label: I am interested in the Verified Publisher badge ($29/mo) — contact sjadalarshd@gmail.com

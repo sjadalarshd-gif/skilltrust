@@ -81,5 +81,5 @@
   "findings": [],
   "contentRedacted": false,
   "contentPreview": "{\n  \"name\": \"telegram-commerce-plugin\",\n  \"description\": \"Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows.\",\n  \"license\": \"MIT\",\n  \"version\": \"1.1.0\",\n  \"capabilities\": [\n    \"skills\",\n    \"hooks\"\n  ]\n}",
-  "scannedAt": "2026-12-07T21:46:07.702Z"
+  "scannedAt": "2026-12-07T22:58:49.633Z"
 }

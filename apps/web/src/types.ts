@@ -13,6 +13,8 @@ export interface RegistryStats {
   plugins: number;
   mena: number;
   categories: number;
+  activeSources?: number;
+  sources?: Record<string, number>;
 }
 
 export interface RegistryItem {

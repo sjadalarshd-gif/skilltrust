@@ -81,5 +81,5 @@
   "findings": [],
   "contentRedacted": false,
   "contentPreview": "{\n  \"name\": \"stripe-agent-toolkit\",\n  \"description\": \"Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
-  "scannedAt": "2026-12-07T21:46:07.700Z"
+  "scannedAt": "2026-12-07T22:58:49.625Z"
 }

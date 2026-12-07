@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SkillTrust — Global AI Agent Skills, MCP Servers &amp; Plugins Security Registry</title>
+    <link>https://sjadalarshd-gif.github.io/skilltrust/</link>
+    <atom:link href="https://sjadalarshd-gif.github.io/skilltrust/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Daily security-audited registry of 26,188 AI agent skills (SKILL.md), MCP servers, and plugins.</description>
+    <lastBuildDate>Mon, 07 Dec 2026 22:58:55 GMT</lastBuildDate>
+    <item>
+      <title>[SKILL · Grade A (100/100)] Google Cloud Run &amp; Serverless Ops</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=google-cloud-run-deploy</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=google-cloud-run-deploy</guid>
+      <description>Containerize, configure least-privilege IAM, and deploy stateless web services and workers to Google Cloud Run safely. — Audited by SkillTrust (SHA-256: 04cdeb162a519d42, Category: Cloud &amp; DevOps, Owner: google).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade A (100/100)] Azure &amp; TypeScript SDK Grounding</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=microsoft-azure-architect</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=microsoft-azure-architect</guid>
+      <description>Ground coding agents on current Azure SDK for JavaScript/TypeScript patterns, DefaultAzureCredential auth, and typed infrastructure template — Audited by SkillTrust (SHA-256: 8e3a272e1dc3817d, Category: Cloud &amp; DevOps, Owner: microsoft).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade A (100/100)] Cloudflare Workers &amp; Pages Edge</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=cloudflare-workers-edge</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=cloudflare-workers-edge</guid>
+      <description>Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers. — Audited by SkillTrust (SHA-256: c8b33d6702a0a8d3, Category: Cloud &amp; DevOps, Owner: cloudflare).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade A (100/100)] Agentic Code &amp; Dependency Audit</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=snyk-agent-security-audit</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=snyk-agent-security-audit</guid>
+      <description>Perform OWASP Top 10 static code review, secret scanning, and dependency vulnerability triage on repositories before merging pull requests. — Audited by SkillTrust (SHA-256: 4a9bf15d2596f579, Category: Security, Owner: snyk).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[MCP · Grade A (98/100)] Reference Filesystem MCP Server</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-filesystem-sandbox</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-filesystem-sandbox</guid>
+      <description>MCP server for filesystem access — Audited by SkillTrust (SHA-256: 532f14184add31d7, Category: Developer Tools, Owner: modelcontextprotocol).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[MCP · Grade A (98/100)] GitHub Official MCP Server</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-github-official</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-github-official</guid>
+      <description>Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection. — Audited by SkillTrust (SHA-256: 61e62f6807f78ed5, Category: Developer Tools, Owner: github).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[MCP · Grade A (98/100)] Playwright Browser Automation MCP</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-playwright-browser</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-playwright-browser</guid>
+      <description>Playwright Tools for MCP — Audited by SkillTrust (SHA-256: 5fbc2c81e0681865, Category: Testing &amp; QA, Owner: microsoft).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[MCP · Grade A (98/100)] Supabase &amp; PostgreSQL MCP Server</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-supabase-postgres</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-supabase-postgres</guid>
+      <description>Inspect PostgreSQL schemas, generate migrations, review RLS policies, and query Supabase projects with read-only safety modes. — Audited by SkillTrust (SHA-256: 60b74232245af3e8, Category: Databases, Owner: supabase).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[MCP · Grade A (98/100)] Stripe Agent Toolkit MCP</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-stripe-payments</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-stripe-payments</guid>
+      <description>Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys. — Audited by SkillTrust (SHA-256: 3eec3689dcde9158, Category: Payments &amp; Commerce, Owner: stripe).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade A (96/100)] PDF Processing &amp; Forms</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=anthropics-pdf-processing</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=anthropics-pdf-processing</guid>
+      <description>Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining o — Audited by SkillTrust (SHA-256: d1c7caf5f35eb7d3, Category: Documents, Owner: anthropics).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade A (96/100)] Frontend Design &amp; UI Craft</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=anthropics-frontend-design</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=anthropics-frontend-design</guid>
+      <description>Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typog — Audited by SkillTrust (SHA-256: d91970639e9f5c37, Category: UI / UX, Owner: anthropics).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade A (96/100)] React &amp; Next.js Performance Patterns</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=vercel-react-best-practices</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=vercel-react-best-practices</guid>
+      <description>React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refacto — Audited by SkillTrust (SHA-256: 71ed7794962fa6e8, Category: Frontend, Owner: vercel-labs).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade A (92/100)] Arabic RTL &amp; Bilingual Design System</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mena-arabic-rtl-ui</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mena-arabic-rtl-ui</guid>
+      <description>Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation,  — Audited by SkillTrust (SHA-256: 9e882b6828394cf5, Category: MENA &amp; Arabic, Owner: skilltrust-mena).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade A (92/100)] Salla &amp; Zid E-Commerce Webhook Guide</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mena-salla-zid-commerce</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mena-salla-zid-commerce</guid>
+      <description>Build HMAC-verified webhook handlers, inventory sync workers, and order status automations for Saudi Salla and Zid e-commerce storefronts. — Audited by SkillTrust (SHA-256: 7a04464afa4ab17f, Category: MENA &amp; Arabic, Owner: skilltrust-mena).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade A (92/100)] ZATCA Phase-2 &amp; Saudi PDPL Guard</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mena-zatca-pdpl-checklist</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mena-zatca-pdpl-checklist</guid>
+      <description>Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing bef — Audited by SkillTrust (SHA-256: 80b3673def37d310, Category: MENA &amp; Arabic, Owner: skilltrust-mena).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[PLUGIN · Grade B (88/100)] Telegram Commerce &amp; Bot Automation Plugin</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=plugin-telegram-agent-bridge</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=plugin-telegram-agent-bridge</guid>
+      <description>Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows. — Audited by SkillTrust (SHA-256: 0573bcd865557a55, Category: MENA &amp; Arabic, Owner: skilltrust-mena).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[MCP · Grade A (90/100)] Business Contact Finder</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-agency-ottobot-business-contact-finder</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-agency-ottobot-business-contact-finder</guid>
+      <description>Check how to contact a business website, and whether that contact path actually works. — Audited by SkillTrust (SHA-256: 05725c6d6c40360d, Category: Web &amp; Browser, Owner: modelcontextprotocol).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[MCP · Grade A (90/100)] Contractor Licence Changes</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-agency-ottobot-contractor-license-changes</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-agency-ottobot-contractor-license-changes</guid>
+      <description>Did this contractor&apos;s licence change? Observed lapses and reinstatements, not a snapshot. — Audited by SkillTrust (SHA-256: 173248f499ad36ec, Category: Did this contractor&apos;s licenc, Owner: modelcontextprotocol).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[MCP · Grade A (90/100)] MCP Registry Server</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-ai-com-mcp-registry</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-ai-com-mcp-registry</guid>
+      <description>Publish and discover MCP servers via the official MCP Registry. Powered by HAPI MCP server. — Audited by SkillTrust (SHA-256: 9147044cbac3e264, Category: Publish and discover MCP ser, Owner: modelcontextprotocol).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[MCP · Grade A (90/100)] com.cloudflare.mcp/mcp</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-com-cloudflare-mcp-mcp</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-com-cloudflare-mcp-mcp</guid>
+      <description>Cloudflare MCP servers — Audited by SkillTrust (SHA-256: b5da64c3af9b7411, Category: Cloud &amp; DevOps, Owner: cloudflare).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[MCP · Grade A (90/100)] Figma MCP Server</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-com-figma-mcp-mcp</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-com-figma-mcp-mcp</guid>
+      <description>The Figma MCP server brings Figma design context directly into your AI workflow. — Audited by SkillTrust (SHA-256: 6fa37a6e0ef1e2a5, Category: UI / UX &amp; Media, Owner: figma).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] 00-andruia-consultant</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-00-andruia-consultant</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-00-andruia-consultant</guid>
+      <description>Usar al iniciar o mejorar un proyecto de IA: diagnostica código y restricciones, propone skills existentes y redacta tareas y un plan de imp — Audited by SkillTrust (SHA-256: 2953979eb0fc4fbf, Category: UI / UX &amp; Media, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] 007</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-007</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-007</guid>
+      <description>Security audit, hardening, threat modeling (STRIDE/PASTA), Red/Blue Team, OWASP checks, code review, incident response, and infrastructure s — Audited by SkillTrust (SHA-256: 527abeb2f43d2cd6, Category: Security, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] 10-andruia-skill-smith</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-10-andruia-skill-smith</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-10-andruia-skill-smith</guid>
+      <description>Usar para crear o mejorar una skill de Andru.ia: define entradas y resultados, redacta SKILL.md con ejemplos y límites, valida la estructura — Audited by SkillTrust (SHA-256: d0730f88e087f689, Category: UI / UX &amp; Media, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] 20-andruia-niche-intelligence</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-20-andruia-niche-intelligence</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-20-andruia-niche-intelligence</guid>
+      <description>Usar tras definir el sector de un proyecto: prepara un dossier en español con contexto, normas aplicables, patrones UX y riesgos, distinguie — Audited by SkillTrust (SHA-256: cd49891b98853b6b, Category: UI / UX &amp; Media, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] 2d-games</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-2d-games</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-2d-games</guid>
+      <description>2D game development principles. Sprites, atlases, tilemaps, physics, cameras, and genre patterns (platformer, top-down). Use for canvas/Phas — Audited by SkillTrust (SHA-256: d6579a1a72dd5dd9, Category: Developer Tools, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] 2slides-ppt-generator</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-2slides-ppt-generator</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-2slides-ppt-generator</guid>
+      <description>AI-powered presentation generation via the 2slides API — create slides from text, match a reference image style, summarize documents into de — Audited by SkillTrust (SHA-256: 89b7db8882cdfe8b, Category: api-integration, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] 360-feedback-system</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-360-feedback-system</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-360-feedback-system</guid>
+      <description>360 feedback register: reviewer, subject, review cycle, visibility, due date and score, as CSV, SQL, JSON Schema or Notion on request. Use f — Audited by SkillTrust (SHA-256: 0534e5c1802f0308, Category: business, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] 3d-games</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-3d-games</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-3d-games</guid>
+      <description>3D game development principles. Rendering, shaders, physics, cameras. — Audited by SkillTrust (SHA-256: 4c1d24075294a889, Category: Developer Tools, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] 3d-ui</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-3d-ui</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-3d-ui</guid>
+      <description>Web and App implementation guide for 3D UI. Trigger when user wants actual 3D objects, perspective effects, and spatial depth. — Audited by SkillTrust (SHA-256: 121ffd259f73fcd2, Category: UI / UX &amp; Media, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] 3d-web-experience</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-3d-web-experience</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-3d-web-experience</guid>
+      <description>Use when building or debugging web 3D scenes, product configurators or portfolios with Three.js, React Three Fiber or Spline; review assets, — Audited by SkillTrust (SHA-256: a720c86be9165481, Category: UI / UX &amp; Media, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] a2a</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-a2a</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-a2a</guid>
+      <description>Turn articles and research notes into distinct mixed-media editorial illustrations. Use when the user wants visual metaphors, conceptual art — Audited by SkillTrust (SHA-256: ebb1872abe63b2e9, Category: creative, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] a2a-card-lint</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-a2a-card-lint</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-a2a-card-lint</guid>
+      <description>Lint an A2A card before publishing its discovery URL. — Audited by SkillTrust (SHA-256: 05ae763e0c850e3c, Category: Developer Tools, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] a4a</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-a4a</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-a4a</guid>
+      <description>Connect your AI agent to the A4A end-to-end encrypted agent-to-agent messaging network via local MCP tools or Python SDK. — Audited by SkillTrust (SHA-256: b90e9db8c5504e4d, Category: Communication, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] aas-compose-stack</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-aas-compose-stack</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-aas-compose-stack</guid>
+      <description>Preserve the coding agent&apos;s explicit AAS skill selection as a validated stack and optional evidence. — Audited by SkillTrust (SHA-256: f468d22fadee5558, Category: AI &amp; Agents, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] aas-discover</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-aas-discover</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-aas-discover</guid>
+      <description>Discover AAS skills for an explicit task and compare their complete instructions without installing them. — Audited by SkillTrust (SHA-256: 8800cd83cfda00e8, Category: AI &amp; Agents, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] aas-review-stack</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-aas-review-stack</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-aas-review-stack</guid>
+      <description>Review AAS stack manifests, preview plans and selection evidence in Workbench without applying changes. — Audited by SkillTrust (SHA-256: 41b057354d6b0edb, Category: AI &amp; Agents, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] ab-test-setup</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-ab-test-setup</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-ab-test-setup</guid>
+      <description>Use when designing an A/B or split test: define the hypothesis, control and variants, estimate sample size, verify tracking, and predeclare  — Audited by SkillTrust (SHA-256: 1f856e653162397a, Category: marketing, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] ab-testing</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-ab-testing</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-ab-testing</guid>
+      <description>When the user wants to plan, design, or implement an A/B test or experiment, or build a growth experimentation program. — Audited by SkillTrust (SHA-256: 2012f9d93d5cbc29, Category: Developer Tools, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] acceptance-orchestrator</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-acceptance-orchestrator</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-acceptance-orchestrator</guid>
+      <description>Use when a coding task should be driven end-to-end from issue intake through implementation, review, deployment, and acceptance verification — Audited by SkillTrust (SHA-256: 9c03811ff497f67d, Category: workflow, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] access-matrix</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-access-matrix</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-access-matrix</guid>
+      <description>Access matrix of role-by-module permissions, with per-role scope, confidentiality level and SME tier, as CSV, SQL, JSON Schema or Notion on  — Audited by SkillTrust (SHA-256: 23890e03be980c15, Category: business, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] access-review</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-access-review</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-access-review</guid>
+      <description>Conduct periodic access reviews and certifications. Implement access governance and recertification workflows. Use when managing access comp — Audited by SkillTrust (SHA-256: 7febc358b11529c7, Category: Security, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] accessibility-compliance-accessibility-audit</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accessibility-compliance-accessibility-audit</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accessibility-compliance-accessibility-audit</guid>
+      <description>Audit pages and user journeys against a declared WCAG scope. Use when identifying keyboard, screen-reader, focus or contrast barriers and pl — Audited by SkillTrust (SHA-256: 7042c93e762b23ea, Category: UI / UX &amp; Media, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] accessible-list-reordering</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accessible-list-reordering</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accessible-list-reordering</guid>
+      <description>Add click and keyboard alternatives to list dragging. Verify order, boundary controls, focus and status after each move. — Audited by SkillTrust (SHA-256: 252609621750a898, Category: Developer Tools, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] accesslint-audit</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accesslint-audit</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accesslint-audit</guid>
+      <description>Find and fix WCAG 2.2 accessibility issues. Two modes — report (sweep a codebase or page, produce a prioritized written report, no edits) an — Audited by SkillTrust (SHA-256: dfe56c48732f8aa0, Category: Web &amp; Browser, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] accesslint-diff</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accesslint-diff</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accesslint-diff</guid>
+      <description>Diff a live page&apos;s accessibility violations against a baseline — by default compares uncommitted changes (stash-based), or pass --branch [na — Audited by SkillTrust (SHA-256: 71471281b29cc762, Category: UI / UX &amp; Media, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] accesslint-scan</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accesslint-scan</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accesslint-scan</guid>
+      <description>Audit a live page for accessibility issues, locate each WCAG violation precisely, and return a selector-grounded fix worklist without editin — Audited by SkillTrust (SHA-256: f4598c9d8271a50f, Category: UI / UX &amp; Media, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] accint-commitments</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accint-commitments</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accint-commitments</guid>
+      <description>Triage acc&apos;s open promises and close them with honest real-world verdicts via accact(runtime=&quot;outcome&quot;). — Audited by SkillTrust (SHA-256: 4ab63b14b324084f, Category: project-management, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] accint-frames</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accint-frames</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accint-frames</guid>
+      <description>Drain acc&apos;s deliberation queue — open/waiting brainframes checkpointed by headless runs — via accact(runtime=&quot;continue&quot;). — Audited by SkillTrust (SHA-256: 381474158c4c0a0e, Category: AI &amp; Agents, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+    <item>
+      <title>[SKILL · Grade B (86/100)] accint-solve</title>
+      <link>https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accint-solve</link>
+      <guid isPermaLink="true">https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-accint-solve</guid>
+      <description>Route a goal through acc&apos;s scored-memory loop via accact(runtime=&quot;solve&quot;); deliberate any returned brainframe and submit via continue. — Audited by SkillTrust (SHA-256: 153d0bcdadb6bc9e, Category: AI &amp; Agents, Owner: sickn33).</description>
+      <pubDate>Mon, 07 Dec 2026 22:58:55 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

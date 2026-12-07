@@ -1,0 +1,94 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SkillTrust Global AI Agent Skills, MCP & Plugins Security Registry API",
+    "version": "1.1.0",
+    "description": "Zero-auth, CORS-enabled static registry indexing 26,188 audited AI agent skills (SKILL.md), MCP servers, and plugins with deterministic zero-LLM security scoring and SHA-256 pinning.",
+    "contact": {
+      "email": "sjadalarshd@gmail.com",
+      "url": "https://sjadalarshd-gif.github.io/skilltrust"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sjadalarshd-gif.github.io/skilltrust"
+    }
+  ],
+  "paths": {
+    "/api/v1/index.json": {
+      "get": {
+        "operationId": "getRegistryIndex",
+        "summary": "Fetch complete compact security-audited registry index",
+        "responses": {
+          "200": {
+            "description": "Registry index JSON with stats and all audited artifacts"
+          }
+        }
+      }
+    },
+    "/api/v1/shards/{shard}.json": {
+      "get": {
+        "operationId": "getRegistryShard",
+        "summary": "Fetch full 4-pillar security audit reports for a shard bucket (0-9, a-z, _)",
+        "parameters": [
+          {
+            "name": "shard",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Map of artifact IDs to full audit details"
+          }
+        }
+      }
+    },
+    "/api/v1/skills/{id}.json": {
+      "get": {
+        "operationId": "getFeaturedSkill",
+        "summary": "Fetch full deep-audited report for a curated/featured artifact",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Full artifact security audit JSON"
+          }
+        }
+      }
+    },
+    "/api/v1/catalog.ndjson": {
+      "get": {
+        "operationId": "streamCatalogNdjson",
+        "summary": "Stream all audited artifacts as newline-delimited JSON",
+        "responses": {
+          "200": {
+            "description": "NDJSON stream"
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "operationId": "getLlmsTxt",
+        "summary": "Fetch concise agent-first llms.txt discovery entrypoint",
+        "responses": {
+          "200": {
+            "description": "Plain text Markdown guide for LLMs and autonomous agents"
+          }
+        }
+      }
+    }
+  }
+}

@@ -49,17 +49,20 @@ export function AgentsDocs({ lang }: { lang: Lang }) {
         <CodePanel
           title={t.endpointsTitle}
           icon={<FileJson className="h-4 w-4 text-cyan-400" />}
-          code={`# Agent-friendly llms.txt entrypoint (progressive disclosure)
+          code={`# Agent-friendly llms.txt & extended llms-full.txt discovery
 curl -sS ${origin}/llms.txt
+curl -sS ${origin}/llms-full.txt
 
-# Streaming NDJSON catalog (all 5,800+ audited items, 1 JSON object/line)
+# Streaming NDJSON catalog (26,000+ audited skills, MCPs & plugins)
 curl -sS ${origin}/api/v1/catalog.ndjson | head -n 5
 
-# Complete JSON index (zero auth, CORS enabled)
+# Complete JSON index & OpenAPI 3.1 spec (zero auth, CORS enabled)
 curl -sS ${origin}/api/v1/index.json | jq '.stats'
+curl -sS ${origin}/api/v1/openapi.json
 
-# Sharded full 4-pillar audit report (36 balanced shards: 0-9, a-z)
-curl -sS ${origin}/api/v1/skills/anthropics-pdf-processing.json`}
+# A2A Agent Card & RSS Feed
+curl -sS ${origin}/.well-known/agent-card.json
+curl -sS ${origin}/feed.xml`}
         />
 
         <CodePanel

@@ -24,6 +24,6 @@ jobs:
         run: |
           git config user.name "skilltrust-bot"
           git config user.email "bot@skilltrust.dev"
-          git add apps/web/public/api apps/web/public/llms.txt
-          git diff --cached --quiet || git commit -m "chore(registry): daily automated security rescan"
+          git add apps/web/public/api apps/web/public/llms.txt apps/web/public/llms-full.txt apps/web/public/sitemap.xml apps/web/public/robots.txt apps/web/public/feed.xml apps/web/public/.well-known
+          git diff --cached --quiet || git commit -m "chore(registry): daily automated multi-ecosystem security rescan"
           git push

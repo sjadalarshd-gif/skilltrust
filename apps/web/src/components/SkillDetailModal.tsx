@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { X, Copy, Check, ExternalLink, ShieldAlert, Fingerprint, Terminal, Award, Lock } from 'lucide-react';
+import { X, Copy, Check, ExternalLink, ShieldAlert, Fingerprint, Terminal, Award, Lock, Share2, Sparkles } from 'lucide-react';
 import { renderTrustBadgeSvg } from '@skilltrust/scanner';
 import type { Lang, RegistryDetail, RegistryItem } from '../types';
 import { appBaseUrl, safeHttpsUrl } from '../types';
@@ -27,9 +27,10 @@ interface Props {
   item: RegistryItem;
   lang: Lang;
   onClose: () => void;
+  onRequestVerified?: (repoUrl: string) => void;
 }
 
-export function SkillDetailModal({ item, lang, onClose }: Props) {
+export function SkillDetailModal({ item, lang, onClose, onRequestVerified }: Props) {
   const [detail, setDetail] = useState<RegistryDetail | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const t = getCopy(lang).detail;
@@ -242,8 +243,8 @@ export function SkillDetailModal({ item, lang, onClose }: Props) {
             </div>
           </div>
 
-          {/* GitHub README Trust Badge */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">
+          {/* GitHub README Trust Badge & Viral Share */}
+          <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-200">
@@ -254,7 +255,7 @@ export function SkillDetailModal({ item, lang, onClose }: Props) {
               </div>
               <img src={badgeDataUri} alt="SkillTrust Security Badge" className="h-6" />
             </div>
-            <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950 px-3 py-2">
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950 px-3 py-2">
               <code dir="ltr" className="truncate font-mono text-[11px] text-slate-300">
                 {badgeMarkdown}
               </code>
@@ -265,6 +266,59 @@ export function SkillDetailModal({ item, lang, onClose }: Props) {
               >
                 {copiedKey === 'badge' ? '✓' : 'Copy'}
               </button>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => copyText('share', `${origin}/?skill=${encodedId}`)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:border-emerald-500/40 hover:text-emerald-300"
+                >
+                  <Share2 className="h-3 w-3" />
+                  <span>
+                    {copiedKey === 'share'
+                      ? lang === 'ar'
+                        ? 'تم نسخ رابط التقرير'
+                        : 'Link Copied'
+                      : lang === 'ar'
+                        ? 'نسخ رابط التقرير'
+                        : 'Copy Report Link'}
+                  </span>
+                </button>
+                <a
+                  href={`https://x.com/intent/tweet?text=${encodeURIComponent(
+                    `${item.title} scored Grade ${item.trust.grade} (${item.trust.score}/100) on SkillTrust Security Registry:`
+                  )}&url=${encodeURIComponent(`${origin}/?skill=${encodedId}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:border-slate-600 hover:text-white"
+                >
+                  X / Twitter
+                </a>
+                <a
+                  href={`https://t.me/share/url?url=${encodeURIComponent(`${origin}/?skill=${encodedId}`)}&text=${encodeURIComponent(
+                    `SkillTrust Audit: ${item.title} — Grade ${item.trust.grade} (${item.trust.score}/100)`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:border-cyan-500/40 hover:text-cyan-300"
+                >
+                  Telegram
+                </a>
+              </div>
+              {onRequestVerified && !item.trust.verified && !quarantined && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onRequestVerified(item.repoUrl);
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/12 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/20"
+                >
+                  <Sparkles className="h-3 w-3" />
+                  <span>{lang === 'ar' ? 'توثيق هذه الأداة ($29/ش)' : 'Verify This Tool ($29/mo)'}</span>
+                </button>
+              )}
             </div>
           </div>
 

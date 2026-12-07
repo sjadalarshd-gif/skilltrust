@@ -2,7 +2,7 @@
   "id": "mena-zatca-pdpl-checklist",
   "title": "ZATCA Phase-2 & Saudi PDPL Guard",
   "titleAr": "مدقق الفوترة الإلكترونية ZATCA وحماية البيانات PDPL",
-  "description": "Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing before e",
+  "description": "Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing bef",
   "kind": "skill",
   "category": "MENA & Arabic",
   "region": "mena",
@@ -83,5 +83,5 @@
   "findings": [],
   "contentRedacted": false,
   "contentPreview": "---\nname: zatca-pdpl-guard\ndescription: Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing before external API calls.\nlicense: Apache-2.0\nallowed-tools: Read Glob Grep\nmetadata:\n  author: skilltrust-mena\n  version: \"1.0.0\"\n---\n\n# ZATCA & PDPL Compliance Review\nVerify TLV QR encoding fields and redact personal identifiers before sending prompts to third-party LLM endpoints.\n",
-  "scannedAt": "2026-12-07T21:46:07.701Z"
+  "scannedAt": "2026-12-07T22:58:49.630Z"
 }

@@ -81,5 +81,5 @@
   "findings": [],
   "contentRedacted": false,
   "contentPreview": "{\n  \"name\": \"supabase-mcp\",\n  \"description\": \"Inspect PostgreSQL schemas, generate migrations, review RLS policies, and query Supabase projects with read-only safety modes.\",\n  \"license\": \"Apache-2.0\",\n  \"transport\": \"stdio\"\n}",
-  "scannedAt": "2026-12-07T21:46:07.700Z"
+  "scannedAt": "2026-12-07T22:58:49.623Z"
 }

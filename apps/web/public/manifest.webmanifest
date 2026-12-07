@@ -1,0 +1,17 @@
+{
+  "name": "SkillTrust — Global AI Agent Skills, MCP & Plugins Security Registry",
+  "short_name": "SkillTrust",
+  "description": "The broadest zero-LLM security-audited global registry for AI agent skills (SKILL.md), MCP servers, and plugins with SHA-256 integrity pinning.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07090e",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
