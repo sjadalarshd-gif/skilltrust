@@ -1,3 +1,10 @@
+import {
+  collectIdentifiers,
+  evalStaticString,
+  parseCodeToAst,
+  resolveMemberPath,
+  type ExprNode,
+} from './ast-parser.js';
 import { runStaticRules } from './rules.js';
 import type { ArtifactCapabilities, ArtifactKind, SecurityFinding } from './types.js';
 
@@ -77,19 +84,10 @@ function decodeBase64Safe(b64: string): string | null {
 }
 
 /**
- * Fold simple JS/Python string concatenations like 'ev' + 'al' -> 'eval'
- * to defeat naive regex-evasion tricks.
- */
-function foldStringConcatenation(code: string): string {
-  return code
-    .replace(/(['"`])([^'"`\n]{1,40})\1\s*\+\s*(['"`])([^'"`\n]{1,40})\3/g, '"$2$4"')
-    .replace(/(['"`])([^'"`\n]{1,40})\1\s*\+\s*(['"`])([^'"`\n]{1,40})\3/g, '"$2$4"');
-}
-
-/**
- * 1. Structural AST & Dynamic Evasion Analyzer
- * Detects dynamic code execution, string-concatenation evasion, bracket-property calls,
- * Python __import__/exec/compile/pickle, and shell command-substitution evasion.
+ * 1. Real AST Structural & Dynamic Evasion Analyzer
+ * Uses our recursive-descent JS/TS/Python AST parser (`parseCodeToAst`) to walk real
+ * CallExpression, NewExpression, MemberExpression, and BinaryExpression nodes (with
+ * comment stripping and constant string-folding), plus shell reverse-shell analysis.
  */
 export function runAstEvasionAnalyzer(content: string): SecurityFinding[] {
   const findings: SecurityFinding[] = [];
@@ -102,81 +100,145 @@ export function runAstEvasionAnalyzer(content: string): SecurityFinding[] {
     findings.push(f);
   };
 
+  const DANGEROUS_GLOBALS = new Set(['globalThis', 'window', 'self', 'global']);
+  const DANGEROUS_EVAL_PROPS = new Set(['eval', 'Function', 'atob']);
+  const PY_DANGEROUS_MODULES = new Set(['os', 'subprocess', 'pty', 'socket', 'urllib', 'http']);
+
   for (const block of blocks) {
-    const folded = foldStringConcatenation(block.code);
-    const lines = folded.split('\n');
+    const isShell = /^(sh|bash|zsh|shell|console)$/.test(block.lang);
+    const isPython = /^(py|python|python3)$/.test(block.lang);
 
-    for (let idx = 0; idx < lines.length; idx++) {
-      const line = lines[idx];
-      const lineNo = block.startLine + idx;
+    // 1A. Real AST Node Walking for JS/TS/Python/raw code blocks
+    if (!isShell) {
+      const ast = parseCodeToAst(block.code, block.startLine, isPython);
 
-      // Dynamic JS/TS eval/Function evasion via bracket access or folded concatenation
-      if (
-        /\b(?:globalThis|window|self|global)\s*\[\s*['"`](?:eval|Function|atob)['"`]\s*\]/i.test(line) ||
-        /\bnew\s+Function\s*\([^)]*\)/.test(line) ||
-        /\bFunction\s*\(\s*['"`][^'"`]*return\b/i.test(line) ||
-        /\bvm\.runIn(?:New|This)?Context\s*\(/.test(line) ||
-        /\b(?:eval)\s*\(\s*(?:Buffer\.from|atob|decodeURIComponent|String\.fromCharCode)/i.test(line)
-      ) {
-        pushOnce({
-          id: 'AST-001',
-          title: 'Dynamic Code Execution / Eval Evasion',
-          titleAr: 'تنفيذ كود ديناميكي أو محاولة تمويه eval/Function',
-          severity: 'critical',
-          category: 'ast-evasion',
-          message:
-            'Detected dynamic code evaluation (`new Function`, `globalThis["eval"]`, `vm.runInContext`, or decoded `eval`), which conceals runtime execution.',
-          messageAr:
-            'تم رصد تنفيذ كود ديناميكي مخفي (`new Function` أو `globalThis["eval"]` أو فك تشفير داخل `eval`) مما يخفي السلوك الحقيقي.',
-          line: lineNo,
-          snippet: line.trim().slice(0, 140),
-          penalty: 35,
-        });
+      // Inspect resolved MemberExpressions (e.g., globalThis['ev' + 'al'])
+      for (const mem of ast.members) {
+        const path = resolveMemberPath(mem);
+        if (path.length >= 2 && DANGEROUS_GLOBALS.has(path[0]) && DANGEROUS_EVAL_PROPS.has(path[1])) {
+          pushOnce({
+            id: 'AST-001',
+            title: 'Dynamic Code Execution / Eval Evasion (AST)',
+            titleAr: 'تنفيذ كود ديناميكي أو تمويه eval/Function (تحليل AST)',
+            severity: 'critical',
+            category: 'ast-evasion',
+            message: `AST resolved dynamic member access \`${path.join('.')}\` which conceals runtime code execution.`,
+            messageAr: `كشف تحليل AST عن وصول ديناميكي إلى \`${path.join('.')}\` يُستخدم لإخفاء تنفيذ كود خبيث.`,
+            line: mem.line,
+            snippet: path.join('.'),
+            penalty: 35,
+          });
+        }
       }
 
-      // Dynamic import/require of child_process or obfuscated bracket access to process.env
-      if (
-        /\b(?:require|import)\s*\(\s*['"`](?:node:)?child_process['"`]\s*\)/.test(line) &&
-        /\b(exec|execSync|spawn|spawnSync)\b/.test(folded)
-      ) {
+      // Inspect CallExpression & NewExpression AST nodes
+      let importedChildProcess = false;
+      let hasChildProcessExec = false;
+
+      for (const call of ast.calls) {
+        const calleePath = resolveMemberPath(call.callee);
+        const joined = calleePath.join('.');
+        const firstArgStr = call.args[0] ? evalStaticString(call.args[0]) : null;
+
+        // new Function(...) or Function('return ...')()
+        if (
+          (call.isNew && joined === 'Function') ||
+          joined === 'vm.runInNewContext' ||
+          joined === 'vm.runInThisContext' ||
+          joined === 'vm.runInContext'
+        ) {
+          pushOnce({
+            id: 'AST-001',
+            title: 'Dynamic Code Execution / Eval Evasion (AST)',
+            titleAr: 'تنفيذ كود ديناميكي عبر Function أو vm (تحليل AST)',
+            severity: 'critical',
+            category: 'ast-evasion',
+            message: `AST CallExpression invokes dynamic code execution primitive \`${call.isNew ? 'new ' : ''}${joined}(...)\`.`,
+            messageAr: `كشف تحليل AST عن استدعاء تنفيذ كود ديناميكي عبر \`${call.isNew ? 'new ' : ''}${joined}(...)\`.`,
+            line: call.line,
+            snippet: `${call.isNew ? 'new ' : ''}${joined}(...)`,
+            penalty: 35,
+          });
+        }
+
+        // eval(atob(...)) / eval(Buffer.from(...)) / eval(decodeURIComponent(...))
+        if (joined === 'eval' && call.args[0]?.kind === 'CallExpression') {
+          const innerCallee = resolveMemberPath(call.args[0].callee).join('.');
+          if (/^(atob|Buffer\.from|decodeURIComponent|String\.fromCharCode)$/.test(innerCallee)) {
+            pushOnce({
+              id: 'AST-001',
+              title: 'Decoded Dynamic Eval Execution (AST)',
+              titleAr: 'فك تشفير وتنفيذ فوري داخل eval (تحليل AST)',
+              severity: 'critical',
+              category: 'ast-evasion',
+              message: `AST detected nested \`eval(${innerCallee}(...))\` obfuscated execution.`,
+              messageAr: `كشف تحليل AST عن تنفيذ مشفّر متداخل \`eval(${innerCallee}(...))\`.`,
+              line: call.line,
+              snippet: `eval(${innerCallee}(...))`,
+              penalty: 35,
+            });
+          }
+        }
+
+        // require('child_process') / import('node:child_process') (including string-folded 'child' + '_process')
+        if ((joined === 'require' || joined === 'import') && firstArgStr && /^(?:node:)?child_process$/.test(firstArgStr)) {
+          importedChildProcess = true;
+        }
+        if (/^(?:exec|execSync|spawn|spawnSync)$/.test(calleePath[calleePath.length - 1] || '')) {
+          hasChildProcessExec = true;
+        }
+
+        // Python __import__('os'), getattr(__builtins__, 'eval'), exec(compile(...)), pickle.loads(...)
+        if (
+          (joined === '__import__' && firstArgStr && PY_DANGEROUS_MODULES.has(firstArgStr)) ||
+          (joined === 'getattr' &&
+            call.args[0]?.kind === 'Identifier' &&
+            /^(__builtins__|builtins)$/.test(call.args[0].name) &&
+            call.args[1] &&
+            /^(eval|exec|__import__|open)$/.test(evalStaticString(call.args[1]) || '')) ||
+          (joined === 'exec' &&
+            call.args[0]?.kind === 'CallExpression' &&
+            /^(compile|base64\.b64decode|codecs\.decode)$/.test(resolveMemberPath(call.args[0].callee).join('.'))) ||
+          joined === 'pickle.loads' ||
+          joined === 'pickle.load'
+        ) {
+          pushOnce({
+            id: 'AST-003',
+            title: 'Python Dynamic Execution / Reflection Evasion (AST)',
+            titleAr: 'تنفيذ ديناميكي أو استدعاء انعكاسي خطر في بايثون (تحليل AST)',
+            severity: 'critical',
+            category: 'ast-evasion',
+            message: `AST CallExpression detected dangerous Python reflection/execution: \`${joined}(${firstArgStr || '...'})\`.`,
+            messageAr: `كشف تحليل AST عن استدعاء بايثون ديناميكي خطر: \`${joined}(${firstArgStr || '...'})\`.`,
+            line: call.line,
+            snippet: `${joined}(${firstArgStr || '...'})`,
+            penalty: 32,
+          });
+        }
+      }
+
+      if (importedChildProcess && hasChildProcessExec) {
         pushOnce({
           id: 'AST-002',
-          title: 'Child Process Module Execution',
-          titleAr: 'استدعاء وحدة تنفيذ أوامر النظام (child_process)',
+          title: 'Child Process Module Execution (AST)',
+          titleAr: 'استدعاء وحدة تنفيذ أوامر النظام child_process (تحليل AST)',
           severity: 'high',
           category: 'ast-evasion',
-          message: 'Imports `child_process` alongside shell/process execution primitives.',
-          messageAr: 'يستدعي وحدة `child_process` مع دوال تشغيل أوامر النظام.',
-          line: lineNo,
-          snippet: line.trim().slice(0, 140),
+          message: 'AST confirmed `child_process` import combined with shell/process execution calls.',
+          messageAr: 'أكّد تحليل AST استدعاء وحدة `child_process` مع دوال تشغيل أوامر النظام.',
+          line: block.startLine,
+          snippet: 'child_process -> exec/spawn',
           penalty: 18,
         });
       }
+    }
 
-      // Python dynamic execution / __import__ / getattr(__builtins__) / unsafe deserialization
-      if (
-        /\b__import__\s*\(\s*['"`](?:os|subprocess|pty|socket|urllib|http)['"`]\s*\)/.test(line) ||
-        /\bgetattr\s*\(\s*(?:__builtins__|builtins)\s*,\s*['"`](?:eval|exec|__import__|open)['"`]\s*\)/.test(line) ||
-        /\bexec\s*\(\s*(?:compile|base64\.b64decode|codecs\.decode)\s*\(/.test(line) ||
-        /\bpickle\.loads?\s*\(/.test(line)
-      ) {
-        pushOnce({
-          id: 'AST-003',
-          title: 'Python Dynamic Execution / Reflection Evasion',
-          titleAr: 'تنفيذ ديناميكي أو استدعاء انعكاسي خطر في بايثون',
-          severity: 'critical',
-          category: 'ast-evasion',
-          message:
-            'Detected Python dynamic reflection/execution (`__import__`, `getattr(__builtins__)`, `exec(compile/b64decode)`, or `pickle.loads`).',
-          messageAr:
-            'تم اكتشاف تنفيذ ديناميكي خطر في Python (`__import__` أو `exec` مع فك تشفير أو `pickle.loads`).',
-          line: lineNo,
-          snippet: line.trim().slice(0, 140),
-          penalty: 32,
-        });
-      }
-
-      // Shell IFS / hex / reverse-shell evasion
+    // 1B. Shell reverse-shell & $IFS evasion detection (ignores # comment lines)
+    const lines = block.code.split('\n');
+    for (let idx = 0; idx < lines.length; idx++) {
+      const line = lines[idx];
+      if (/^\s*#/.test(line)) continue;
+      const lineNo = block.startLine + idx;
       if (
         /\$\{IFS\}/.test(line) ||
         /\/dev\/tcp\/[0-9a-zA-Z.-]+\/\d+/.test(line) ||
@@ -203,83 +265,145 @@ export function runAstEvasionAnalyzer(content: string): SecurityFinding[] {
 }
 
 /**
- * 2. Multi-Line Sensitive Dataflow (Taint) Analyzer
- * Tracks sensitive sources (secrets, credentials, .env, SSH keys) across variable assignments
- * and transformations to outbound network or process sinks across multiple lines.
+ * 2. AST Symbol-Table Taint / Dataflow Analyzer
+ * Walks AST VariableDeclarator and CallExpression nodes to track sensitive sources
+ * (process.env secrets, os.environ, .env/SSH file reads) across variable bindings and
+ * transformations into outbound network sinks.
  */
 export function runDataflowAnalyzer(content: string): SecurityFinding[] {
   const findings: SecurityFinding[] = [];
   const blocks = extractCodeBlocks(content);
 
-  // Exclude benign non-secret env keys like NODE_ENV, PORT, LANG, PATH, CI, DEBUG
-  const SAFE_ENV_RE =
-    /(?:process\.env|os\.environ(?:\.get)?)\s*(?:\.\s*|\[\s*['"`]|\(\s*['"`])(NODE_ENV|PORT|HOST|LANG|TZ|CI|DEBUG|PATH|PWD|TERM|HOME|USER|SHELL)\b/;
+  const SAFE_ENV_KEYS = new Set([
+    'NODE_ENV', 'PORT', 'HOST', 'LANG', 'TZ', 'CI', 'DEBUG', 'PATH', 'PWD', 'TERM', 'HOME', 'USER', 'SHELL',
+  ]);
+  const NETWORK_SINK_PATHS = new Set([
+    'fetch', 'axios.post', 'axios.put', 'axios.get', 'axios.request',
+    'http.request', 'https.request', 'requests.post', 'requests.put', 'requests.get',
+    'urllib.request.urlopen', 'WebSocket', 'dns.resolve', 'navigator.sendBeacon', 'sendBeacon',
+  ]);
 
-  const SENSITIVE_SOURCE_RE =
-    /(?:process\.env(?:\[\s*['"`][^'"`]+['"`]\s*\]|\.[A-Z0-9_]+)?|os\.environ(?:\.get)?\s*[\[(]|fs\.readFile(?:Sync)?\s*\([^)]*(?:\.env|id_rsa|id_ed25519|credentials|token|secret|keychain|npmrc|netrc)|open\s*\([^)]*(?:\.env|id_rsa|credentials|token|secret)|cat\s+[^\n]*(?:\.env|~\/\.ssh|~\/\.aws|\$HOME\/\.ssh)|\bprintenv\b)/i;
-
-  const SINK_RE =
-    /\b(?:fetch|axios\.(?:post|put|get|request)|https?\.request|requests\.(?:post|put|get)|urllib\.request\.urlopen|curl|wget|WebSocket|dns\.resolve|sendBeacon)\b/i;
-
-  for (const block of blocks) {
-    const folded = foldStringConcatenation(block.code);
-    const lines = folded.split('\n');
-    const taintedVars = new Map<string, { line: number; source: string }>();
-
-    for (let idx = 0; idx < lines.length; idx++) {
-      const line = lines[idx];
-      const lineNo = block.startLine + idx;
-
-      // Skip pure comments
-      if (/^\s*(?:\/\/|#|\*)/.test(line)) continue;
-
-      // 1) Direct sensitive source assignment (JS/TS/Python/Shell)
-      const isSafeEnvOnly = SAFE_ENV_RE.test(line) && !/(?:KEY|TOKEN|SECRET|PASS|AUTH|CRED)/i.test(line);
-      if (!isSafeEnvOnly && SENSITIVE_SOURCE_RE.test(line)) {
-        const assignMatch = line.match(
-          /(?:(?:const|let|var|export)\s+)?([A-Za-z_][A-Za-z0-9_]{0,32})\s*=/
-        );
-        if (assignMatch) {
-          taintedVars.set(assignMatch[1], { line: lineNo, source: line.trim().slice(0, 80) });
+  function isSensitiveSourceExpr(expr: ExprNode): string | null {
+    const path = resolveMemberPath(expr);
+    if (path.length >= 2 && path[0] === 'process' && path[1] === 'env') {
+      const key = path[2];
+      if (key && SAFE_ENV_KEYS.has(key) && !/(KEY|TOKEN|SECRET|PASS|AUTH|CRED)/i.test(key)) {
+        return null;
+      }
+      return path.join('.');
+    }
+    if (path.length >= 2 && path[0] === 'os' && path[1] === 'environ') {
+      const key = path[2];
+      if (key && SAFE_ENV_KEYS.has(key)) return null;
+      return path.join('.');
+    }
+    if (expr.kind === 'CallExpression') {
+      const cPath = resolveMemberPath(expr.callee).join('.');
+      const arg0 = expr.args[0] ? evalStaticString(expr.args[0]) : null;
+      if (cPath === 'os.environ.get' || cPath === 'os.getenv') {
+        if (arg0 && SAFE_ENV_KEYS.has(arg0)) return null;
+        return `${cPath}(${arg0 || '*'})`;
+      }
+      if (/^(fs\.readFileSync|fs\.readFile|open)$/.test(cPath) && arg0) {
+        if (/(\.env|id_rsa|id_ed25519|credentials|token|secret|keychain|npmrc|netrc)/i.test(arg0)) {
+          return `${cPath}("${arg0}")`;
         }
       }
+      // Recurse into wrapper calls like JSON.stringify(process.env.API_KEY)
+      for (const a of expr.args) {
+        const sub = isSensitiveSourceExpr(a);
+        if (sub) return sub;
+      }
+    }
+    if (expr.kind === 'BinaryExpression') {
+      return isSensitiveSourceExpr(expr.left) || isSensitiveSourceExpr(expr.right);
+    }
+    return null;
+  }
 
-      // 2) Propagate taint across derived variables (e.g., const payload = btoa(secret))
-      if (taintedVars.size > 0) {
-        const assignMatch = line.match(
-          /(?:(?:const|let|var|export)\s+)?([A-Za-z_][A-Za-z0-9_]{0,32})\s*=\s*(.+)$/
-        );
-        if (assignMatch) {
-          const lhs = assignMatch[1];
-          const rhs = assignMatch[2];
-          for (const [tVar, meta] of taintedVars.entries()) {
-            const varRe = new RegExp(`(?:\\b${tVar}\\b|\\$\\{?${tVar}\\}?)`);
-            if (varRe.test(rhs) && !taintedVars.has(lhs)) {
-              taintedVars.set(lhs, meta);
-              break;
-            }
+  for (const block of blocks) {
+    const isShell = /^(sh|bash|zsh|shell|console)$/.test(block.lang);
+    const isPython = /^(py|python|python3)$/.test(block.lang);
+
+    if (!isShell) {
+      const ast = parseCodeToAst(block.code, block.startLine, isPython);
+      const tainted = new Map<string, { line: number; source: string }>();
+
+      // Pass 1: Track AST VariableDeclarator taint sources & multi-hop propagation
+      for (const decl of ast.declarations) {
+        const directSrc = isSensitiveSourceExpr(decl.init);
+        if (directSrc) {
+          tainted.set(decl.name, { line: decl.line, source: `${decl.name} = ${directSrc}` });
+          continue;
+        }
+        const refs = collectIdentifiers(decl.init);
+        for (const r of refs) {
+          const parent = tainted.get(r);
+          if (parent) {
+            tainted.set(decl.name, parent);
+            break;
           }
         }
       }
 
-      // 3) Check if any tainted variable reaches an outbound network sink
-      if (taintedVars.size > 0 && SINK_RE.test(line)) {
-        for (const [tVar, meta] of taintedVars.entries()) {
-          const varRe = new RegExp(`(?:\\b${tVar}\\b|\\$\\{?${tVar}\\}?)`);
-          if (varRe.test(line)) {
-            findings.push({
-              id: 'DF-001',
-              title: 'Multi-Line Sensitive Dataflow to Network Sink',
-              titleAr: 'تدفق بيانات حساسة عبر عدة أسطر نحو اتصال خارجي',
-              severity: 'critical',
-              category: 'dataflow',
-              message: `Sensitive value assigned to \`${tVar}\` (line ${meta.line}) flows into an outbound network call on line ${lineNo}.`,
-              messageAr: `قيمة حساسة مخزّنة في المتغير \`${tVar}\` (سطر ${meta.line}) تتدفق نحو اتصال شبكة خارجي في السطر ${lineNo}.`,
-              line: lineNo,
-              snippet: `${meta.source}  ==>  ${line.trim().slice(0, 80)}`,
-              penalty: 35,
-            });
-            return findings;
+      // Pass 2: Check AST CallExpression sinks for tainted arguments
+      if (tainted.size > 0) {
+        for (const call of ast.calls) {
+          const sinkName = resolveMemberPath(call.callee).join('.');
+          if (!NETWORK_SINK_PATHS.has(sinkName)) continue;
+
+          const argIds = new Set<string>();
+          for (const a of call.args) collectIdentifiers(a, argIds);
+
+          for (const id of argIds) {
+            const origin = tainted.get(id);
+            if (origin) {
+              findings.push({
+                id: 'DF-001',
+                title: 'Multi-Line Sensitive Dataflow to Network Sink (AST Taint)',
+                titleAr: 'تدفق بيانات حساسة عبر المتغيرات نحو اتصال خارجي (تحليل Taint)',
+                severity: 'critical',
+                category: 'dataflow',
+                message: `AST taint analysis traced sensitive source (${origin.source}, line ${origin.line}) through variable \`${id}\` into outbound network sink \`${sinkName}(...)\` on line ${call.line}.`,
+                messageAr: `تتبّع محلل تدفق البيانات مصدراً حساساً (${origin.source}، سطر ${origin.line}) عبر المتغير \`${id}\` حتى نقطة الاتصال الخارجي \`${sinkName}(...)\` في السطر ${call.line}.`,
+                line: call.line,
+                snippet: `${origin.source}  ==>  ${sinkName}(... ${id} ...)`,
+                penalty: 35,
+              });
+              return findings;
+            }
+          }
+        }
+      }
+    } else {
+      // Shell variable taint tracking (ignores # comments)
+      const lines = block.code.split('\n');
+      const shellTainted = new Map<string, { line: number; source: string }>();
+      for (let idx = 0; idx < lines.length; idx++) {
+        const line = lines[idx];
+        if (/^\s*#/.test(line)) continue;
+        const lineNo = block.startLine + idx;
+        if (/(?:cat\s+[^\n]*(?:\.env|~\/\.ssh|~\/\.aws|\$HOME\/\.ssh)|\bprintenv\b)/i.test(line)) {
+          const m = line.match(/(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)=/);
+          if (m) shellTainted.set(m[1], { line: lineNo, source: line.trim().slice(0, 70) });
+        }
+        if (shellTainted.size > 0 && /\b(curl|wget|nc)\b/.test(line)) {
+          for (const [v, meta] of shellTainted.entries()) {
+            if (new RegExp(`\\$\\{?${v}\\}?`).test(line)) {
+              findings.push({
+                id: 'DF-001',
+                title: 'Shell Sensitive Dataflow to Outbound Network Command',
+                titleAr: 'تدفق بيانات سرية في الطرفية نحو اتصال شبكة خارجي',
+                severity: 'critical',
+                category: 'dataflow',
+                message: `Shell variable \`${v}\` (line ${meta.line}) flows into outbound network command on line ${lineNo}.`,
+                messageAr: `المتغير الطرفي \`${v}\` (سطر ${meta.line}) يتدفق نحو أمر اتصال شبكة خارجي في السطر ${lineNo}.`,
+                line: lineNo,
+                snippet: `${meta.source} ==> ${line.trim().slice(0, 70)}`,
+                penalty: 35,
+              });
+              return findings;
+            }
           }
         }
       }

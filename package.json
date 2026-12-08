@@ -1,6 +1,6 @@
 {
   "name": "skilltrust-monorepo",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "SkillTrust — Global AI Agent Skills & MCP Security Registry, Trust Scorer, CLI, MCP Server, and Developer Portal",
   "workspaces": [
@@ -13,10 +13,11 @@
     "sync": "node scripts/sync-registry.mjs",
     "test:cli": "npm --workspace=@skilltrust/cli run test",
     "test:mcp": "npm --workspace=@skilltrust/mcp run test",
+    "test:integration": "node --test test/integration.test.mjs",
     "dev:web": "npm --workspace=@skilltrust/web run dev",
     "build:web": "npm --workspace=@skilltrust/web run build",
     "build": "npm run build:scanner && npm run sync && npm run build:web",
-    "test": "npm run test:scanner && npm run test:cli && npm run test:mcp"
+    "test": "npm run test:scanner && npm run test:cli && npm run test:mcp && npm run test:integration"
   },
   "engines": {
     "node": ">=20.0.0"

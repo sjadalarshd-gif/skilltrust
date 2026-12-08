@@ -361,11 +361,8 @@ async function cmdInstall(args, flags) {
     return;
   }
 
-  // P0 #1: NEVER install truncated previews — require complete content verified by exact SHA-256
-  let content = typeof detail.contentFull === 'string' ? detail.contentFull : null;
-  if (!content && !detail.contentTruncated && typeof detail.contentPreview === 'string') {
-    content = detail.contentPreview;
-  }
+  // P0 #1: NEVER install previews — require complete non-truncated `contentFull` (or explicit --fetch-source)
+  let content = !detail.contentTruncated && typeof detail.contentFull === 'string' ? detail.contentFull : null;
 
   if (!content) {
     if (flags['fetch-source'] && typeof detail.rawUrl === 'string' && /^https:\/\//i.test(detail.rawUrl)) {
@@ -376,12 +373,12 @@ async function cmdInstall(args, flags) {
       const payload = {
         installed: false,
         blocked: true,
-        truncated: true,
-        reason: `Refusing to install truncated preview for "${id}". Full verified source is required (pass --fetch-source if upstream rawUrl is pinned).`,
+        missingFullSource: true,
+        reason: `Refusing to install "${id}" without complete verified source (previews are never installed). Pass --fetch-source if an upstream HTTPS rawUrl is pinned.`,
         id,
       };
       if (flags.json) console.log(JSON.stringify(payload, null, 2));
-      else console.error(`[BLOCKED: TRUNCATED] ${payload.reason}`);
+      else console.error(`[BLOCKED: NO FULL SOURCE] ${payload.reason}`);
       process.exitCode = 2;
       return;
     }

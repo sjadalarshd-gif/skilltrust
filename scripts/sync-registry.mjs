@@ -24,6 +24,8 @@
  *   - apps/web/public/llms.txt                 (concise agent-first entrypoint)
  */
 
+import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -1205,52 +1207,23 @@ async function main() {
     },
   };
 
-  // Write Verifiable Transparency Report (/api/v1/transparency.json) — Audit Issue 3.7
-  const transparencyReport = {
-    schemaVersion: '2.0.0',
-    generatedAt: nowIso,
-    siteUrl: SITE_URL,
-    methodology: {
-      securityVsReputationSeparated: true,
-      metadataOnlyNeverScoredAsSafe: true,
-      unconditionalSha256InstallVerification: true,
-      analyzers: [
-        'static-rules (15+ prompt-injection, RCE, exfiltration, supply-chain rules)',
-        'ast-evasion (JS/TS/Python/Shell string folding, dynamic eval/Function, __import__, reverse shells)',
-        'taint-dataflow (multi-line sensitive source-to-network-sink tracking)',
-        'obfuscation-decoder (Base64 & Hex payload decoding + Cyrillic/Greek homoglyph detection)',
-        'capability-mcp-profiler (Shell/FS/Network/Secret capabilities & MCP manifest auditing)',
-      ],
-      knownLimitations: [
-        'Metadata-only directory entries have NOT had their full upstream repositories downloaded or executed yet; they are explicitly marked Grade U (Unaudited) and blocked from default installation.',
-        'Manifest-scanned MCP servers are capped at 75/100 (Grade C) because manifest scanning does not replace runtime sandbox execution or full source code review.',
-        'Runtime sandbox execution (runtime-tested) and third-party independent audits (independently-audited) are currently 0 and reported transparently.',
-      ],
-    },
-    counts: {
-      uniqueArtifacts: stats.total,
-      duplicatesRemoved: duplicatesSkipped,
-      byVerificationLevel: verificationBreakdown,
-      byKind: { skills: stats.skills, mcps: stats.mcps, plugins: stats.plugins },
-      bySecurityStatus: {
-        sourceScannedPassed: compactItems.filter(
-          (e) => e.verificationLevel === 'source-scanned' && !e.trust.quarantined && (e.trust.securityScore ?? 0) >= 78
-        ).length,
-        manifestAuditedPassed: compactItems.filter(
-          (e) => e.verificationLevel === 'manifest-scanned' && !e.trust.quarantined
-        ).length,
-        quarantined: stats.quarantined,
-        unauditedMetadataOnly: stats.unaudited,
-      },
-    },
-    sources: sourceAuditLog,
-  };
-  fs.writeFileSync(path.join(API_DIR, 'transparency.json'), JSON.stringify(transparencyReport, null, 2));
+  // Write compact index.json & streaming NDJSON first so we can publish their exact SHA-256 digests in transparency.json
+  const gitCommit = (() => {
+    if (process.env.GITHUB_SHA && /^[0-9a-f]{40}$/i.test(process.env.GITHUB_SHA)) {
+      return process.env.GITHUB_SHA;
+    }
+    try {
+      return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+    } catch {
+      return 'unknown';
+    }
+  })();
 
-  // Write compact index.json
   const indexPayload = {
     schemaVersion: '2.0.0',
+    version: '2.0.0',
     registry: 'SkillTrust',
+    gitCommit,
     siteUrl: SITE_URL,
     generatedAt: nowIso,
     endpoints: {
@@ -1268,11 +1241,108 @@ async function main() {
     stats,
     items: compactItems,
   };
-  fs.writeFileSync(path.join(API_DIR, 'index.json'), JSON.stringify(indexPayload));
+  const indexJsonStr = JSON.stringify(indexPayload);
+  fs.writeFileSync(path.join(API_DIR, 'index.json'), indexJsonStr);
 
   // Write streaming NDJSON catalog for CLI/agent bulk ingestion
   const ndjson = compactItems.map((i) => JSON.stringify(i)).join('\n') + '\n';
   fs.writeFileSync(path.join(API_DIR, 'catalog.ndjson'), ndjson);
+
+  // Exact mutually-exclusive security status partition (sums 100% identically to uniqueArtifacts)
+  const bySecurityStatus = {
+    sourceScannedPassed: compactItems.filter(
+      (e) => e.verificationLevel === 'source-scanned' && !e.trust.quarantined && (e.trust.securityScore ?? 0) >= 78
+    ).length,
+    sourceScannedCaution: compactItems.filter(
+      (e) => e.verificationLevel === 'source-scanned' && !e.trust.quarantined && (e.trust.securityScore ?? 0) < 78
+    ).length,
+    manifestAuditedPassed: compactItems.filter(
+      (e) => e.verificationLevel === 'manifest-scanned' && !e.trust.quarantined && (e.trust.securityScore ?? 0) >= 62
+    ).length,
+    manifestAuditedCaution: compactItems.filter(
+      (e) => e.verificationLevel === 'manifest-scanned' && !e.trust.quarantined && (e.trust.securityScore ?? 0) < 62
+    ).length,
+    unauditedMetadataOnly: compactItems.filter(
+      (e) => e.verificationLevel === 'metadata-only' && !e.trust.quarantined
+    ).length,
+    quarantined: stats.quarantined,
+  };
+
+  const quarantinedByTier = {
+    sourceScanned: compactItems.filter((e) => e.verificationLevel === 'source-scanned' && e.trust.quarantined).length,
+    manifestScanned: compactItems.filter((e) => e.verificationLevel === 'manifest-scanned' && e.trust.quarantined).length,
+    metadataOnly: compactItems.filter((e) => e.verificationLevel === 'metadata-only' && e.trust.quarantined).length,
+  };
+
+  const verificationLevelSum =
+    verificationBreakdown.sourceScanned +
+    verificationBreakdown.manifestScanned +
+    verificationBreakdown.metadataOnly +
+    verificationBreakdown.runtimeTested +
+    verificationBreakdown.independentlyAudited;
+
+  const securityStatusSum =
+    bySecurityStatus.sourceScannedPassed +
+    bySecurityStatus.sourceScannedCaution +
+    bySecurityStatus.manifestAuditedPassed +
+    bySecurityStatus.manifestAuditedCaution +
+    bySecurityStatus.unauditedMetadataOnly +
+    bySecurityStatus.quarantined;
+
+  const indexSha256 = crypto.createHash('sha256').update(indexJsonStr).digest('hex');
+  const catalogSha256 = crypto.createHash('sha256').update(ndjson).digest('hex');
+
+  // Write Verifiable Transparency Report (/api/v1/transparency.json) with Build Provenance & Reconciliation
+  const transparencyReport = {
+    schemaVersion: '2.0.0',
+    version: '2.0.0',
+    generatedAt: nowIso,
+    siteUrl: SITE_URL,
+    buildProvenance: {
+      gitCommit,
+      gitCommitShort: gitCommit.slice(0, 7),
+      repoCommitUrl:
+        gitCommit !== 'unknown' ? `https://github.com/sjadalarshd-gif/skilltrust/commit/${gitCommit}` : null,
+      artifactsSha256: {
+        indexJson: indexSha256,
+        catalogNdjson: catalogSha256,
+      },
+    },
+    methodology: {
+      securityVsReputationSeparated: true,
+      metadataOnlyNeverScoredAsSafe: true,
+      unconditionalSha256InstallVerification: true,
+      previewsNeverInstalled: true,
+      analyzers: [
+        'static-rules (15+ prompt-injection, RCE, exfiltration, supply-chain rules)',
+        'js-ts-python-ast-parser (recursive-descent lexer + AST node walker for CallExpression, NewExpression, MemberExpression & constant string folding)',
+        'ast-taint-dataflow (symbol-table sensitive source-to-network-sink tracking across AST VariableDeclarators)',
+        'obfuscation-decoder (Base64 & Hex payload decoding + Cyrillic/Greek homoglyph detection)',
+        'capability-mcp-profiler (Shell/FS/Network/Secret capabilities & MCP manifest auditing)',
+      ],
+      knownLimitations: [
+        'Metadata-only directory entries have NOT had their full upstream repositories downloaded or executed yet; they are explicitly marked Grade U (Unaudited) and blocked from default installation.',
+        'Manifest-scanned MCP servers are capped at 75/100 (Grade C) because manifest scanning does not replace runtime sandbox execution or full source code review.',
+        'Runtime sandbox execution (runtime-tested) and third-party independent audits (independently-audited) are currently 0 and reported transparently.',
+      ],
+    },
+    counts: {
+      uniqueArtifacts: stats.total,
+      duplicatesRemoved: duplicatesSkipped,
+      byVerificationLevel: verificationBreakdown,
+      byKind: { skills: stats.skills, mcps: stats.mcps, plugins: stats.plugins },
+      bySecurityStatus,
+      quarantinedByTier,
+      reconciliation: {
+        verificationLevelSum,
+        securityStatusSum,
+        matchesUniqueArtifacts: verificationLevelSum === stats.total && securityStatusSum === stats.total,
+        note: 'byVerificationLevel and bySecurityStatus are mutually exclusive partitions; each sums identically to uniqueArtifacts. Quarantined items are broken down by tier in quarantinedByTier.',
+      },
+    },
+    sources: sourceAuditLog,
+  };
+  fs.writeFileSync(path.join(API_DIR, 'transparency.json'), JSON.stringify(transparencyReport, null, 2));
 
   // Write OpenAPI 3.1 Spec for AI Agents, GPT Actions, and Developer Tooling
   const openApiSpec = {

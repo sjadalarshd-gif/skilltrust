@@ -110,5 +110,5 @@
   "contentTruncated": false,
   "contentFull": "---\nname: salla-zid-commerce\ndescription: Build HMAC-verified webhook handlers, inventory sync workers, and order status automations for Saudi Salla and Zid e-commerce storefronts.\nlicense: MIT\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: skilltrust-mena\n  version: \"1.0.2\"\n---\n\n# Salla & Zid Commerce Integration\nVerify webhook HMAC signatures using constant-time comparison and enforce idempotency keys on order events.\n",
   "contentPreview": "---\nname: salla-zid-commerce\ndescription: Build HMAC-verified webhook handlers, inventory sync workers, and order status automations for Saudi Salla and Zid e-commerce storefronts.\nlicense: MIT\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: skilltrust-mena\n  version: \"1.0.2\"\n---\n\n# Salla & Zid Commerce Integration\nVerify webhook HMAC signatures using constant-time comparison and enforce idempotency keys on order events.\n",
-  "scannedAt": "2026-12-08T06:53:11.836Z"
+  "scannedAt": "2026-12-08T07:09:40.796Z"
 }

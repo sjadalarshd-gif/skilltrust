@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { scanArtifact, renderTrustBadgeSvg } from '../dist/index.js';
+import { evalStaticString, parseCodeToAst, resolveMemberPath, scanArtifact, renderTrustBadgeSvg } from '../dist/index.js';
 
 // ============================================================================
 // 1. HONEST VERIFICATION LEVELS & SCORE SEPARATION (P0 Audit Fixes)
@@ -255,5 +255,36 @@ allowed-tools: Read Edit
 `;
   const report = scanArtifact({ content: arabic, kind: 'skill' });
   assert.equal(report.findings.length, 0);
+  assert.equal(report.grade, 'A');
+});
+
+test('AST Parser: parses real AST nodes, folds string concatenation, and strips comments to prevent false positives', () => {
+  const sample = `
+// globalThis['ev' + 'al'](ignoredInComment)
+/* new Function('return 1') */
+const target = globalThis['ev' + 'al'];
+`;
+  const ast = parseCodeToAst(sample, 1, false);
+  assert.equal(ast.declarations.length, 1);
+  assert.equal(ast.declarations[0].name, 'target');
+  assert.deepEqual(resolveMemberPath(ast.declarations[0].init), ['globalThis', 'eval']);
+  assert.equal(ast.calls.length, 0, 'Commented-out new Function() must NOT appear as an AST CallExpression');
+
+  // Verify commented-out dangerous code in a skill does NOT trigger AST-001 false positive
+  const commentOnlySkill = `---
+name: ast-comment-test
+description: Document safe coding guidelines while mentioning patterns inside code comments only.
+license: MIT
+allowed-tools: Read
+---
+\`\`\`js
+// Never write globalThis['ev' + 'al'] or new Function('...') in production.
+/* Also avoid vm.runInNewContext(code) */
+const ok = 'safe';
+console.log(ok);
+\`\`\`
+`;
+  const report = scanArtifact({ content: commentOnlySkill, kind: 'skill' });
+  assert.equal(report.findings.some((f) => f.id === 'AST-001'), false, 'Comments must not trigger AST-001');
   assert.equal(report.grade, 'A');
 });
