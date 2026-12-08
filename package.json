@@ -1,6 +1,6 @@
 {
   "name": "skilltrust-monorepo",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "description": "SkillTrust — Global AI Agent Skills & MCP Security Registry, Trust Scorer, CLI, MCP Server, and Developer Portal",
   "workspaces": [

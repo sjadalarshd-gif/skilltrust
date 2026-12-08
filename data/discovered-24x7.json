@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "3.0.0",
+  "lastCycleAt": null,
+  "cyclesRun": 0,
+  "totalDiscovered": 0,
+  "lastBatch": {
+    "newlyDiscovered": 0,
+    "sourceScanned": 0,
+    "quarantined": 0
+  },
+  "items": {}
+}

@@ -111,3 +111,35 @@ test('CLI gate allows clean SKILL.md and blocks multi-line dataflow exfiltration
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('CLI optional login/whoami/logout saves 0600 credentials and CLI audit runs line-by-line scan', () => {
+  const tmpCfg = fs.mkdtempSync(path.join(os.tmpdir(), 'skilltrust-cfg-'));
+  const env = { ...process.env, SKILLTRUST_CONFIG_DIR: tmpCfg };
+  try {
+    const loginOut = JSON.parse(
+      execFileSync(process.execPath, [CLI, 'login', '--name', 'Test Auditor', '--email', 'audit@example.com', '--json'], {
+        encoding: 'utf8',
+        env,
+      })
+    );
+    assert.equal(loginOut.loggedIn, true);
+    assert.equal(loginOut.mode, 'local');
+
+    const whoOut = JSON.parse(execFileSync(process.execPath, [CLI, 'whoami', '--json'], { encoding: 'utf8', env }));
+    assert.equal(whoOut.loggedIn, true);
+    assert.equal(whoOut.name, 'Test Auditor');
+
+    const auditOut = JSON.parse(
+      execFileSync(process.execPath, [CLI, 'audit', 'mena-arabic-rtl-ui', '--json'], { encoding: 'utf8', env })
+    );
+    assert.ok(auditOut.totalLines >= 10);
+    assert.equal(auditOut.driftDetected, false);
+    assert.equal(auditOut.report.grade, 'A');
+
+    const logoutOut = JSON.parse(execFileSync(process.execPath, [CLI, 'logout', '--json'], { encoding: 'utf8', env }));
+    assert.equal(logoutOut.loggedOut, true);
+    assert.equal(logoutOut.cleared, true);
+  } finally {
+    fs.rmSync(tmpCfg, { recursive: true, force: true });
+  }
+});

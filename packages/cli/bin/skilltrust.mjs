@@ -9,11 +9,13 @@
  *  - Built-in Read-Only Pre-Install Security Gate (`skilltrust gate`) for OpenCode, OpenClaw, Claude Code, Cursor & VS Code
  */
 
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import {
+  auditSourceLineByLine,
   isValidArtifactId,
   scanArtifact,
   sha256Hex,
@@ -22,6 +24,44 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LOCAL_API_DIR = path.resolve(__dirname, '../../../apps/web/public/api/v1');
+
+function getAuthFilePath() {
+  const base = process.env.SKILLTRUST_CONFIG_DIR
+    ? path.resolve(process.env.SKILLTRUST_CONFIG_DIR)
+    : path.join(os.homedir(), '.config', 'skilltrust');
+  return path.join(base, 'auth.json');
+}
+
+function loadAuthSession() {
+  const file = getAuthFilePath();
+  if (!fs.existsSync(file)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+function saveAuthSession(session) {
+  const file = getAuthFilePath();
+  fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+  fs.writeFileSync(file, JSON.stringify(session, null, 2), { encoding: 'utf8', mode: 0o600 });
+  try {
+    fs.chmodSync(file, 0o600);
+  } catch {
+    // Non-POSIX filesystems ignore chmod
+  }
+  return file;
+}
+
+function buildFetchHeaders(url) {
+  const headers = { 'User-Agent': 'SkillTrust-CLI/3.0' };
+  const session = loadAuthSession();
+  if (session?.token && /^https:\/\/(api\.github\.com|raw\.githubusercontent\.com)\//i.test(url)) {
+    headers.Authorization = `Bearer ${session.token}`;
+  }
+  return headers;
+}
 
 function parseArgs(argv) {
   const flags = {};
@@ -83,7 +123,7 @@ async function readTargetContent(target) {
   let content;
   let source = {};
   if (/^https:\/\//i.test(target)) {
-    const res = await fetch(target, { headers: { 'User-Agent': 'SkillTrust-CLI/2.0' } });
+    const res = await fetch(target, { headers: buildFetchHeaders(target) });
     if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${target}`);
     content = await res.text();
     const ghMatch = target.match(/github(?:usercontent)?\.com\/([^/]+)\/([^/]+)/i);
@@ -444,6 +484,7 @@ async function cmdInstall(args, flags) {
   const fileName = detail.kind === 'skill' ? 'SKILL.md' : detail.kind === 'mcp' ? 'mcp.json' : 'plugin.json';
   const destFile = path.join(destDir, fileName);
   fs.writeFileSync(destFile, content, 'utf8');
+  const session = loadAuthSession();
   fs.writeFileSync(
     path.join(destDir, '.skilltrust.lock.json'),
     JSON.stringify(
@@ -455,6 +496,7 @@ async function cmdInstall(args, flags) {
         reputationScore: liveReport.reputationScore,
         grade: liveReport.grade,
         verified: detail.trust.verified,
+        auditedBy: session?.login || session?.name || 'anonymous',
         installedAt: new Date().toISOString(),
         source: detail.repoUrl,
       },
@@ -486,6 +528,173 @@ async function cmdInstall(args, flags) {
   }
 }
 
+async function cmdLogin(args, flags) {
+  let token = typeof flags.token === 'string' ? flags.token.trim() : '';
+
+  if (!token && flags['from-gh']) {
+    try {
+      token = execFileSync('gh', ['auth', 'token'], { encoding: 'utf8' }).trim();
+    } catch {
+      throw new Error('Could not read token from `gh auth token`. Run `gh auth login` or pass --token <pat>.');
+    }
+  }
+
+  // Option A: Verified GitHub Identity (PAT or gh CLI)
+  if (token) {
+    const res = await fetch('https://api.github.com/user', {
+      headers: {
+        'User-Agent': 'SkillTrust-CLI/3.0',
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+      },
+    });
+    if (!res.ok) {
+      throw new Error(`GitHub token verification failed (HTTP ${res.status}). Check your token and try again.`);
+    }
+    const user = await res.json();
+    const session = {
+      mode: 'github',
+      login: user.login,
+      name: user.name || user.login,
+      avatarUrl: user.avatar_url || null,
+      email: user.email || null,
+      token,
+      loggedInAt: new Date().toISOString(),
+    };
+    const file = saveAuthSession(session);
+    const publicView = {
+      loggedIn: true,
+      mode: 'github',
+      login: session.login,
+      name: session.name,
+      authFile: file,
+      rateLimitTier: '5,000 req/hr',
+    };
+    if (flags.json) console.log(JSON.stringify(publicView, null, 2));
+    else console.log(`[OK] Signed in to SkillTrust as @${session.login} (GitHub · saved 0600 to ${file})`);
+    return;
+  }
+
+  // Option B: Local Developer Profile (zero-token optional identity)
+  const name = (typeof flags.name === 'string' ? flags.name : args[0] || '').trim();
+  const email = typeof flags.email === 'string' ? flags.email.trim() : null;
+  if (!name) {
+    console.error('Usage:\n  skilltrust login --from-gh\n  skilltrust login --token <github-pat>\n  skilltrust login --name "<Your Name>" [--email you@example.com]');
+    process.exit(1);
+  }
+  const session = {
+    mode: 'local',
+    login: name.toLowerCase().replace(/[^a-z0-9_-]+/g, '-'),
+    name,
+    email,
+    loggedInAt: new Date().toISOString(),
+  };
+  const file = saveAuthSession(session);
+  const publicView = { loggedIn: true, mode: 'local', login: session.login, name: session.name, email, authFile: file };
+  if (flags.json) console.log(JSON.stringify(publicView, null, 2));
+  else console.log(`[OK] Saved local SkillTrust profile "${session.name}" (0600 to ${file})`);
+}
+
+function cmdWhoami(flags) {
+  const session = loadAuthSession();
+  const file = getAuthFilePath();
+  if (!session) {
+    const out = { loggedIn: false, mode: 'anonymous', note: 'Optional login not configured. Run `skilltrust login`.' };
+    if (flags.json) console.log(JSON.stringify(out, null, 2));
+    else console.log('Not signed in (anonymous mode — all core features remain available). Run `skilltrust login` to sign in.');
+    return;
+  }
+  const out = {
+    loggedIn: true,
+    mode: session.mode,
+    login: session.login,
+    name: session.name,
+    email: session.email || null,
+    hasToken: Boolean(session.token),
+    loggedInAt: session.loggedInAt,
+    authFile: file,
+  };
+  if (flags.json) console.log(JSON.stringify(out, null, 2));
+  else console.log(`Signed in as ${session.name} (@${session.login}) [${session.mode}] — ${file}`);
+}
+
+function cmdLogout(flags) {
+  const file = getAuthFilePath();
+  const existed = fs.existsSync(file);
+  if (existed) fs.unlinkSync(file);
+  const out = { loggedOut: true, cleared: existed };
+  if (flags.json) console.log(JSON.stringify(out, null, 2));
+  else console.log(existed ? '[OK] Signed out and removed local SkillTrust credentials.' : 'Already signed out.');
+}
+
+async function cmdAudit(args, flags) {
+  const target = args[0];
+  if (!target) {
+    console.error('Usage: skilltrust audit <id|file|https-url> [--flagged-only] [--json]');
+    process.exit(1);
+  }
+
+  let content = '';
+  let source = {};
+  let expectedSha256;
+  let kind;
+
+  if (/^https?:\/\//i.test(target) || fs.existsSync(path.resolve(target))) {
+    const loaded = await readTargetContent(target);
+    content = loaded.content;
+    source = loaded.source;
+  } else {
+    const detail = await loadDetail(target, flags.registry);
+    kind = detail.kind;
+    expectedSha256 = detail.trust.sha256;
+    source = { owner: detail.owner, repo: detail.repo, url: detail.repoUrl, license: detail.license };
+    if (typeof detail.contentFull === 'string') {
+      content = detail.contentFull;
+    } else if (typeof detail.rawUrl === 'string' && /^https:\/\//i.test(detail.rawUrl)) {
+      const res = await fetch(detail.rawUrl, { headers: buildFetchHeaders(detail.rawUrl) });
+      if (!res.ok) throw new Error(`HTTP ${res.status} fetching source from ${detail.rawUrl}`);
+      content = await res.text();
+    } else {
+      throw new Error(`No fetchable full source pinned for "${target}". Pass a local file or HTTPS URL directly.`);
+    }
+  }
+
+  const audit = auditSourceLineByLine({ content, kind, source, expectedSha256 });
+
+  if (flags.json) {
+    console.log(JSON.stringify(audit, null, 2));
+  } else {
+    console.log(`\nSkillTrust Line-by-Line Guardian Audit — ${target}`);
+    console.log(
+      `Security : Grade ${audit.report.grade} (${audit.report.securityScore ?? 'N/A'}/100) | Reputation: ${audit.report.reputationScore}/100`
+    );
+    console.log(
+      `Lines    : ${audit.totalLines} total (${audit.codeLines} code) | ${audit.criticalLines} critical, ${audit.warnLines} warn, ${audit.infoLines} info`
+    );
+    console.log(`SHA-256  : ${audit.sha256}${audit.driftDetected ? '  [DRIFT / RUG-PULL DETECTED!]' : '  [PINNED MATCH]'}\n`);
+
+    const toPrint = flags['flagged-only'] ? audit.lines.filter((l) => l.risk !== 'safe') : audit.lines.slice(0, 120);
+    for (const l of toPrint) {
+      const tag = l.risk === 'critical' ? 'CRIT' : l.risk === 'warn' ? 'WARN' : l.risk === 'info' ? 'INFO' : 'SAFE';
+      console.log(`${String(l.lineNumber).padStart(4, ' ')} | ${tag} | ${l.text}`);
+      for (const f of l.findings) {
+        console.log(`       ↳ [${f.severity.toUpperCase()} ${f.id}] ${f.title}: ${f.message}`);
+      }
+      if (l.findings.length === 0 && l.note) {
+        console.log(`       ↳ [INFO] ${l.note}`);
+      }
+    }
+    if (!flags['flagged-only'] && audit.lines.length > 120) {
+      console.log(`... (${audit.lines.length - 120} more lines; use --flagged-only or --json for full output)`);
+    }
+    console.log('');
+  }
+
+  if (audit.report.quarantined || audit.driftDetected) {
+    process.exitCode = 2;
+  }
+}
+
 function cmdBadge(args, flags) {
   const id = args[0];
   if (!id || !isValidArtifactId(id)) {
@@ -497,14 +706,18 @@ function cmdBadge(args, flags) {
 }
 
 function showHelp() {
-  console.log(`SkillTrust CLI v2.0 — AI Agent Skills, MCP & Plugins Security & Governance
+  console.log(`SkillTrust CLI v3.0 — 24/7 Guardian Agent, Line-by-Line Auditor & Security Registry
 
 Usage:
   skilltrust search [query] [--kind skill|mcp|plugin] [--level source-scanned|manifest-scanned|metadata-only] [--source-only] [--verified] [--min-score N] [--limit N] [--json]
   skilltrust inspect <id> [--json]
+  skilltrust audit <id|file|https-url> [--flagged-only] [--json]
   skilltrust scan <file-or-https-url> [--fail-below N] [--json]
   skilltrust gate <file-or-https-url> [--min-score 78] [--json]
-  skilltrust install <id> [--target <dir>] [--fetch-source] [--allow-risk] [--json]
+  skilltrust install <id> [--target <dir>] [--allow-risk] [--json]
+  skilltrust login [--from-gh | --token <github-pat> | --name <name> --email <email>] [--json]
+  skilltrust whoami [--json]
+  skilltrust logout [--json]
   skilltrust badge <id> [--base-url <url>]
 
 Options:
@@ -522,6 +735,9 @@ async function main() {
     case 'inspect':
       await cmdInspect(args, flags);
       break;
+    case 'audit':
+      await cmdAudit(args, flags);
+      break;
     case 'scan':
       await cmdScan(args, flags);
       break;
@@ -530,6 +746,15 @@ async function main() {
       break;
     case 'install':
       await cmdInstall(args, flags);
+      break;
+    case 'login':
+      await cmdLogin(args, flags);
+      break;
+    case 'whoami':
+      cmdWhoami(flags);
+      break;
+    case 'logout':
+      cmdLogout(flags);
       break;
     case 'badge':
       cmdBadge(args, flags);

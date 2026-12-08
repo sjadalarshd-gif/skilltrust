@@ -1,27 +1,26 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUp,
-  Check,
+  Bookmark,
   ChevronLeft,
   ChevronRight,
-  Copy,
+  Cpu,
   FileSearch,
   Globe,
+  LogIn,
   Mail,
   PlusCircle,
   RotateCcw,
   Search,
-  Share2,
-  Shield,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   Terminal,
-  SlidersHorizontal,
+  User,
   X,
 } from 'lucide-react';
 import type { ArtifactKind, TrustGrade, VerificationLevel } from '@skilltrust/scanner';
-import type { Lang, RegistryIndex, RegistryItem } from './types';
-import { appBaseUrl } from './types';
+import type { Lang, RegistryDetail, RegistryIndex, RegistryItem } from './types';
 import { getCopy } from './i18n';
 import { SkillCard } from './components/SkillCard';
 import { SkillDetailModal } from './components/SkillDetailModal';
@@ -30,6 +29,17 @@ import { AgentsDocs } from './components/AgentsDocs';
 import { PricingView } from './components/PricingView';
 import { CONTACT_EMAIL, EmailCheckoutModal, type PaidPlanId } from './components/EmailCheckoutModal';
 import { SubmitArtifactModal } from './components/SubmitArtifactModal';
+import {
+  AuthModal,
+  loadStoredAuth,
+  loadWatchlist,
+  saveStoredAuth,
+  saveWatchlist,
+  type AuthUser,
+} from './components/AuthModal';
+import { GuardianDock, type GuardianCloudStatus } from './components/GuardianDock';
+import type { LiveAgentAuditEntry } from './components/LineAuditViewer';
+import type { AuditWorkerRequest, AuditWorkerResponse } from './workers/auditAgent.worker';
 
 type Tab = 'registry' | 'scanner' | 'agents' | 'pricing';
 const PAGE_SIZE = 36;
@@ -45,14 +55,24 @@ export default function App() {
 
   const [tab, setTab] = useState<Tab>('registry');
   const [registry, setRegistry] = useState<RegistryIndex | null>(null);
+  const [cloudStatus, setCloudStatus] = useState<GuardianCloudStatus | null>(null);
   const [fullCatalogState, setFullCatalogState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [loadError, setLoadError] = useState(false);
   const [selected, setSelected] = useState<RegistryItem | null>(null);
   const [checkoutState, setCheckoutState] = useState<{ plan: PaidPlanId; repoUrl?: string } | null>(null);
   const [submitOpen, setSubmitOpen] = useState(false);
-  const [siteShared, setSiteShared] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(() => loadStoredAuth());
+  const [watchlist, setWatchlist] = useState<string[]>(() => loadWatchlist());
+  const [savedOnly, setSavedOnly] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [showBackTop, setShowBackTop] = useState(false);
+
+  // Dedicated Background Guardian Agent Web Worker state
+  const workerRef = useRef<Worker | null>(null);
+  const [autoScanEnabled, setAutoScanEnabled] = useState(false);
+  const [liveAudits, setLiveAudits] = useState<Record<string, LiveAgentAuditEntry>>({});
+  const queuedIdsRef = useRef<Set<string>>(new Set());
 
   // Filters & Pagination
   const [query, setQuery] = useState(() => {
@@ -67,24 +87,78 @@ export default function App() {
   const [menaOnly, setMenaOnly] = useState(false);
   const [sortBy, setSortBy] = useState<'trust' | 'stars'>('trust');
   const [page, setPage] = useState(1);
-  const [heroCopied, setHeroCopied] = useState(false);
 
   const t = getCopy(lang);
+  const isAr = lang === 'ar';
+
+  // Initialize Background Web Worker Guardian Agent
+  useEffect(() => {
+    if (typeof Worker === 'undefined') return;
+    try {
+      const worker = new Worker(new URL('./workers/auditAgent.worker.ts', import.meta.url), { type: 'module' });
+      worker.onmessage = (event: MessageEvent<AuditWorkerResponse>) => {
+        const res = event.data;
+        setLiveAudits((prev) => ({
+          ...prev,
+          [res.id]: {
+            id: res.id,
+            status: res.ok ? 'done' : 'error',
+            sourceOrigin: res.sourceOrigin,
+            filesAudited: res.filesAudited,
+            audit: res.audit,
+            error: res.error,
+            auditedAt: new Date().toISOString(),
+          },
+        }));
+      };
+      workerRef.current = worker;
+      return () => {
+        worker.terminate();
+        workerRef.current = null;
+      };
+    } catch {
+      return undefined;
+    }
+  }, []);
+
+  const triggerLineAudit = useCallback(
+    (item: RegistryItem, detail?: RegistryDetail | null) => {
+      if (!workerRef.current) return;
+      queuedIdsRef.current.add(item.id);
+      setLiveAudits((prev) => ({
+        ...prev,
+        [item.id]: { ...prev[item.id], id: item.id, status: 'scanning' },
+      }));
+      const msg: AuditWorkerRequest = {
+        reqId: `${item.id}-${Date.now()}`,
+        id: item.id,
+        kind: item.kind,
+        owner: item.owner,
+        repo: item.repo,
+        repoUrl: item.repoUrl,
+        rawUrl: detail?.rawUrl,
+        fallbackContent: detail?.contentFull || detail?.contentPreview || null,
+        expectedSha256: detail?.trust.sha256,
+        githubToken: authUser?.token || null,
+      };
+      workerRef.current.postMessage(msg);
+    },
+    [authUser?.token]
+  );
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
     if (selected) {
-      document.title = `${selected.title} (${selected.trust.grade} · ${selected.trust.score}/100) — SkillTrust`;
+      document.title = `${selected.title} (${selected.trust.grade}) — SkillTrust`;
     } else {
-      document.title =
-        lang === 'ar'
-          ? 'SkillTrust — أوسع وأوثق فهرس عالمي لمهارات وخوادم MCP وإضافات الذكاء الاصطناعي'
-          : 'SkillTrust — The Broadest & Most Trusted Global AI Skills, MCP & Plugins Security Registry';
+      document.title = isAr
+        ? 'SkillTrust v3.0 — المنصة العالمية الموثوقة لأمان مهارات وخوادم الذكاء الاصطناعي'
+        : 'SkillTrust v3.0 — 24/7 Guardian Security Registry for AI Skills, MCP & Plugins';
     }
-  }, [lang, selected]);
+  }, [lang, isAr, selected]);
 
-  const loadFullCatalog = () => {
+  const loadFullCatalog = useCallback(() => {
     setFullCatalogState('loading');
     fetch(`${import.meta.env.BASE_URL}api/v1/index.json`)
       .then((r) => {
@@ -108,11 +182,19 @@ export default function App() {
           return prev;
         });
       });
-  };
+  }, []);
 
   useEffect(() => {
     let active = true;
-    // Stage 1: Instant lightweight bootstrap (~35 KB gzipped -> <300ms on mobile!)
+    // Fetch 24/7 Cloud Guardian telemetry in parallel
+    fetch(`${import.meta.env.BASE_URL}api/v1/guardian-status.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((st) => {
+        if (active && st) setCloudStatus(st as GuardianCloudStatus);
+      })
+      .catch(() => {});
+
+    // Stage 1: Ultra-fast ~32KB bootstrap for instant mobile paint
     fetch(`${import.meta.env.BASE_URL}api/v1/bootstrap.json`)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -128,17 +210,34 @@ export default function App() {
           if (found) setSelected(found);
         }
       })
-      .catch(() => {
-        // Fallback directly to full catalog if bootstrap unavailable
-      })
+      .catch(() => {})
       .finally(() => {
-        // Stage 2: Hydrate complete 26,000+ catalog silently in background
         if (active) loadFullCatalog();
       });
+
     return () => {
       active = false;
     };
+  }, [loadFullCatalog]);
+
+  useEffect(() => {
+    const onScroll = () => setShowBackTop(window.scrollY > 650);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  const handleAuthChange = (user: AuthUser | null, remember: boolean) => {
+    setAuthUser(user);
+    saveStoredAuth(user, remember);
+  };
+
+  const toggleBookmark = (id: string) => {
+    setWatchlist((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      saveWatchlist(next);
+      return next;
+    });
+  };
 
   const categories = useMemo(() => {
     if (!registry) return [];
@@ -155,7 +254,9 @@ export default function App() {
   const filtered = useMemo(() => {
     if (!registry) return [];
     const q = query.trim().toLowerCase();
+    const savedSet = savedOnly ? new Set(watchlist) : null;
     const list = registry.items.filter((item) => {
+      if (savedSet && !savedSet.has(item.id)) return false;
       if (kindFilter !== 'all' && item.kind !== kindFilter) return false;
       if (tierFilter !== 'all' && (item.verificationLevel || 'metadata-only') !== tierFilter) return false;
       if (verifiedOnly && !item.trust.verified) return false;
@@ -179,11 +280,11 @@ export default function App() {
       return [...list].sort((a, b) => b.githubStars - a.githubStars || b.trust.score - a.trust.score);
     }
     return list;
-  }, [registry, query, kindFilter, tierFilter, gradeFilter, categoryFilter, verifiedOnly, menaOnly, sortBy]);
+  }, [registry, query, savedOnly, watchlist, kindFilter, tierFilter, gradeFilter, categoryFilter, verifiedOnly, menaOnly, sortBy]);
 
   useEffect(() => {
     setPage(1);
-  }, [query, kindFilter, tierFilter, gradeFilter, categoryFilter, verifiedOnly, menaOnly, sortBy]);
+  }, [query, savedOnly, kindFilter, tierFilter, gradeFilter, categoryFilter, verifiedOnly, menaOnly, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const pagedItems = useMemo(
@@ -191,8 +292,20 @@ export default function App() {
     [filtered, page]
   );
 
+  // When user toggles Background Auto-Scan ON, silently queue first 6 visible tools in Web Worker
+  useEffect(() => {
+    if (!autoScanEnabled || tab !== 'registry' || pagedItems.length === 0) return;
+    const toScan = pagedItems.filter((it) => !queuedIdsRef.current.has(it.id)).slice(0, 6);
+    if (toScan.length === 0) return;
+    const timer = setTimeout(() => {
+      for (const it of toScan) triggerLineAudit(it);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [autoScanEnabled, tab, pagedItems, triggerLineAudit]);
+
   const resetFilters = () => {
     setQuery('');
+    setSavedOnly(false);
     setKindFilter('all');
     setTierFilter('all');
     setGradeFilter('all');
@@ -203,12 +316,6 @@ export default function App() {
     setPage(1);
   };
 
-  useEffect(() => {
-    const onScroll = () => setShowBackTop(window.scrollY > 700);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   const activeFilterCount =
     (kindFilter !== 'all' ? 1 : 0) +
     (tierFilter !== 'all' ? 1 : 0) +
@@ -216,65 +323,42 @@ export default function App() {
     (categoryFilter !== 'all' ? 1 : 0) +
     (verifiedOnly ? 1 : 0) +
     (menaOnly ? 1 : 0) +
+    (savedOnly ? 1 : 0) +
     (query.trim() ? 1 : 0);
 
   const jumpToResults = () => {
     document.getElementById('registry-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const mobileTabLabels: Record<Tab, string> =
-    lang === 'ar'
-      ? { registry: 'الفهرس', scanner: 'الفاحص', agents: 'الوكلاء', pricing: 'الباقات' }
-      : { registry: 'Registry', scanner: 'Scanner', agents: 'Agents', pricing: 'Plans' };
-
-  const heroCmd = 'npx skilltrust search postgres --min-score 80 --json';
-  const copyHeroCmd = () => {
-    navigator.clipboard?.writeText(heroCmd).catch(() => {});
-    setHeroCopied(true);
-    setTimeout(() => setHeroCopied(false), 1600);
-  };
-
-  const shareSite = () => {
-    const shareUrl = `${appBaseUrl()}/`;
-    const shareTitle = 'SkillTrust — Global AI Agent Skills, MCP & Plugins Security Registry';
-    const shareText =
-      lang === 'ar'
-        ? `اكتشف أكثر من ${registry ? registry.stats.total.toLocaleString() : '26,000'} مهارة وخادم MCP وإضافة ذكاء اصطناعي مفحوصة أمنياً على SkillTrust:`
-        : `Explore ${registry ? registry.stats.total.toLocaleString() : '26,000+'} security-audited AI agent skills, MCP servers & plugins on SkillTrust:`;
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).catch(() => {});
-    } else {
-      navigator.clipboard?.writeText(`${shareText} ${shareUrl}`).catch(() => {});
-    }
-    setSiteShared(true);
-    setTimeout(() => setSiteShared(false), 1800);
-  };
+  const mobileTabLabels: Record<Tab, string> = isAr
+    ? { registry: 'الفهرس', scanner: 'الفاحص', agents: 'الوكلاء', pricing: 'الباقات' }
+    : { registry: 'Registry', scanner: 'Scanner', agents: 'Agents', pricing: 'Plans' };
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Sticky Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#07090e]/85 backdrop-blur-md">
+      {/* Clean Minimal Navbar */}
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#06080d]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <button
             type="button"
             onClick={() => setTab('registry')}
             className="flex items-center gap-2.5 text-start"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 shadow-[0_0_20px_-4px_rgba(16,185,129,0.5)]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/12 text-emerald-400">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="text-base font-extrabold tracking-tight text-white">SkillTrust</span>
-                <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
-                  v2.1
+                <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+                  v3.0
                 </span>
               </div>
-              <p className="hidden text-[11px] text-slate-400 sm:block">{t.brandSub}</p>
+              <p className="hidden text-[11px] text-slate-500 sm:block">{t.brandSub}</p>
             </div>
           </button>
 
-          <nav className="hidden items-center gap-1 rounded-xl border border-slate-800/90 bg-slate-950/70 p-1 md:flex">
+          <nav className="hidden items-center gap-1 rounded-xl border border-white/[0.06] bg-white/[0.02] p-1 md:flex">
             {(['registry', 'scanner', 'agents', 'pricing'] as Tab[]).map((key) => (
               <button
                 key={key}
@@ -282,7 +366,7 @@ export default function App() {
                 onClick={() => setTab(key)}
                 className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                   tab === key
-                    ? 'bg-emerald-500/15 text-emerald-300 shadow-inner'
+                    ? 'bg-emerald-500/15 text-emerald-300'
                     : 'text-slate-400 hover:text-slate-100'
                 }`}
               >
@@ -292,44 +376,59 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Optional Login / Profile Pill */}
+            <button
+              type="button"
+              onClick={() => setAuthOpen(true)}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition ${
+                authUser
+                  ? 'border-emerald-500/40 bg-emerald-500/12 text-emerald-200'
+                  : 'border-white/[0.08] bg-white/[0.03] text-slate-200 hover:border-emerald-500/40 hover:text-emerald-300'
+              }`}
+            >
+              {authUser?.avatarUrl ? (
+                <img src={authUser.avatarUrl} alt={authUser.login} className="h-4 w-4 rounded-full" />
+              ) : authUser ? (
+                <User className="h-3.5 w-3.5 text-emerald-400" />
+              ) : (
+                <LogIn className="h-3.5 w-3.5 text-emerald-400" />
+              )}
+              <span className="max-w-[90px] truncate">
+                {authUser ? authUser.login : isAr ? 'دخول اختياري' : 'Sign In'}
+              </span>
+            </button>
+
             <button
               type="button"
               onClick={() => setSubmitOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/12 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+              aria-label={isAr ? 'أضف أداة' : 'Submit tool'}
+              className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
             >
-              <PlusCircle className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{lang === 'ar' ? 'أضف أداة' : 'Submit'}</span>
+              <PlusCircle className="h-3.5 w-3.5 text-emerald-400" />
+              <span className="hidden lg:inline">{isAr ? 'أضف أداة' : 'Submit'}</span>
             </button>
-            <a
-              href={`${import.meta.env.BASE_URL}llms.txt`}
-              target="_blank"
-              rel="noopener noreferrer"
-              dir="ltr"
-              className="hidden rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 font-mono text-[11px] text-slate-400 transition hover:border-cyan-500/40 hover:text-cyan-300 sm:inline-flex"
-            >
-              /llms.txt
-            </a>
+
             <button
               type="button"
               onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-500/50 hover:text-emerald-300 sm:px-3"
+              className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-500/40"
             >
               <Globe className="h-3.5 w-3.5 text-emerald-400" />
-              <span>{lang === 'en' ? 'العربية' : 'EN'}</span>
+              <span>{lang === 'en' ? 'عربي' : 'EN'}</span>
             </button>
           </div>
         </div>
 
-        {/* Crisp 4-column mobile nav — zero clipped labels on 360px+ screens */}
-        <div className="grid grid-cols-4 gap-1 border-t border-slate-800/60 px-3 py-1.5 md:hidden">
+        {/* Crisp 4-column mobile nav — zero clipped labels */}
+        <div className="grid grid-cols-4 gap-1 border-t border-white/[0.05] px-3 py-1.5 md:hidden">
           {(['registry', 'scanner', 'agents', 'pricing'] as Tab[]).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setTab(key)}
-              className={`rounded-lg py-2 text-center text-[11px] font-semibold transition ${
+              className={`rounded-lg py-1.5 text-center text-[11px] font-semibold transition ${
                 tab === key
-                  ? 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/35'
+                  ? 'bg-emerald-500/15 text-emerald-300'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -339,76 +438,68 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {tab === 'registry' && (
-          <div className="space-y-8">
-            {/* Hero */}
-            <section className="relative overflow-hidden rounded-3xl border border-slate-800/90 bg-gradient-to-b from-[#0e1522]/90 to-[#090d16]/90 p-6 sm:p-10">
+          <div className="space-y-6">
+            {/* Calm, Streamlined Spotlight Hero */}
+            <section className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-gradient-to-b from-[#0e1523]/90 to-[#090d16]/90 px-5 py-7 sm:px-10 sm:py-9">
               <div className="mx-auto max-w-3xl text-center">
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300">
-                  <Shield className="h-3.5 w-3.5" />
-                  <span>{t.hero.eyebrow}</span>
+                {/* 24/7 Guardian Agent Live Badge */}
+                <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/[0.08] px-3.5 py-1 text-[11px] font-medium text-emerald-300">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>
+                    {isAr
+                      ? 'الوكيل الحارس يعمل 24/7 · اكتشاف تلقائي وفحص مصدري سطر بسطر'
+                      : '24/7 Guardian Agent Online · Autonomous Discovery & Line-by-Line Source Auditing'}
+                  </span>
                 </div>
 
-                <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+                <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-4xl sm:leading-[1.15]">
                   {t.hero.title}
                 </h1>
-                <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">{t.hero.subtitle}</p>
+                <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-slate-400 sm:text-sm">
+                  {isAr
+                    ? 'اكتشف وفحص آلاف المهارات وخوادم MCP والإضافات عبر فحص حتمي بـ 5 محركات (AST + Taint + فك تشفير) وتقييم أمان منفصل عن السمعة.'
+                    : 'Discover and verify thousands of AI skills, MCP servers & plugins with 5-engine deterministic source auditing (AST + Taint + Obfuscation) and separated security vs reputation scoring.'}
+                </p>
 
-                <div className="mx-auto mt-6 flex max-w-xl items-center justify-between gap-2 rounded-xl border border-slate-700/80 bg-slate-950/90 px-4 py-2.5 shadow-inner">
-                  <div className="flex min-w-0 items-center gap-2" dir="ltr">
-                    <Terminal className="h-4 w-4 shrink-0 text-emerald-400" />
-                    <code className="truncate font-mono text-xs text-slate-200">{heroCmd}</code>
+                {/* Integrated Spotlight Search Bar */}
+                <div className="mx-auto mt-6 flex max-w-2xl items-center gap-2">
+                  <div className="relative flex-1">
+                    <Search className="pointer-events-none absolute top-1/2 start-4 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                    <input
+                      type="text"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder={t.filters.searchPlaceholder}
+                      className="w-full rounded-2xl border border-white/[0.1] bg-[#06080d]/90 py-3.5 ps-11 pe-10 text-xs text-white placeholder:text-slate-500 shadow-inner outline-none transition focus:border-emerald-500/60 sm:text-sm"
+                    />
+                    {query && (
+                      <button
+                        type="button"
+                        onClick={() => setQuery('')}
+                        aria-label="Clear search"
+                        className="absolute top-1/2 end-3 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-white"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    )}
                   </div>
                   <button
                     type="button"
-                    onClick={copyHeroCmd}
-                    className="shrink-0 rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-medium text-emerald-300 transition hover:bg-slate-700"
-                  >
-                    {heroCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                  </button>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                  <button
-                    type="button"
                     onClick={() => setTab('scanner')}
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400"
+                    className="hidden shrink-0 items-center gap-1.5 rounded-2xl bg-emerald-500 px-5 py-3.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400 sm:inline-flex"
                   >
                     <Sparkles className="h-4 w-4" />
-                    {t.hero.ctaScan}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitOpen(true)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/12 px-5 py-2.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
-                  >
-                    <PlusCircle className="h-4 w-4" />
-                    {lang === 'ar' ? 'أضف مهارتك أو خادمك مجاناً' : 'Submit Skill / MCP Free'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTab('agents')}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-cyan-500/50 hover:text-cyan-300"
-                  >
-                    <Terminal className="h-4 w-4" />
-                    {t.hero.ctaAgents}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={shareSite}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-slate-600 hover:text-white"
-                  >
-                    {siteShared ? <Check className="h-4 w-4 text-emerald-400" /> : <Share2 className="h-4 w-4" />}
-                    <span>{siteShared ? (lang === 'ar' ? 'تم النسخ' : 'Shared') : lang === 'ar' ? 'مشاركة' : 'Share'}</span>
+                    <span>{isAr ? 'افحص كوداً أو رابطاً' : 'Scan Code / URL'}</span>
                   </button>
                 </div>
               </div>
 
+              {/* Clean 4-Metric Interactive Strip + Visual Verification Bar */}
               {registry && (
-                <>
-                  {/* Interactive Stat Cards — tap any card to filter immediately */}
-                  <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-slate-800/80 pt-5 sm:mt-8 sm:grid-cols-3 sm:gap-3 sm:pt-6 lg:grid-cols-5">
+                <div className="mt-7 space-y-3 border-t border-white/[0.06] pt-6">
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                     {[
                       {
                         label: t.stats.indexed,
@@ -416,6 +507,15 @@ export default function App() {
                         accent: 'text-white',
                         onClick: () => {
                           resetFilters();
+                          jumpToResults();
+                        },
+                      },
+                      {
+                        label: isAr ? 'مفحوص مصدرياً (Source)' : 'Source Scanned',
+                        value: (registry.stats.verificationBreakdown?.sourceScanned ?? 0).toLocaleString(),
+                        accent: 'text-emerald-400',
+                        onClick: () => {
+                          setTierFilter('source-scanned');
                           jumpToResults();
                         },
                       },
@@ -429,29 +529,11 @@ export default function App() {
                         },
                       },
                       {
-                        label: t.stats.skills,
-                        value: registry.stats.skills.toLocaleString(),
-                        accent: 'text-emerald-400',
+                        label: isAr ? 'مهارات + إضافات' : 'Skills & Plugins',
+                        value: (registry.stats.skills + registry.stats.plugins).toLocaleString(),
+                        accent: 'text-indigo-300',
                         onClick: () => {
                           setKindFilter('skill');
-                          jumpToResults();
-                        },
-                      },
-                      {
-                        label: t.stats.plugins,
-                        value: registry.stats.plugins.toLocaleString(),
-                        accent: 'text-indigo-400',
-                        onClick: () => {
-                          setKindFilter('plugin');
-                          jumpToResults();
-                        },
-                      },
-                      {
-                        label: lang === 'ar' ? 'مصدر مفحوص فعلياً' : 'Source Scanned',
-                        value: (registry.stats.verificationBreakdown?.sourceScanned ?? 0).toLocaleString(),
-                        accent: 'text-amber-300',
-                        onClick: () => {
-                          setTierFilter('source-scanned');
                           jumpToResults();
                         },
                       },
@@ -460,7 +542,7 @@ export default function App() {
                         key={s.label}
                         type="button"
                         onClick={s.onClick}
-                        className="rounded-xl border border-slate-800/70 bg-slate-950/60 px-3 py-3 text-center transition hover:border-emerald-500/40 hover:bg-slate-900/70"
+                        className="rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-center transition hover:border-emerald-500/35 hover:bg-white/[0.04]"
                       >
                         <div dir="ltr" className={`font-mono text-xl font-extrabold sm:text-2xl ${s.accent}`}>
                           {s.value}
@@ -470,7 +552,6 @@ export default function App() {
                     ))}
                   </div>
 
-                  {/* Honest Verification Transparency Strip + Visual Coverage Bar */}
                   {registry.stats.verificationBreakdown && (() => {
                     const vb = registry.stats.verificationBreakdown;
                     const tot = Math.max(1, registry.stats.total);
@@ -478,47 +559,35 @@ export default function App() {
                     const pMan = (vb.manifestScanned / tot) * 100;
                     const pMeta = (vb.metadataOnly / tot) * 100;
                     return (
-                      <div className="mt-4 space-y-2.5 rounded-xl border border-slate-800/80 bg-slate-950/80 px-4 py-3 text-[11px]">
+                      <div className="flex flex-col gap-2 rounded-2xl border border-white/[0.06] bg-black/30 px-4 py-3 text-[11px]">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                            <span className="font-semibold text-slate-300">
-                              {lang === 'ar' ? 'شفافية مستويات الفحص:' : 'Verification Coverage:'}
-                            </span>
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                             <button
                               type="button"
-                              onClick={() => {
-                                setTierFilter(tierFilter === 'source-scanned' ? 'all' : 'source-scanned');
-                                jumpToResults();
-                              }}
+                              onClick={() => setTierFilter(tierFilter === 'source-scanned' ? 'all' : 'source-scanned')}
                               className="inline-flex items-center gap-1.5 font-mono text-emerald-300 hover:underline"
                             >
                               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                              {lang === 'ar' ? 'مصدر مفحوص' : 'Source Scanned'}: {vb.sourceScanned.toLocaleString()} ({pSrc.toFixed(1)}%)
+                              {isAr ? 'مصدر مفحوص' : 'Source'}: {vb.sourceScanned.toLocaleString()} ({pSrc.toFixed(1)}%)
                             </button>
                             <button
                               type="button"
-                              onClick={() => {
-                                setTierFilter(tierFilter === 'manifest-scanned' ? 'all' : 'manifest-scanned');
-                                jumpToResults();
-                              }}
+                              onClick={() => setTierFilter(tierFilter === 'manifest-scanned' ? 'all' : 'manifest-scanned')}
                               className="inline-flex items-center gap-1.5 font-mono text-cyan-300 hover:underline"
                             >
                               <span className="h-2 w-2 rounded-full bg-cyan-400" />
-                              {lang === 'ar' ? 'مانيفست مفحوص' : 'Manifest'}: {vb.manifestScanned.toLocaleString()} ({pMan.toFixed(1)}%)
+                              {isAr ? 'مانيفست' : 'Manifest'}: {vb.manifestScanned.toLocaleString()} ({pMan.toFixed(1)}%)
                             </button>
                             <button
                               type="button"
-                              onClick={() => {
-                                setTierFilter(tierFilter === 'metadata-only' ? 'all' : 'metadata-only');
-                                jumpToResults();
-                              }}
+                              onClick={() => setTierFilter(tierFilter === 'metadata-only' ? 'all' : 'metadata-only')}
                               className="inline-flex items-center gap-1.5 font-mono text-slate-400 hover:underline"
                             >
                               <span className="h-2 w-2 rounded-full bg-slate-600" />
-                              {lang === 'ar' ? 'بيانات وصفية (U)' : 'Metadata Only (U)'}: {vb.metadataOnly.toLocaleString()}
+                              {isAr ? 'وصف فقط (U)' : 'Metadata (U)'}: {vb.metadataOnly.toLocaleString()}
                             </button>
                             <span className="font-mono text-rose-300">
-                              {lang === 'ar' ? 'محجوب أمنياً' : 'Quarantined'}: {registry.stats.quarantined}
+                              {isAr ? 'محجوب' : 'Quarantined'}: {registry.stats.quarantined}
                             </span>
                           </div>
                           <a
@@ -532,82 +601,112 @@ export default function App() {
                           </a>
                         </div>
                         <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-slate-800/90">
-                          <div className="bg-emerald-400 transition-all duration-500" style={{ width: `${Math.max(1.5, pSrc)}%` }} />
-                          <div className="bg-cyan-400/80 transition-all duration-500" style={{ width: `${pMan}%` }} />
-                          <div className="bg-slate-600/70 transition-all duration-500" style={{ width: `${pMeta}%` }} />
+                          <div className="bg-emerald-400 transition-all duration-500" style={{ width: `${Math.max(2, pSrc)}%` }} />
+                          <div className="bg-cyan-400/75 transition-all duration-500" style={{ width: `${pMan}%` }} />
+                          <div className="bg-slate-600/60 transition-all duration-500" style={{ width: `${pMeta}%` }} />
                         </div>
                       </div>
                     );
                   })()}
-                </>
+                </div>
               )}
             </section>
 
-            {/* Filter & Search Toolbar (Mobile-first collapsible advanced filters) */}
-            <section id="registry-results" className="scroll-mt-24 space-y-3 rounded-2xl border border-slate-800/90 bg-[#0d111a]/90 p-3.5 sm:p-4">
-              <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
-                <div className="flex items-center gap-2 flex-1">
-                  <div className="relative flex-1">
-                    <Search className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                    <input
-                      type="text"
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
-                      placeholder={t.filters.searchPlaceholder}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 py-2.5 ps-10 pe-9 text-xs text-slate-100 placeholder:text-slate-500 outline-none focus:border-emerald-500/60"
-                    />
-                    {query && (
-                      <button
-                        type="button"
-                        onClick={() => setQuery('')}
-                        aria-label="Clear search"
-                        className="absolute top-1/2 end-2.5 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:text-white"
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    )}
-                  </div>
+            {/* Sleek Single-Bar Filter Controls */}
+            <section
+              id="registry-results"
+              className="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.06] bg-[#0c111a]/80 p-3.5 sm:p-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(['all', 'skill', 'mcp', 'plugin'] as const).map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      onClick={() => setKindFilter(k)}
+                      className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                        kindFilter === k
+                          ? 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/35'
+                          : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-200'
+                      }`}
+                    >
+                      {t.filters[k]}
+                    </button>
+                  ))}
 
-                  {/* Mobile Filters Toggle */}
+                  <button
+                    type="button"
+                    onClick={() => setTierFilter(tierFilter === 'source-scanned' ? 'all' : 'source-scanned')}
+                    className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+                      tierFilter === 'source-scanned'
+                        ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
+                        : 'border-white/[0.07] bg-white/[0.02] text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <FileSearch className="h-3.5 w-3.5" />
+                    <span>{isAr ? 'مصدر مفحوص' : 'Source Scanned'}</span>
+                  </button>
+
+                  {watchlist.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setSavedOnly((v) => !v)}
+                      className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+                        savedOnly
+                          ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
+                          : 'border-white/[0.07] bg-white/[0.02] text-slate-400 hover:text-amber-300'
+                      }`}
+                    >
+                      <Bookmark className="h-3.5 w-3.5" />
+                      <span>
+                        {isAr ? 'المفضلة' : 'Saved'} ({watchlist.length})
+                      </span>
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setMobileFiltersOpen((v) => !v)}
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition lg:hidden ${
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                       mobileFiltersOpen || activeFilterCount > 0
-                        ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-                        : 'border-slate-800 bg-slate-950 text-slate-300'
+                        ? 'border-emerald-500/40 bg-emerald-500/12 text-emerald-300'
+                        : 'border-white/[0.08] bg-white/[0.02] text-slate-300'
                     }`}
                   >
                     <SlidersHorizontal className="h-3.5 w-3.5" />
-                    <span>{lang === 'ar' ? 'فلاتر' : 'Filters'}</span>
+                    <span>{isAr ? 'خيارات إضافية' : 'More Filters'}</span>
                     {activeFilterCount > 0 && (
-                      <span className="rounded-full bg-emerald-400 px-1.5 py-0.2 font-mono text-[10px] font-bold text-slate-950">
+                      <span className="rounded-full bg-emerald-400 px-1.5 font-mono text-[10px] font-bold text-slate-950">
                         {activeFilterCount}
                       </span>
                     )}
                   </button>
-                </div>
 
-                <div className={`${mobileFiltersOpen ? 'flex' : 'hidden'} flex-wrap items-center gap-2 lg:flex`}>
-                  <button
-                    type="button"
-                    onClick={() => setTierFilter(tierFilter === 'source-scanned' ? 'all' : 'source-scanned')}
-                    className={`inline-flex items-center gap-1 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-                      tierFilter === 'source-scanned'
-                        ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-                        : 'border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    <FileSearch className="h-3.5 w-3.5" />
-                    <span>{lang === 'ar' ? 'مصدر مفحوص' : 'Source Scanned'}</span>
-                  </button>
+                  {activeFilterCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={resetFilters}
+                      className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] px-2.5 py-1.5 text-[11px] font-semibold text-slate-400 hover:border-rose-500/40 hover:text-rose-300"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      <span>{t.filters.reset}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Collapsible Secondary Filters (Clean by default!) */}
+              {mobileFiltersOpen && (
+                <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3">
                   <button
                     type="button"
                     onClick={() => setVerifiedOnly(!verifiedOnly)}
-                    className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                    className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                       verifiedOnly
-                        ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-                        : 'border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200'
+                        ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
+                        : 'border-white/[0.07] bg-slate-950 text-slate-400'
                     }`}
                   >
                     ✓ {t.filters.verifiedOnly}
@@ -615,10 +714,10 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setMenaOnly(!menaOnly)}
-                    className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                    className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                       menaOnly
-                        ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300'
-                        : 'border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200'
+                        ? 'border-cyan-500/45 bg-cyan-500/15 text-cyan-300'
+                        : 'border-white/[0.07] bg-slate-950 text-slate-400'
                     }`}
                   >
                     {t.filters.menaOnly}
@@ -627,32 +726,32 @@ export default function App() {
                   <select
                     value={tierFilter}
                     onChange={(e) => setTierFilter(e.target.value as 'all' | VerificationLevel)}
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-200 outline-none"
+                    className="rounded-xl border border-white/[0.07] bg-slate-950 px-3 py-1.5 text-xs text-slate-200 outline-none"
                   >
-                    <option value="all">{lang === 'ar' ? 'كل مستويات الفحص' : 'All Audit Tiers'}</option>
-                    <option value="source-scanned">{lang === 'ar' ? 'مصدر مفحوص فقط' : 'Source Scanned'}</option>
-                    <option value="manifest-scanned">{lang === 'ar' ? 'مانيفست مفحوص' : 'Manifest Scanned'}</option>
-                    <option value="metadata-only">{lang === 'ar' ? 'بيانات وصفية فقط (U)' : 'Metadata Only (U)'}</option>
+                    <option value="all">{isAr ? 'كل مستويات الفحص' : 'All Audit Tiers'}</option>
+                    <option value="source-scanned">{isAr ? 'مصدر مفحوص' : 'Source Scanned'}</option>
+                    <option value="manifest-scanned">{isAr ? 'مانيفست مفحوص' : 'Manifest Scanned'}</option>
+                    <option value="metadata-only">{isAr ? 'بيانات وصفية (U)' : 'Metadata Only (U)'}</option>
                   </select>
 
                   <select
                     value={gradeFilter}
                     onChange={(e) => setGradeFilter(e.target.value as 'all' | TrustGrade | 'quarantined')}
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-200 outline-none"
+                    className="rounded-xl border border-white/[0.07] bg-slate-950 px-3 py-1.5 text-xs text-slate-200 outline-none"
                   >
                     <option value="all">{t.filters.allGrades}</option>
                     <option value="A">Grade A (90–100)</option>
                     <option value="B">Grade B (78–89)</option>
                     <option value="C">Grade C (62–77)</option>
                     <option value="D">Grade D (45–61)</option>
-                    <option value="U">Grade U (Unaudited Metadata)</option>
+                    <option value="U">Grade U (Unaudited)</option>
                     <option value="quarantined">Quarantined (F)</option>
                   </select>
 
                   <select
                     value={categoryFilter}
                     onChange={(e) => setCategoryFilter(e.target.value)}
-                    className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-200 outline-none"
+                    className="rounded-xl border border-white/[0.07] bg-slate-950 px-3 py-1.5 text-xs text-slate-200 outline-none"
                   >
                     <option value="all">{t.filters.allCategories}</option>
                     {categories.map((c) => (
@@ -662,86 +761,69 @@ export default function App() {
                     ))}
                   </select>
 
-                  <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-300">
-                    <SlidersHorizontal className="h-3.5 w-3.5 text-slate-500" />
-                    <select
-                      value={sortBy}
-                      onChange={(e) => setSortBy(e.target.value as 'trust' | 'stars')}
-                      className="bg-transparent text-xs font-medium text-slate-200 outline-none"
-                    >
-                      <option value="trust" className="bg-slate-900">
-                        {t.filters.sortTrust}
-                      </option>
-                      <option value="stars" className="bg-slate-900">
-                        {t.filters.sortStars}
-                      </option>
-                    </select>
-                  </div>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as 'trust' | 'stars')}
+                    className="rounded-xl border border-white/[0.07] bg-slate-950 px-3 py-1.5 text-xs text-slate-200 outline-none"
+                  >
+                    <option value="trust">{t.filters.sortTrust}</option>
+                    <option value="stars">{t.filters.sortStars}</option>
+                  </select>
                 </div>
-              </div>
+              )}
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/70 pt-3">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {(['all', 'skill', 'mcp', 'plugin'] as const).map((k) => (
-                    <button
-                      key={k}
-                      type="button"
-                      onClick={() => setKindFilter(k)}
-                      className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition sm:px-3 ${
-                        kindFilter === k
-                          ? 'bg-slate-800 text-white'
-                          : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
-                      }`}
-                    >
-                      {t.filters[k]}
-                    </button>
-                  ))}
-                  {activeFilterCount > 0 && (
-                    <button
-                      type="button"
-                      onClick={resetFilters}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 hover:border-rose-500/40 hover:text-rose-300"
-                    >
-                      <RotateCcw className="h-3 w-3" />
-                      <span>{t.filters.reset}</span>
-                    </button>
-                  )}
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs text-slate-400">
-                    {t.filters.resultsCount(filtered.length)} · {t.filters.pageOf(page, totalPages)}
-                  </span>
+              {/* Subtle Results Count + Background Hydration Status */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.05] pt-2.5 text-[11px] text-slate-400">
+                <span className="font-mono">
+                  {t.filters.resultsCount(filtered.length)} · {t.filters.pageOf(page, totalPages)}
+                </span>
+                <div className="flex items-center gap-2">
                   {registry && fullCatalogState === 'loading' && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-medium text-emerald-300">
+                    <span className="inline-flex items-center gap-1.5 text-emerald-300">
                       <span className="h-1.5 w-1.5 animate-ping rounded-full bg-emerald-400" />
-                      {lang === 'ar'
-                        ? `جارٍ تحميل كامل الفهرس (${registry.stats.total.toLocaleString()})...`
-                        : `Syncing full ${registry.stats.total.toLocaleString()} catalog…`}
+                      {isAr
+                        ? `تحميل باقي الـ ${registry.stats.total.toLocaleString()} في الخلفية...`
+                        : `Hydrating full ${registry.stats.total.toLocaleString()} catalog…`}
                     </span>
                   )}
                   {registry && fullCatalogState === 'error' && (
                     <button
                       type="button"
                       onClick={loadFullCatalog}
-                      className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-amber-300 hover:bg-amber-500/20"
+                      className="text-amber-300 underline hover:text-amber-200"
                     >
-                      {lang === 'ar' ? 'إعادة تحميل كامل الفهرس' : 'Retry full catalog'}
+                      {isAr ? 'إعادة تحميل كامل الفهرس' : 'Retry full catalog'}
                     </button>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => setAutoScanEnabled((v) => !v)}
+                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold transition ${
+                      autoScanEnabled
+                        ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                        : 'border-white/[0.08] bg-white/[0.02] text-slate-400 hover:text-emerald-300'
+                    }`}
+                  >
+                    <Cpu className="h-3 w-3" />
+                    <span>
+                      {autoScanEnabled
+                        ? isAr
+                          ? 'فحص السطور التلقائي: يعمل'
+                          : 'Auto Line-Audit: ON'
+                        : isAr
+                          ? 'تشغيل الوكيل على الصفحة'
+                          : 'Run Agent on Page'}
+                    </span>
+                  </button>
                 </div>
               </div>
             </section>
 
-            {/* Paginated Registry Grid */}
+            {/* Clean 3-Zone Card Grid */}
             {!registry && loadError ? (
-              <div className="rounded-2xl border border-rose-500/35 bg-rose-950/15 p-10 text-center">
-                <p className="text-base font-bold text-rose-200">
-                  {lang === 'ar' ? 'تعذّر تحميل بيانات الفهرس بسبب بطء الاتصال' : 'Could not load registry data'}
-                </p>
-                <p className="mt-1 text-xs text-slate-400">
-                  {lang === 'ar'
-                    ? 'تحقق من اتصال الإنترنت ثم اضغط إعادة المحاولة.'
-                    : 'Please check your connection and try again.'}
+              <div className="rounded-2xl border border-rose-500/30 bg-rose-950/15 p-10 text-center">
+                <p className="text-sm font-bold text-rose-200">
+                  {isAr ? 'تعذّر تحميل بيانات الفهرس بسبب بطء الاتصال' : 'Could not load registry data'}
                 </p>
                 <button
                   type="button"
@@ -751,23 +833,23 @@ export default function App() {
                   }}
                   className="mt-4 rounded-xl bg-emerald-500 px-5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400"
                 >
-                  {lang === 'ar' ? 'إعادة المحاولة' : 'Retry'}
+                  {isAr ? 'إعادة المحاولة' : 'Retry'}
                 </button>
               </div>
             ) : !registry ? (
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {[1, 2, 3, 4, 5, 6].map((n) => (
-                  <div key={n} className="h-52 animate-pulse rounded-2xl border border-slate-800 bg-[#0d111a]" />
+                  <div key={n} className="h-44 animate-pulse rounded-2xl border border-white/[0.05] bg-[#0c111a]" />
                 ))}
               </div>
             ) : pagedItems.length === 0 ? (
-              <div className="rounded-2xl border border-slate-800 bg-[#0d111a] p-12 text-center">
+              <div className="rounded-2xl border border-white/[0.06] bg-[#0c111a] p-12 text-center">
                 <p className="text-base font-bold text-slate-200">{t.filters.emptyTitle}</p>
                 <p className="mt-1 text-xs text-slate-400">{t.filters.emptySub}</p>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20"
+                  className="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-500/12 px-4 py-2 text-xs font-semibold text-emerald-300"
                 >
                   {t.filters.reset}
                 </button>
@@ -776,7 +858,15 @@ export default function App() {
               <>
                 <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {pagedItems.map((item) => (
-                    <SkillCard key={item.id} item={item} lang={lang} onInspect={setSelected} />
+                    <SkillCard
+                      key={item.id}
+                      item={item}
+                      lang={lang}
+                      bookmarked={watchlist.includes(item.id)}
+                      liveAudit={liveAudits[item.id]}
+                      onToggleBookmark={toggleBookmark}
+                      onInspect={setSelected}
+                    />
                   ))}
                 </section>
 
@@ -787,9 +877,9 @@ export default function App() {
                       disabled={page <= 1}
                       onClick={() => {
                         setPage((p) => Math.max(1, p - 1));
-                        window.scrollTo({ top: 320, behavior: 'smooth' });
+                        jumpToResults();
                       }}
-                      className="inline-flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-emerald-500/40 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-[#0c111a] px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-emerald-500/40 disabled:opacity-40"
                     >
                       <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
                       {t.filters.prev}
@@ -800,9 +890,9 @@ export default function App() {
                       disabled={page >= totalPages}
                       onClick={() => {
                         setPage((p) => Math.min(totalPages, p + 1));
-                        window.scrollTo({ top: 320, behavior: 'smooth' });
+                        jumpToResults();
                       }}
-                      className="inline-flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-emerald-500/40 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-[#0c111a] px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-emerald-500/40 disabled:opacity-40"
                     >
                       {t.filters.next}
                       <ChevronRight className="h-4 w-4 rtl:rotate-180" />
@@ -826,30 +916,30 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mt-16 border-t border-slate-800/80 bg-[#05070b] py-7">
+      <footer className="mt-16 border-t border-white/[0.06] bg-[#05070b] py-7 pb-20 sm:pb-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:px-6">
           <div className="flex w-full flex-col items-center justify-between gap-2 sm:flex-row">
-            <span>{t.footer.note}</span>
-            <span className="font-mono text-[11px] text-slate-500">{t.footer.builtWith}</span>
+            <span>SkillTrust v3.0 — 24/7 Guardian Security Registry for AI Agents & Developers.</span>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
+              <Terminal className="h-3 w-3 text-emerald-400" />
+              skilltrust login · skilltrust audit --lines
+            </span>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-slate-800/60 pt-4 font-mono text-[11px]" dir="ltr">
-            <a href={`${import.meta.env.BASE_URL}llms.txt`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">
-              /llms.txt
-            </a>
-            <a href={`${import.meta.env.BASE_URL}llms-full.txt`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">
-              /llms-full.txt
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-white/[0.05] pt-4 font-mono text-[11px]" dir="ltr">
+            <a href={`${import.meta.env.BASE_URL}api/v1/guardian-status.json`} target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline">
+              /guardian-status.json
             </a>
             <a href={`${import.meta.env.BASE_URL}api/v1/transparency.json`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">
               /transparency.json
+            </a>
+            <a href={`${import.meta.env.BASE_URL}llms.txt`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">
+              /llms.txt
             </a>
             <a href={`${import.meta.env.BASE_URL}api/v1/openapi.json`} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300">
               /openapi.json
             </a>
             <a href={`${import.meta.env.BASE_URL}sitemap.xml`} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300">
               /sitemap.xml
-            </a>
-            <a href={`${import.meta.env.BASE_URL}feed.xml`} target="_blank" rel="noopener noreferrer" className="hover:text-amber-300">
-              /feed.xml
             </a>
             <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300">
               <Mail className="h-3 w-3" />
@@ -859,14 +949,39 @@ export default function App() {
         </div>
       </footer>
 
+      {/* Floating 24/7 Guardian Agent Activity Dock */}
+      <GuardianDock
+        lang={lang}
+        cloudStatus={cloudStatus}
+        autoScanEnabled={autoScanEnabled}
+        onToggleAutoScan={() => setAutoScanEnabled((v) => !v)}
+        audits={liveAudits}
+        onOpenAudit={(id) => {
+          const found = registry?.items.find((i) => i.id === id);
+          if (found) setSelected(found);
+        }}
+      />
+
       {selected && (
         <SkillDetailModal
           item={selected}
           lang={lang}
+          liveAudit={liveAudits[selected.id]}
+          onTriggerLineAudit={triggerLineAudit}
           onClose={() => setSelected(null)}
           onRequestVerified={(repoUrl) => setCheckoutState({ plan: 'publisher', repoUrl })}
         />
       )}
+
+      {authOpen && (
+        <AuthModal
+          lang={lang}
+          user={authUser}
+          onAuthChange={handleAuthChange}
+          onClose={() => setAuthOpen(false)}
+        />
+      )}
+
       {checkoutState && (
         <EmailCheckoutModal
           plan={checkoutState.plan}
@@ -875,6 +990,7 @@ export default function App() {
           onClose={() => setCheckoutState(null)}
         />
       )}
+
       {submitOpen && (
         <SubmitArtifactModal
           lang={lang}
@@ -887,8 +1003,8 @@ export default function App() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label={lang === 'ar' ? 'العودة للأعلى' : 'Back to top'}
-          className="fixed bottom-5 end-5 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-emerald-500/45 bg-slate-950/90 text-emerald-300 shadow-lg backdrop-blur-md transition hover:bg-emerald-500 hover:text-slate-950"
+          aria-label={isAr ? 'العودة للأعلى' : 'Back to top'}
+          className="fixed bottom-4 end-4 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-emerald-500/40 bg-[#0b0f17]/95 text-emerald-300 shadow-lg backdrop-blur-xl transition hover:bg-emerald-500 hover:text-slate-950"
         >
           <ArrowUp className="h-4 w-4" />
         </button>

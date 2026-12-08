@@ -39,7 +39,7 @@ function callMcpInspect(id) {
   });
 }
 
-test('Integration: all workspace package.json files are aligned at version 2.0.0', () => {
+test('Integration: all workspace package.json files are aligned at version 3.0.0', () => {
   const files = [
     'package.json',
     'packages/scanner/package.json',
@@ -49,7 +49,7 @@ test('Integration: all workspace package.json files are aligned at version 2.0.0
   ];
   for (const rel of files) {
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
-    assert.equal(pkg.version, '2.0.0', `${rel} must be version 2.0.0`);
+    assert.equal(pkg.version, '3.0.0', `${rel} must be version 3.0.0`);
   }
 });
 

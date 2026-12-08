@@ -1,4 +1,4 @@
-name: Deploy SkillTrust v2.0 to GitHub Pages
+name: Deploy SkillTrust v3.0 to GitHub Pages
 
 on:
   push:

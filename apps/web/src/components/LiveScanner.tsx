@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Download, Lock, Shield, Sparkles } from 'lucide-react';
-import { scanArtifact, renderTrustBadgeSvg } from '@skilltrust/scanner';
+import { Code2, Download, Globe, Lock, Shield, Sparkles } from 'lucide-react';
+import { auditSourceLineByLine, renderTrustBadgeSvg } from '@skilltrust/scanner';
 import type { Lang } from '../types';
 import { getCopy } from '../i18n';
 import { FindingsList, PillarBars, ScoreRing } from './TrustVisuals';
+import { LineAuditViewer } from './LineAuditViewer';
 
 // Safe synthetic test vectors using RFC 2606 reserved .invalid domains only
 const PRESETS = {
@@ -71,11 +72,16 @@ export function LiveScanner({ lang }: { lang: Lang }) {
   const [owner, setOwner] = useState(PRESETS.safe.owner);
   const [repo, setRepo] = useState(PRESETS.safe.repo);
   const [content, setContent] = useState(PRESETS.safe.content);
+  const [remoteUrl, setRemoteUrl] = useState('');
+  const [fetchingUrl, setFetchingUrl] = useState(false);
+  const [fetchErr, setFetchErr] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<'summary' | 'lines'>('summary');
   const t = getCopy(lang).scanner;
+  const isAr = lang === 'ar';
 
-  const report = useMemo(
+  const lineAudit = useMemo(
     () =>
-      scanArtifact({
+      auditSourceLineByLine({
         content,
         source: {
           owner: owner.trim() || undefined,
@@ -84,6 +90,44 @@ export function LiveScanner({ lang }: { lang: Lang }) {
       }),
     [content, owner, repo]
   );
+  const report = lineAudit.report;
+
+  const fetchRemoteSource = async () => {
+    const raw = remoteUrl.trim();
+    if (!raw) return;
+    setFetchingUrl(true);
+    setFetchErr(null);
+    try {
+      let target = raw;
+      const blobMatch = raw.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/i);
+      const repoMatch = raw.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/?$/i);
+      if (blobMatch) {
+        setOwner(blobMatch[1]);
+        setRepo(blobMatch[2]);
+        target = `https://raw.githubusercontent.com/${blobMatch[1]}/${blobMatch[2]}/${blobMatch[3]}/${blobMatch[4]}`;
+      } else if (repoMatch) {
+        setOwner(repoMatch[1]);
+        setRepo(repoMatch[2].replace(/\.git$/, ''));
+        target = `https://raw.githubusercontent.com/${repoMatch[1]}/${repoMatch[2].replace(/\.git$/, '')}/HEAD/SKILL.md`;
+      }
+      if (!/^https:\/\/raw\.githubusercontent\.com\//i.test(target)) {
+        throw new Error(
+          isAr
+            ? 'لأمانك، يدعم الجلب المباشر روابط GitHub أو raw.githubusercontent.com فقط.'
+            : 'For security, direct fetch supports GitHub / raw.githubusercontent.com HTTPS URLs only.'
+        );
+      }
+      const res = await fetch(target);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      setContent(text);
+      setViewMode('lines');
+    } catch (err) {
+      setFetchErr(err instanceof Error ? err.message : 'Fetch error');
+    } finally {
+      setFetchingUrl(false);
+    }
+  };
 
   const badgeSvgDataUri = useMemo(() => {
     const svg = renderTrustBadgeSvg(report.score, report.grade, report.stars, report.quarantined);
@@ -127,6 +171,39 @@ export function LiveScanner({ lang }: { lang: Lang }) {
             {t.downloadJson}
           </button>
         </div>
+
+        {/* On-Demand URL Fetch for Instant Line-by-Line Audit */}
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+          <div className="relative flex-1">
+            <Globe className="pointer-events-none absolute top-1/2 start-3 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <input
+              type="url"
+              dir="ltr"
+              value={remoteUrl}
+              onChange={(e) => setRemoteUrl(e.target.value)}
+              placeholder="https://github.com/owner/repo/blob/main/SKILL.md"
+              className="w-full rounded-xl border border-white/[0.08] bg-slate-950/90 py-2.5 ps-9 pe-3 font-mono text-xs text-slate-100 placeholder:text-slate-600 outline-none focus:border-emerald-500/60"
+            />
+          </div>
+          <button
+            type="button"
+            disabled={fetchingUrl}
+            onClick={fetchRemoteSource}
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-60"
+          >
+            <Code2 className="h-4 w-4" />
+            <span>
+              {fetchingUrl
+                ? isAr
+                  ? 'جارٍ الجلب والفحص...'
+                  : 'Fetching & Auditing…'
+                : isAr
+                  ? 'جلب وفحص سطر بسطر'
+                  : 'Fetch & Line-Audit'}
+            </span>
+          </button>
+        </div>
+        {fetchErr && <p className="mt-2 text-xs text-rose-400">{fetchErr}</p>}
 
         {/* Presets */}
         <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -200,41 +277,78 @@ export function LiveScanner({ lang }: { lang: Lang }) {
           </label>
         </div>
 
-        {/* Right: Instant Live Audit Report */}
-        <div className="space-y-5 rounded-2xl border border-slate-800 bg-[#0d111a] p-5 lg:col-span-6">
-          {report.quarantined && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/45 bg-rose-500/15 p-3.5 text-xs font-medium text-rose-200">
-              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
-              <span>{t.quarantineNotice}</span>
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-            <div className="sm:col-span-5">
-              <ScoreRing
-                score={report.score}
-                grade={report.grade}
-                stars={report.stars}
-                reputationScore={report.reputationScore}
-                lang={lang}
-              />
-            </div>
-            <div className="flex flex-col justify-between gap-3 sm:col-span-7">
-              <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-                <div className="text-[11px] font-semibold uppercase text-slate-400">{t.liveBadge}</div>
-                <img src={badgeSvgDataUri} alt="Generated Trust Badge" className="mt-2 h-6" />
-              </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-                <div className="text-[11px] font-semibold uppercase text-slate-400">SHA-256</div>
-                <code dir="ltr" className="mt-1 block break-all font-mono text-[11px] text-indigo-300">
-                  {report.sha256}
-                </code>
-              </div>
-            </div>
+        {/* Right: Instant Live Audit Report + Line-by-Line Toggle */}
+        <div className="space-y-5 rounded-2xl border border-white/[0.07] bg-[#0c111a] p-5 lg:col-span-6">
+          <div className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.06] bg-slate-950/80 p-1">
+            <button
+              type="button"
+              onClick={() => setViewMode('summary')}
+              className={`rounded-lg py-1.5 text-xs font-semibold transition ${
+                viewMode === 'summary' ? 'bg-emerald-500/15 text-emerald-300' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              {isAr ? 'ملخص الأمان والتقييم' : 'Security Summary'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('lines')}
+              className={`rounded-lg py-1.5 text-xs font-semibold transition ${
+                viewMode === 'lines' ? 'bg-emerald-500/15 text-emerald-300' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              {isAr ? `فحص سطر بسطر (${lineAudit.totalLines})` : `Line-by-Line (${lineAudit.totalLines})`}
+            </button>
           </div>
 
-          <FindingsList findings={report.findings} lang={lang} />
-          <PillarBars pillars={report.pillars} lang={lang} />
+          {viewMode === 'lines' ? (
+            <LineAuditViewer
+              lang={lang}
+              entry={{
+                id: 'live-input',
+                status: 'done',
+                sourceOrigin: 'inline-source',
+                filesAudited: [repo || 'SKILL.md'],
+                audit: lineAudit,
+              }}
+              onRunAudit={() => {}}
+            />
+          ) : (
+            <>
+              {report.quarantined && (
+                <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/45 bg-rose-500/15 p-3.5 text-xs font-medium text-rose-200">
+                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                  <span>{t.quarantineNotice}</span>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
+                <div className="sm:col-span-5">
+                  <ScoreRing
+                    score={report.score}
+                    grade={report.grade}
+                    stars={report.stars}
+                    reputationScore={report.reputationScore}
+                    lang={lang}
+                  />
+                </div>
+                <div className="flex flex-col justify-between gap-3 sm:col-span-7">
+                  <div className="rounded-xl border border-white/[0.06] bg-slate-950/70 p-3.5">
+                    <div className="text-[11px] font-semibold uppercase text-slate-400">{t.liveBadge}</div>
+                    <img src={badgeSvgDataUri} alt="Generated Trust Badge" className="mt-2 h-6" />
+                  </div>
+                  <div className="rounded-xl border border-white/[0.06] bg-slate-950/70 p-3.5">
+                    <div className="text-[11px] font-semibold uppercase text-slate-400">SHA-256</div>
+                    <code dir="ltr" className="mt-1 block break-all font-mono text-[11px] text-indigo-300">
+                      {report.sha256}
+                    </code>
+                  </div>
+                </div>
+              </div>
+
+              <FindingsList findings={report.findings} lang={lang} />
+              <PillarBars pillars={report.pillars} lang={lang} />
+            </>
+          )}
         </div>
       </div>
     </section>

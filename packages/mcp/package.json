@@ -1,6 +1,6 @@
 {
   "name": "@skilltrust/mcp",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
   "description": "SkillTrust MCP Server — Expose verified AI skill discovery, trust inspection, and security scanning directly to agents over stdio MCP",
   "bin": {
@@ -10,6 +10,6 @@
     "test": "node --test test/mcp.test.mjs"
   },
   "dependencies": {
-    "@skilltrust/scanner": "2.0.0"
+    "@skilltrust/scanner": "3.0.0"
   }
 }

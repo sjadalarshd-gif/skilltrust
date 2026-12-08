@@ -1,6 +1,6 @@
 {
   "name": "@skilltrust/cli",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
   "description": "SkillTrust CLI — Search, inspect, security-scan, gate, and safely install AI agent skills & MCP servers",
   "bin": {
@@ -10,6 +10,6 @@
     "test": "node --test test/cli.test.mjs"
   },
   "dependencies": {
-    "@skilltrust/scanner": "2.0.0"
+    "@skilltrust/scanner": "3.0.0"
   }
 }

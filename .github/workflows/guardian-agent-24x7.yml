@@ -1,0 +1,68 @@
+name: Guardian Agent 24/7 — Discover, Line-Audit & Auto-Publish
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      crawl_batch_size:
+        description: 'Number of existing repos to deep-scan this cycle'
+        required: false
+        default: '500'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  guardian-cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci || npm install
+      - run: npm run build:scanner
+      - name: 1. Discover & line-audit brand-new tools from GitHub (24/7)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/discover-24x7.mjs
+      - name: 2. Rolling source audit of existing MCPs, Plugins & Skills
+        env:
+          CRAWL_BATCH_SIZE: ${{ github.event.inputs.crawl_batch_size || '500' }}
+          CRAWL_CONCURRENCY: '20'
+        run: node scripts/crawl-sources.mjs
+      - name: 3. Rebuild full registry, bootstrap & web bundle
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+        run: npm run build
+      - name: 4. Run full security & integration test suite
+        run: npm test
+      - name: 5. Persist 24/7 discovery & scan cache to main
+        run: |
+          git config user.name "skilltrust-guardian[bot]"
+          git config user.email "guardian@skilltrust.dev"
+          git add data/discovered-24x7.json data/scan-cache.json apps/web/public/api apps/web/public/llms.txt apps/web/public/llms-full.txt apps/web/public/sitemap.xml apps/web/public/feed.xml apps/web/public/.well-known
+          git diff --cached --quiet || git commit -m "chore(guardian-24x7): automated discovery & source audit cycle"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: guardian-cycle
+    steps:
+      - name: Deploy 24/7 Guardian build to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
