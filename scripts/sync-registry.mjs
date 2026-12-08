@@ -703,7 +703,9 @@ async function fetchAntigravitySkillsIndex() {
       path: `${relPath}/SKILL.md`,
       license: 'MIT',
       stars: 0,
-      auditDepth: 'manifest',
+      rawUrl: `https://raw.githubusercontent.com/sickn33/antigravity-awesome-skills/main/${relPath}/SKILL.md`,
+      auditDepth: 'metadata-index',
+      verificationLevel: 'metadata-only',
       compatibleAgents: compat,
       fetchMode: 'live-antigravity-skills',
       content: syntheticDoc,
@@ -711,6 +713,37 @@ async function fetchAntigravitySkillsIndex() {
     });
   }
   return results;
+}
+
+/**
+ * 2b. Live-fetch real upstream SKILL.md files in bounded concurrent batches
+ * so top skills genuinely qualify as `source-scanned` (not metadata-only!).
+ */
+async function enrichRealSkillSources(items, maxFetch = 80, concurrency = 12) {
+  const candidates = items.filter((i) => i.rawUrl && i.verificationLevel === 'metadata-only').slice(0, maxFetch);
+  let fetched = 0;
+  let failed = 0;
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < candidates.length) {
+      const idx = cursor++;
+      const item = candidates[idx];
+      const text = await tryFetchText(item.rawUrl, 3500);
+      if (text && text.length >= 40) {
+        item.content = text;
+        item.auditDepth = 'deep-source';
+        item.verificationLevel = 'source-scanned';
+        item.fetchMode = 'live-github-source';
+        fetched++;
+      } else {
+        failed++;
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: Math.min(concurrency, candidates.length) }, () => worker()));
+  return { attempted: candidates.length, fetched, failed };
 }
 
 /**
@@ -867,6 +900,8 @@ async function main() {
   const seenReposByKind = new Set();
   const featuredIds = new Set();
   let liveGithubCore = 0;
+  let duplicatesSkipped = 0;
+  const sourceAuditLog = [];
 
   // Step 1: Index Curated Core + MENA/Arabic Skills first (highest quality & live GitHub fetches)
   for (const item of CORE_SOURCES) {
@@ -881,14 +916,30 @@ async function main() {
     }
     if (!content) content = item.fallbackContent;
 
-    byId.set(item.id, { ...item, content, fetchMode, featured: true });
+    byId.set(item.id, {
+      ...item,
+      content,
+      fetchMode,
+      featured: true,
+      verificationLevel: item.auditDepth === 'manifest' ? 'manifest-scanned' : 'source-scanned',
+    });
     featuredIds.add(item.id);
     seenReposByKind.add(`${item.kind}:${item.owner.toLowerCase()}/${item.repo.toLowerCase()}`);
   }
+  sourceAuditLog.push({
+    name: 'Curated Core & MENA/Arabic Verified Sources',
+    kind: 'mixed',
+    status: 'ok',
+    rawFetched: CORE_SOURCES.length,
+    uniqueAdded: CORE_SOURCES.length,
+    liveSourceFetched: liveGithubCore,
+    lastSyncedAt: new Date().toISOString(),
+  });
 
   // Step 2: Live Global Multi-Ecosystem Ingestion (Official MCP Registry + Antigravity Skills + 18 Awesome Feeds)
   let officialMcpCount = 0;
   let antigravitySkillsCount = 0;
+  let liveSkillSourceEnriched = 0;
   let awesomeMcpCount = 0;
   let awesomeSkillsCount = 0;
   let awesomePluginsCount = 0;
@@ -901,47 +952,103 @@ async function main() {
       ...AWESOME_FEEDS.map((f) => fetchAwesomeMarkdown(f.url, f.kind, f.tag)),
     ]);
 
+    // Real upstream SKILL.md retrieval for top Antigravity skills (real source-scanned audit!)
+    const enrichStats = await enrichRealSkillSources(antigravitySkills, 80, 12);
+    liveSkillSourceEnriched = enrichStats.fetched;
+
     if (officialMcps.length > 0) activeFeeds++;
     if (antigravitySkills.length > 0) activeFeeds++;
 
+    let officialAdded = 0;
     for (const item of officialMcps) {
       if (!byId.has(item.id)) {
-        byId.set(item.id, item);
+        byId.set(item.id, { ...item, verificationLevel: 'manifest-scanned' });
         seenReposByKind.add(`mcp:${item.owner.toLowerCase()}/${item.repo.toLowerCase()}`);
         officialMcpCount++;
+        officialAdded++;
+      } else {
+        duplicatesSkipped++;
       }
     }
+    sourceAuditLog.push({
+      name: 'Official MCP Registry (registry.modelcontextprotocol.io)',
+      kind: 'mcp',
+      status: officialMcps.length > 0 ? 'ok' : 'unavailable',
+      rawFetched: officialMcps.length,
+      uniqueAdded: officialAdded,
+      verificationTier: 'manifest-scanned',
+      lastSyncedAt: new Date().toISOString(),
+    });
 
+    let agAdded = 0;
     for (const item of antigravitySkills) {
       if (!byId.has(item.id)) {
         byId.set(item.id, item);
         antigravitySkillsCount++;
+        agAdded++;
+      } else {
+        duplicatesSkipped++;
       }
     }
+    sourceAuditLog.push({
+      name: 'sickn33/antigravity-awesome-skills',
+      kind: 'skill',
+      status: antigravitySkills.length > 0 ? 'ok' : 'unavailable',
+      rawFetched: antigravitySkills.length,
+      uniqueAdded: agAdded,
+      liveSourceFetched: enrichStats.fetched,
+      verificationTier: 'mixed (source-scanned + metadata-only)',
+      lastSyncedAt: new Date().toISOString(),
+    });
 
     for (let i = 0; i < feedResults.length; i++) {
       const feed = AWESOME_FEEDS[i];
       const items = feedResults[i];
       if (items.length > 0) activeFeeds++;
 
+      let added = 0;
       for (const item of items) {
         const repoKey = `${item.kind}:${item.owner.toLowerCase()}/${item.repo.toLowerCase()}`;
-        if (byId.has(item.id)) continue;
-        if (!item.allowSubpathRepo && seenReposByKind.has(repoKey)) continue;
-        byId.set(item.id, item);
+        if (byId.has(item.id)) {
+          duplicatesSkipped++;
+          continue;
+        }
+        if (!item.allowSubpathRepo && seenReposByKind.has(repoKey)) {
+          duplicatesSkipped++;
+          continue;
+        }
+        byId.set(item.id, { ...item, verificationLevel: 'metadata-only' });
         if (!item.allowSubpathRepo) seenReposByKind.add(repoKey);
+        added++;
         if (feed.kind === 'mcp') awesomeMcpCount++;
         else if (feed.kind === 'skill') awesomeSkillsCount++;
         else if (feed.kind === 'plugin') awesomePluginsCount++;
       }
+      sourceAuditLog.push({
+        name: feed.tag,
+        kind: feed.kind,
+        status: items.length > 0 ? 'ok' : 'unavailable',
+        rawFetched: items.length,
+        uniqueAdded: added,
+        verificationTier: 'metadata-only',
+        lastSyncedAt: new Date().toISOString(),
+      });
     }
   }
 
-  // Step 3: Security-Scan EVERY artifact & Enforce Quarantine Policy
+  // Step 3: Security-Scan EVERY artifact with Multi-Engine Scanner & Honest Verification Levels
   const compactItems = [];
   const shards = new Map();
 
   for (const raw of byId.values()) {
+    const verificationLevel =
+      raw.verificationLevel ||
+      (raw.auditDepth === 'metadata-index'
+        ? 'metadata-only'
+        : raw.auditDepth === 'manifest'
+          ? 'manifest-scanned'
+          : 'source-scanned');
+
     const report = scanArtifact({
       content: raw.content,
       kind: raw.kind,
@@ -949,15 +1056,19 @@ async function main() {
         owner: raw.owner,
         repo: raw.repo,
         url: raw.repoUrl,
+        rawUrl: raw.rawUrl,
         path: raw.path,
         stars: raw.stars,
         license: raw.license || undefined,
         auditDepth: raw.auditDepth || 'deep-source',
+        verificationLevel,
       },
     });
 
     const isQuarantined = report.quarantined;
-    const installCmd = isQuarantined ? null : `npx skilltrust install ${raw.id}`;
+    const isUnaudited = report.verificationLevel === 'metadata-only';
+    // P0 #2 & #5: NEVER generate an install command for Quarantined OR Metadata-Only unaudited items!
+    const installCmd = isQuarantined || isUnaudited ? null : `npx skilltrust install ${raw.id}`;
 
     const compact = {
       id: raw.id,
@@ -975,9 +1086,12 @@ async function main() {
       githubStars: raw.stars || 0,
       installCmd,
       auditDepth: raw.auditDepth || 'deep-source',
+      verificationLevel: report.verificationLevel,
       featured: Boolean(raw.featured),
       trust: {
         score: report.score,
+        securityScore: report.securityScore,
+        reputationScore: report.reputationScore,
         grade: report.grade,
         stars: report.stars,
         verified: report.verified,
@@ -990,10 +1104,15 @@ async function main() {
 
     compactItems.push(compact);
 
+    const isFullSourceStored = !isQuarantined && report.verificationLevel === 'source-scanned';
+    const previewLimit = 2500;
+    const isTruncated = !isFullSourceStored && raw.content.length > previewLimit;
+
     const fullDetail = {
       ...compact,
       titleAr: raw.titleAr || raw.title,
       path: raw.path,
+      rawUrl: raw.rawUrl || undefined,
       fetchMode: raw.fetchMode,
       compatibleAgents: raw.compatibleAgents || ['Antigravity (agy)', 'Claude Code', 'Cursor'],
       trust: {
@@ -1001,9 +1120,13 @@ async function main() {
         sha256: report.sha256,
         pillars: report.pillars,
       },
+      capabilities: report.capabilities,
+      analyzersRun: report.analyzersRun,
       findings: report.findings,
       contentRedacted: isQuarantined,
-      contentPreview: isQuarantined ? null : raw.content.slice(0, 2500),
+      contentTruncated: isTruncated,
+      contentFull: isFullSourceStored ? raw.content.slice(0, 100_000) : undefined,
+      contentPreview: isQuarantined ? null : raw.content.slice(0, previewLimit),
       scannedAt: report.scannedAt,
     };
 
@@ -1018,27 +1141,50 @@ async function main() {
     }
   }
 
-  // Sort: Featured & Verified Grade A first, then Trust Score desc, then GitHub Stars desc
+  // Sort: Featured -> Source-Scanned -> Manifest-Scanned -> Metadata-Only, then Security Score desc
+  const tierRank = (lvl) =>
+    lvl === 'independently-audited'
+      ? 5
+      : lvl === 'runtime-tested'
+        ? 4
+        : lvl === 'source-scanned'
+          ? 3
+          : lvl === 'manifest-scanned'
+            ? 2
+            : 1;
+
   compactItems.sort(
     (a, b) =>
       Number(b.featured) - Number(a.featured) ||
       Number(b.trust.verified) - Number(a.trust.verified) ||
-      b.trust.score - a.trust.score ||
+      tierRank(b.verificationLevel) - tierRank(a.verificationLevel) ||
+      (b.trust.securityScore ?? -1) - (a.trust.securityScore ?? -1) ||
+      b.trust.reputationScore - a.trust.reputationScore ||
       b.githubStars - a.githubStars
   );
 
-  // Write 37 sharded JSON files
+  // Write 36 sharded JSON files
   for (const [shardKey, mapObj] of shards.entries()) {
     fs.writeFileSync(path.join(SHARDS_DIR, `${shardKey}.json`), JSON.stringify(mapObj));
   }
 
   const nowIso = new Date().toISOString();
   const categoriesSet = new Set(compactItems.map((i) => i.category));
+  const verificationBreakdown = {
+    sourceScanned: compactItems.filter((e) => e.verificationLevel === 'source-scanned').length,
+    manifestScanned: compactItems.filter((e) => e.verificationLevel === 'manifest-scanned').length,
+    metadataOnly: compactItems.filter((e) => e.verificationLevel === 'metadata-only').length,
+    runtimeTested: 0,
+    independentlyAudited: 0,
+  };
+
   const stats = {
     total: compactItems.length,
     verified: compactItems.filter((e) => e.trust.verified).length,
     gradeA: compactItems.filter((e) => e.trust.grade === 'A').length,
     gradeB: compactItems.filter((e) => e.trust.grade === 'B').length,
+    gradeC: compactItems.filter((e) => e.trust.grade === 'C').length,
+    unaudited: compactItems.filter((e) => e.trust.grade === 'U').length,
     quarantined: compactItems.filter((e) => e.trust.quarantined).length,
     skills: compactItems.filter((e) => e.kind === 'skill').length,
     mcps: compactItems.filter((e) => e.kind === 'mcp').length,
@@ -1046,8 +1192,11 @@ async function main() {
     mena: compactItems.filter((e) => e.region === 'mena').length,
     categories: categoriesSet.size,
     activeSources: activeFeeds + 1,
+    duplicatesRemoved: duplicatesSkipped,
+    verificationBreakdown,
     sources: {
       liveGithubCore,
+      liveSkillSourceEnriched,
       officialMcpRegistry: officialMcpCount,
       antigravitySkills: antigravitySkillsCount,
       awesomeMcpServers: awesomeMcpCount,
@@ -1056,14 +1205,57 @@ async function main() {
     },
   };
 
+  // Write Verifiable Transparency Report (/api/v1/transparency.json) — Audit Issue 3.7
+  const transparencyReport = {
+    schemaVersion: '2.0.0',
+    generatedAt: nowIso,
+    siteUrl: SITE_URL,
+    methodology: {
+      securityVsReputationSeparated: true,
+      metadataOnlyNeverScoredAsSafe: true,
+      unconditionalSha256InstallVerification: true,
+      analyzers: [
+        'static-rules (15+ prompt-injection, RCE, exfiltration, supply-chain rules)',
+        'ast-evasion (JS/TS/Python/Shell string folding, dynamic eval/Function, __import__, reverse shells)',
+        'taint-dataflow (multi-line sensitive source-to-network-sink tracking)',
+        'obfuscation-decoder (Base64 & Hex payload decoding + Cyrillic/Greek homoglyph detection)',
+        'capability-mcp-profiler (Shell/FS/Network/Secret capabilities & MCP manifest auditing)',
+      ],
+      knownLimitations: [
+        'Metadata-only directory entries have NOT had their full upstream repositories downloaded or executed yet; they are explicitly marked Grade U (Unaudited) and blocked from default installation.',
+        'Manifest-scanned MCP servers are capped at 75/100 (Grade C) because manifest scanning does not replace runtime sandbox execution or full source code review.',
+        'Runtime sandbox execution (runtime-tested) and third-party independent audits (independently-audited) are currently 0 and reported transparently.',
+      ],
+    },
+    counts: {
+      uniqueArtifacts: stats.total,
+      duplicatesRemoved: duplicatesSkipped,
+      byVerificationLevel: verificationBreakdown,
+      byKind: { skills: stats.skills, mcps: stats.mcps, plugins: stats.plugins },
+      bySecurityStatus: {
+        sourceScannedPassed: compactItems.filter(
+          (e) => e.verificationLevel === 'source-scanned' && !e.trust.quarantined && (e.trust.securityScore ?? 0) >= 78
+        ).length,
+        manifestAuditedPassed: compactItems.filter(
+          (e) => e.verificationLevel === 'manifest-scanned' && !e.trust.quarantined
+        ).length,
+        quarantined: stats.quarantined,
+        unauditedMetadataOnly: stats.unaudited,
+      },
+    },
+    sources: sourceAuditLog,
+  };
+  fs.writeFileSync(path.join(API_DIR, 'transparency.json'), JSON.stringify(transparencyReport, null, 2));
+
   // Write compact index.json
   const indexPayload = {
-    schemaVersion: '1.1.0',
+    schemaVersion: '2.0.0',
     registry: 'SkillTrust',
     siteUrl: SITE_URL,
     generatedAt: nowIso,
     endpoints: {
       index: `${SITE_URL}/api/v1/index.json`,
+      transparency: `${SITE_URL}/api/v1/transparency.json`,
       shardTemplate: `${SITE_URL}/api/v1/shards/{firstChar}.json`,
       featuredSkillTemplate: `${SITE_URL}/api/v1/skills/{id}.json`,
       badgeTemplate: `${SITE_URL}/api/v1/badges/{id}.svg`,

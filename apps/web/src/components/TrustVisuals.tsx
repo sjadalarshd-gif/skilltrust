@@ -1,5 +1,5 @@
-import { CheckCircle2, AlertTriangle, ShieldAlert, ShieldCheck, Star, Info } from 'lucide-react';
-import type { PillarBreakdown, SecurityFinding, Severity, TrustGrade } from '@skilltrust/scanner';
+import { CheckCircle2, AlertTriangle, ShieldAlert, ShieldCheck, Star, Info, FileSearch, FileJson, HelpCircle } from 'lucide-react';
+import type { PillarBreakdown, SecurityFinding, Severity, TrustGrade, VerificationLevel } from '@skilltrust/scanner';
 import type { Lang } from '../types';
 import { getCopy } from '../i18n';
 
@@ -42,10 +42,74 @@ export const GRADE_STYLES: Record<
     stroke: '#ef4444',
     glow: 'shadow-[0_0_24px_-6px_rgba(239,68,68,0.45)]',
   },
+  U: {
+    bg: 'bg-slate-800/70',
+    text: 'text-slate-300',
+    border: 'border-slate-700',
+    stroke: '#64748b',
+    glow: '',
+  },
 };
 
-export function GradePill({ grade, score }: { grade: TrustGrade; score: number }) {
-  const s = GRADE_STYLES[grade];
+export function VerificationTierBadge({
+  level,
+  lang,
+}: {
+  level?: VerificationLevel;
+  lang: Lang;
+}) {
+  const isAr = lang === 'ar';
+  const lvl = level || 'metadata-only';
+  if (lvl === 'source-scanned' || lvl === 'runtime-tested' || lvl === 'independently-audited') {
+    const label =
+      lvl === 'independently-audited'
+        ? isAr
+          ? 'تدقيق مستقل'
+          : 'Independently Audited'
+        : lvl === 'runtime-tested'
+          ? isAr
+            ? 'مختبر تشغيلـياً'
+            : 'Runtime Tested'
+          : isAr
+            ? 'مصدر مفحوص'
+            : 'Source Scanned';
+    return (
+      <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/35 bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+        <FileSearch className="h-3 w-3" />
+        {label}
+      </span>
+    );
+  }
+  if (lvl === 'manifest-scanned') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-md border border-cyan-500/35 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold text-cyan-300">
+        <FileJson className="h-3 w-3" />
+        {isAr ? 'مانيفست مفحوص' : 'Manifest Scanned'}
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-slate-400">
+      <HelpCircle className="h-3 w-3" />
+      {isAr ? 'بيانات وصفية فقط' : 'Metadata Only'}
+    </span>
+  );
+}
+
+export function GradePill({ grade, score, lang }: { grade: TrustGrade; score: number; lang?: Lang }) {
+  const s = GRADE_STYLES[grade] || GRADE_STYLES.U;
+  if (grade === 'U') {
+    return (
+      <span
+        dir="ltr"
+        className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold ${s.bg} ${s.text} ${s.border}`}
+      >
+        <span className="text-sm font-bold">U</span>
+        <span className="opacity-60">·</span>
+        <span>{lang === 'ar' ? 'غير مفحوص' : 'Unaudited'}</span>
+      </span>
+    );
+  }
   return (
     <span
       dir="ltr"
@@ -59,6 +123,7 @@ export function GradePill({ grade, score }: { grade: TrustGrade; score: number }
 }
 
 export function TrustStars({ stars }: { stars: number }) {
+  if (!stars || stars <= 0) return null;
   const full = Math.floor(stars);
   const half = stars - full >= 0.5;
   return (
@@ -82,14 +147,31 @@ export function TrustStars({ stars }: { stars: number }) {
   );
 }
 
-export function ScoreRing({ score, grade, stars }: { score: number; grade: TrustGrade; stars: number }) {
-  const s = GRADE_STYLES[grade];
+export function ScoreRing({
+  score,
+  grade,
+  stars,
+  reputationScore,
+  lang,
+}: {
+  score: number;
+  grade: TrustGrade;
+  stars: number;
+  reputationScore?: number;
+  lang?: Lang;
+}) {
+  const s = GRADE_STYLES[grade] || GRADE_STYLES.U;
   const radius = 44;
   const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (score / 100) * circumference;
+  const pct = grade === 'U' ? 0 : score;
+  const offset = circumference - (pct / 100) * circumference;
+  const isAr = lang === 'ar';
 
   return (
     <div className={`relative flex flex-col items-center justify-center rounded-2xl border bg-slate-950/70 p-4 ${s.border} ${s.glow}`}>
+      <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+        {isAr ? 'التقييم الأمني المستقل' : 'Pure Security Score'}
+      </div>
       <div className="relative h-28 w-28">
         <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r={radius} fill="none" stroke="rgba(148,163,184,0.14)" strokeWidth="7" />
@@ -108,28 +190,42 @@ export function ScoreRing({ score, grade, stars }: { score: number; grade: Trust
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center" dir="ltr">
           <span className={`font-mono text-2xl font-extrabold ${s.text}`}>{grade}</span>
-          <span className="font-mono text-xs text-slate-400">{score}/100</span>
+          <span className="font-mono text-[11px] text-slate-400">
+            {grade === 'U' ? 'UNAUDITED' : `${score}/100`}
+          </span>
         </div>
       </div>
       <div className="mt-2">
         <TrustStars stars={stars} />
       </div>
+      {typeof reputationScore === 'number' && (
+        <div className="mt-3 w-full rounded-lg border border-slate-800 bg-slate-900/70 px-2.5 py-1.5 text-center">
+          <div className="text-[10px] text-slate-400">
+            {isAr ? 'سمعة المصدر (منفصلة عن الأمان)' : 'Source Reputation (Separate)'}
+          </div>
+          <div dir="ltr" className="font-mono text-xs font-bold text-cyan-300">
+            {reputationScore} / 100
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
 export function PillarBars({ pillars, lang }: { pillars: PillarBreakdown; lang: Lang }) {
   const t = getCopy(lang).detail;
-  const rows = [
-    { key: 'provenance', label: t.provenance, data: pillars.provenance, color: 'bg-cyan-400' },
-    { key: 'integrity', label: t.integrity, data: pillars.integrity, color: 'bg-indigo-400' },
+  const isAr = lang === 'ar';
+  const technicalRows = [
     { key: 'security', label: t.security, data: pillars.security, color: 'bg-emerald-400' },
+    { key: 'integrity', label: t.integrity, data: pillars.integrity, color: 'bg-indigo-400' },
     { key: 'permissions', label: t.permissions, data: pillars.permissions, color: 'bg-amber-400' },
   ];
 
+  const repPct = Math.round((pillars.provenance.score / pillars.provenance.max) * 100);
+
   return (
-    <div className="space-y-3.5">
-      {rows.map((r) => {
+    <div className="space-y-3">
+      {technicalRows.map((r) => {
         const pct = Math.round((r.data.score / r.data.max) * 100);
         return (
           <div key={r.key} className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-3">
@@ -158,6 +254,32 @@ export function PillarBars({ pillars, lang }: { pillars: PillarBreakdown; lang: 
           </div>
         );
       })}
+
+      {/* Separate Source Reputation Box (explicitly NOT added to Security Score) */}
+      <div className="rounded-xl border border-cyan-500/25 bg-cyan-950/15 p-3">
+        <div className="mb-1.5 flex items-center justify-between gap-2 text-xs">
+          <span className="font-semibold text-cyan-200">
+            {t.provenance}{' '}
+            <span className="text-[10px] font-normal text-cyan-400/80">
+              ({isAr ? 'مؤشر مستقل — لا يرفع درجة الأمان' : 'Independent — Not added to Security Score'})
+            </span>
+          </span>
+          <span dir="ltr" className="font-mono font-semibold text-cyan-300">
+            {pillars.provenance.score} / {pillars.provenance.max}
+          </span>
+        </div>
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div className="h-full rounded-full bg-cyan-400 transition-all duration-500" style={{ width: `${repPct}%` }} />
+        </div>
+        <ul className="mt-2 space-y-1 text-[11px] text-slate-400">
+          {pillars.provenance.notes.map((n, idx) => (
+            <li key={idx} className="flex items-start gap-1.5">
+              <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-cyan-500" />
+              <span>{n}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

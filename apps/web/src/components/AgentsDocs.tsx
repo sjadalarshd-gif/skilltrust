@@ -56,8 +56,9 @@ curl -sS ${origin}/llms-full.txt
 # Streaming NDJSON catalog (26,000+ audited skills, MCPs & plugins)
 curl -sS ${origin}/api/v1/catalog.ndjson | head -n 5
 
-# Complete JSON index & OpenAPI 3.1 spec (zero auth, CORS enabled)
+# Complete JSON index, Transparency Report & OpenAPI 3.1 spec (zero auth, CORS enabled)
 curl -sS ${origin}/api/v1/index.json | jq '.stats'
+curl -sS ${origin}/api/v1/transparency.json | jq '.counts'
 curl -sS ${origin}/api/v1/openapi.json
 
 # A2A Agent Card & RSS Feed
@@ -68,16 +69,16 @@ curl -sS ${origin}/feed.xml`}
         <CodePanel
           title={t.cliTitle}
           icon={<Terminal className="h-4 w-4 text-emerald-400" />}
-          code={`# 1. Search verified skills & MCPs in JSON mode for agents
-skilltrust search postgres --min-score 80 --limit 10 --json
+          code={`# 1. Search ONLY source-scanned verified skills (JSON mode for agents)
+skilltrust search postgres --source-only --min-score 80 --limit 10 --json
 
-# 2. Inspect full 4-pillar trust score, SHA-256 & findings
+# 2. Pre-Install Read-Only Security Gate (OpenCode, OpenClaw, Claude Code, Cursor, VS Code)
+skilltrust gate https://raw.githubusercontent.com/owner/repo/main/SKILL.md --min-score 78 --json
+
+# 3. Inspect separated Security Score, Source Reputation & Capability Profile
 skilltrust inspect mena-arabic-rtl-ui
 
-# 3. Scan any local or HTTPS SKILL.md before installing (exit 2 if unsafe)
-skilltrust scan ./SKILL.md --fail-below 78
-
-# 4. Install safely with SHA-256 lockfile verification (quarantined blocked)
+# 4. Install safely (unconditional SHA-256 verification; blocks unaudited & quarantined!)
 skilltrust install anthropics-pdf-processing --target ~/.agents/skills`}
         />
 

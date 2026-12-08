@@ -1,4 +1,11 @@
-import type { ArtifactKind, PillarBreakdown, SecurityFinding, TrustGrade } from '@skilltrust/scanner';
+import type {
+  ArtifactCapabilities,
+  ArtifactKind,
+  PillarBreakdown,
+  SecurityFinding,
+  TrustGrade,
+  VerificationLevel,
+} from '@skilltrust/scanner';
 
 export type Lang = 'en' | 'ar';
 
@@ -7,6 +14,8 @@ export interface RegistryStats {
   verified: number;
   gradeA: number;
   gradeB: number;
+  gradeC?: number;
+  unaudited?: number;
   quarantined: number;
   skills: number;
   mcps: number;
@@ -14,6 +23,14 @@ export interface RegistryStats {
   mena: number;
   categories: number;
   activeSources?: number;
+  duplicatesRemoved?: number;
+  verificationBreakdown?: {
+    sourceScanned: number;
+    manifestScanned: number;
+    metadataOnly: number;
+    runtimeTested: number;
+    independentlyAudited: number;
+  };
   sources?: Record<string, number>;
 }
 
@@ -33,9 +50,12 @@ export interface RegistryItem {
   githubStars: number;
   installCmd: string | null;
   auditDepth: 'deep-source' | 'manifest' | 'metadata-index';
+  verificationLevel?: VerificationLevel;
   featured?: boolean;
   trust: {
     score: number;
+    securityScore?: number | null;
+    reputationScore?: number;
     grade: TrustGrade;
     stars: number;
     verified: boolean;
@@ -54,13 +74,18 @@ export interface RegistryItem {
 
 export interface RegistryDetail extends RegistryItem {
   path?: string;
+  rawUrl?: string;
   fetchMode?: string;
   compatibleAgents: string[];
   trust: RegistryItem['trust'] & {
     pillars: PillarBreakdown;
   };
+  capabilities?: ArtifactCapabilities;
+  analyzersRun?: string[];
   findings: SecurityFinding[];
   contentRedacted: boolean;
+  contentTruncated?: boolean;
+  contentFull?: string;
   contentPreview: string | null;
   scannedAt: string;
 }

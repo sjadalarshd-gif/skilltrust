@@ -19,9 +19,12 @@
   "githubStars": 29400,
   "installCmd": "npx skilltrust install mcp-github-official",
   "auditDepth": "deep-source",
+  "verificationLevel": "source-scanned",
   "featured": true,
   "trust": {
-    "score": 98,
+    "score": 95,
+    "securityScore": 95,
+    "reputationScore": 100,
     "grade": "A",
     "stars": 5,
     "verified": true,
@@ -35,14 +38,11 @@
       "info": 0
     },
     "pillars": {
-      "provenance": {
-        "score": 30,
-        "max": 30,
+      "security": {
+        "score": 50,
+        "max": 50,
         "notes": [
-          "Open & human-auditable source",
-          "Verified publisher (github)",
-          "Declared license: MIT",
-          "High community adoption (29,400★)"
+          "Zero findings across Static, AST, Taint Dataflow & Obfuscation analyzers"
         ]
       },
       "integrity": {
@@ -50,28 +50,32 @@
         "max": 25,
         "notes": [
           "SHA-256 pinned (61e62f6807f7…)",
-          "Valid structured manifest metadata",
-          "Deterministic content digest"
-        ]
-      },
-      "security": {
-        "score": 35,
-        "max": 35,
-        "notes": [
-          "Zero dangerous patterns across all static rules"
+          "Valid structured JSON manifest",
+          "Deterministic SHA-256 manifest digest"
         ]
       },
       "permissions": {
-        "score": 8,
-        "max": 10,
+        "score": 20,
+        "max": 25,
         "notes": [
-          "Standard MCP tool boundary"
+          "Standard MCP manifest boundary (runtime source audit recommended)"
+        ]
+      },
+      "provenance": {
+        "score": 100,
+        "max": 100,
+        "notes": [
+          "Independent source reputation (NOT a security guarantee)",
+          "Recognized publisher organization (github)",
+          "Declared license: MIT",
+          "High community adoption (29,400★)"
         ]
       }
     }
   },
   "shard": "9",
   "path": "mcp.json",
+  "rawUrl": "https://raw.githubusercontent.com/github/github-mcp-server/main/package.json",
   "fetchMode": "verified-core",
   "compatibleAgents": [
     "Antigravity (agy)",
@@ -79,8 +83,28 @@
     "Cursor",
     "VS Code"
   ],
+  "capabilities": {
+    "shellExec": false,
+    "filesystemRead": false,
+    "filesystemWrite": false,
+    "networkAccess": false,
+    "secretAccess": false,
+    "externalHosts": [],
+    "declaredTools": [],
+    "mcpPackages": [],
+    "mcpRemotes": []
+  },
+  "analyzersRun": [
+    "static-rules",
+    "ast-evasion",
+    "taint-dataflow",
+    "obfuscation-decoder",
+    "capability-mcp-profiler"
+  ],
   "findings": [],
   "contentRedacted": false,
+  "contentTruncated": false,
+  "contentFull": "{\n  \"name\": \"github-mcp-server\",\n  \"description\": \"Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
   "contentPreview": "{\n  \"name\": \"github-mcp-server\",\n  \"description\": \"Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
-  "scannedAt": "2026-12-07T22:58:49.620Z"
+  "scannedAt": "2026-12-08T06:53:11.826Z"
 }

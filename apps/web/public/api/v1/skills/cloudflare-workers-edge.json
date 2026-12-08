@@ -19,9 +19,12 @@
   "githubStars": 9600,
   "installCmd": "npx skilltrust install cloudflare-workers-edge",
   "auditDepth": "deep-source",
+  "verificationLevel": "source-scanned",
   "featured": true,
   "trust": {
     "score": 100,
+    "securityScore": 100,
+    "reputationScore": 100,
     "grade": "A",
     "stars": 5,
     "verified": true,
@@ -35,14 +38,11 @@
       "info": 0
     },
     "pillars": {
-      "provenance": {
-        "score": 30,
-        "max": 30,
+      "security": {
+        "score": 50,
+        "max": 50,
         "notes": [
-          "Open & human-auditable source",
-          "Verified publisher (cloudflare)",
-          "Declared license: Apache-2.0",
-          "High community adoption (9,600★)"
+          "Zero findings across Static, AST, Taint Dataflow & Obfuscation analyzers"
         ]
       },
       "integrity": {
@@ -55,24 +55,28 @@
           "Clear progressive-disclosure description"
         ]
       },
-      "security": {
-        "score": 35,
-        "max": 35,
-        "notes": [
-          "Zero dangerous patterns across all static rules"
-        ]
-      },
       "permissions": {
-        "score": 10,
-        "max": 10,
+        "score": 25,
+        "max": 25,
         "notes": [
           "Scoped allowed-tools (Read, Write, Edit, Glob)"
+        ]
+      },
+      "provenance": {
+        "score": 100,
+        "max": 100,
+        "notes": [
+          "Independent source reputation (NOT a security guarantee)",
+          "Recognized publisher organization (cloudflare)",
+          "Declared license: Apache-2.0",
+          "High community adoption (9,600★)"
         ]
       }
     }
   },
   "shard": "a",
   "path": "skills/workers/SKILL.md",
+  "rawUrl": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/workers/SKILL.md",
   "fetchMode": "verified-core",
   "compatibleAgents": [
     "Antigravity (agy)",
@@ -80,8 +84,33 @@
     "Cursor",
     "Codex CLI"
   ],
+  "capabilities": {
+    "shellExec": false,
+    "filesystemRead": true,
+    "filesystemWrite": true,
+    "networkAccess": false,
+    "secretAccess": false,
+    "externalHosts": [],
+    "declaredTools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob"
+    ],
+    "mcpPackages": [],
+    "mcpRemotes": []
+  },
+  "analyzersRun": [
+    "static-rules",
+    "ast-evasion",
+    "taint-dataflow",
+    "obfuscation-decoder",
+    "capability-mcp-profiler"
+  ],
   "findings": [],
   "contentRedacted": false,
+  "contentTruncated": false,
+  "contentFull": "---\nname: cloudflare-workers\ndescription: Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers.\nlicense: Apache-2.0\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: cloudflare\n  version: \"1.5.0\"\n---\n\n# Cloudflare Edge Development\nUse Web Standards APIs and configure _headers with strict CSP and X-Content-Type-Options for static Pages deployments.\n",
   "contentPreview": "---\nname: cloudflare-workers\ndescription: Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers.\nlicense: Apache-2.0\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: cloudflare\n  version: \"1.5.0\"\n---\n\n# Cloudflare Edge Development\nUse Web Standards APIs and configure _headers with strict CSP and X-Content-Type-Options for static Pages deployments.\n",
-  "scannedAt": "2026-12-07T22:58:49.617Z"
+  "scannedAt": "2026-12-08T06:53:11.823Z"
 }

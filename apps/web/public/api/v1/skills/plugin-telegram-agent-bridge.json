@@ -19,10 +19,13 @@
   "githubStars": 195,
   "installCmd": "npx skilltrust install plugin-telegram-agent-bridge",
   "auditDepth": "deep-source",
+  "verificationLevel": "source-scanned",
   "featured": true,
   "trust": {
-    "score": 88,
-    "grade": "B",
+    "score": 93,
+    "securityScore": 93,
+    "reputationScore": 70,
+    "grade": "A",
     "stars": 4.5,
     "verified": false,
     "quarantined": false,
@@ -35,14 +38,11 @@
       "info": 0
     },
     "pillars": {
-      "provenance": {
-        "score": 22,
-        "max": 30,
+      "security": {
+        "score": 50,
+        "max": 50,
         "notes": [
-          "Open & human-auditable source",
-          "Public repository (skilltrust-mena/telegram-commerce-plugin)",
-          "Declared license: MIT",
-          "Active community adoption (195★)"
+          "Zero findings across Static, AST, Taint Dataflow & Obfuscation analyzers"
         ]
       },
       "integrity": {
@@ -50,22 +50,25 @@
         "max": 25,
         "notes": [
           "SHA-256 pinned (0573bcd86555…)",
-          "Valid structured manifest metadata",
-          "Deterministic content digest"
-        ]
-      },
-      "security": {
-        "score": 35,
-        "max": 35,
-        "notes": [
-          "Zero dangerous patterns across all static rules"
+          "Valid structured JSON manifest",
+          "Deterministic SHA-256 manifest digest"
         ]
       },
       "permissions": {
-        "score": 6,
-        "max": 10,
+        "score": 18,
+        "max": 25,
         "notes": [
-          "Standard workspace permission inheritance"
+          "Standard workspace permission inheritance (no explicit allowed-tools scope)"
+        ]
+      },
+      "provenance": {
+        "score": 70,
+        "max": 100,
+        "notes": [
+          "Independent source reputation (NOT a security guarantee)",
+          "Public repository (skilltrust-mena/telegram-commerce-plugin)",
+          "Declared license: MIT",
+          "Active community adoption (195★)"
         ]
       }
     }
@@ -78,8 +81,28 @@
     "Claude Code",
     "Cursor"
   ],
+  "capabilities": {
+    "shellExec": false,
+    "filesystemRead": false,
+    "filesystemWrite": false,
+    "networkAccess": false,
+    "secretAccess": false,
+    "externalHosts": [],
+    "declaredTools": [],
+    "mcpPackages": [],
+    "mcpRemotes": []
+  },
+  "analyzersRun": [
+    "static-rules",
+    "ast-evasion",
+    "taint-dataflow",
+    "obfuscation-decoder",
+    "capability-mcp-profiler"
+  ],
   "findings": [],
   "contentRedacted": false,
+  "contentTruncated": false,
+  "contentFull": "{\n  \"name\": \"telegram-commerce-plugin\",\n  \"description\": \"Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows.\",\n  \"license\": \"MIT\",\n  \"version\": \"1.1.0\",\n  \"capabilities\": [\n    \"skills\",\n    \"hooks\"\n  ]\n}",
   "contentPreview": "{\n  \"name\": \"telegram-commerce-plugin\",\n  \"description\": \"Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows.\",\n  \"license\": \"MIT\",\n  \"version\": \"1.1.0\",\n  \"capabilities\": [\n    \"skills\",\n    \"hooks\"\n  ]\n}",
-  "scannedAt": "2026-12-07T22:58:49.633Z"
+  "scannedAt": "2026-12-08T06:53:11.838Z"
 }

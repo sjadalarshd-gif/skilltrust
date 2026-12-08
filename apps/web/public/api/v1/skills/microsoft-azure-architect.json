@@ -19,9 +19,12 @@
   "githubStars": 11400,
   "installCmd": "npx skilltrust install microsoft-azure-architect",
   "auditDepth": "deep-source",
+  "verificationLevel": "source-scanned",
   "featured": true,
   "trust": {
     "score": 100,
+    "securityScore": 100,
+    "reputationScore": 100,
     "grade": "A",
     "stars": 5,
     "verified": true,
@@ -35,14 +38,11 @@
       "info": 0
     },
     "pillars": {
-      "provenance": {
-        "score": 30,
-        "max": 30,
+      "security": {
+        "score": 50,
+        "max": 50,
         "notes": [
-          "Open & human-auditable source",
-          "Verified publisher (microsoft)",
-          "Declared license: MIT",
-          "High community adoption (11,400★)"
+          "Zero findings across Static, AST, Taint Dataflow & Obfuscation analyzers"
         ]
       },
       "integrity": {
@@ -55,24 +55,28 @@
           "Clear progressive-disclosure description"
         ]
       },
-      "security": {
-        "score": 35,
-        "max": 35,
-        "notes": [
-          "Zero dangerous patterns across all static rules"
-        ]
-      },
       "permissions": {
-        "score": 10,
-        "max": 10,
+        "score": 25,
+        "max": 25,
         "notes": [
           "Scoped allowed-tools (Read, Glob, Grep, Edit)"
+        ]
+      },
+      "provenance": {
+        "score": 100,
+        "max": 100,
+        "notes": [
+          "Independent source reputation (NOT a security guarantee)",
+          "Recognized publisher organization (microsoft)",
+          "Declared license: MIT",
+          "High community adoption (11,400★)"
         ]
       }
     }
   },
   "shard": "j",
   "path": "skills/azure-typescript/SKILL.md",
+  "rawUrl": "https://raw.githubusercontent.com/microsoft/skills/main/skills/azure-typescript/SKILL.md",
   "fetchMode": "verified-core",
   "compatibleAgents": [
     "Antigravity (agy)",
@@ -80,8 +84,33 @@
     "Claude Code",
     "Cursor"
   ],
+  "capabilities": {
+    "shellExec": false,
+    "filesystemRead": true,
+    "filesystemWrite": true,
+    "networkAccess": false,
+    "secretAccess": false,
+    "externalHosts": [],
+    "declaredTools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit"
+    ],
+    "mcpPackages": [],
+    "mcpRemotes": []
+  },
+  "analyzersRun": [
+    "static-rules",
+    "ast-evasion",
+    "taint-dataflow",
+    "obfuscation-decoder",
+    "capability-mcp-profiler"
+  ],
   "findings": [],
   "contentRedacted": false,
+  "contentTruncated": false,
+  "contentFull": "---\nname: azure-typescript\ndescription: Ground coding agents on current Azure SDK for JavaScript/TypeScript patterns, DefaultAzureCredential auth, and typed infrastructure templates.\nlicense: MIT\nallowed-tools: Read Glob Grep Edit\nmetadata:\n  author: microsoft\n  version: \"1.1.0\"\n---\n\n# Azure TypeScript Grounding\nAlways use DefaultAzureCredential instead of hardcoded connection strings. Pin SDK major versions and handle transient errors cleanly.\n",
   "contentPreview": "---\nname: azure-typescript\ndescription: Ground coding agents on current Azure SDK for JavaScript/TypeScript patterns, DefaultAzureCredential auth, and typed infrastructure templates.\nlicense: MIT\nallowed-tools: Read Glob Grep Edit\nmetadata:\n  author: microsoft\n  version: \"1.1.0\"\n---\n\n# Azure TypeScript Grounding\nAlways use DefaultAzureCredential instead of hardcoded connection strings. Pin SDK major versions and handle transient errors cleanly.\n",
-  "scannedAt": "2026-12-07T22:58:49.615Z"
+  "scannedAt": "2026-12-08T06:53:11.821Z"
 }

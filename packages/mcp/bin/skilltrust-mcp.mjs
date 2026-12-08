@@ -29,8 +29,13 @@ const TOOLS = [
       properties: {
         query: { type: 'string', description: 'Search keyword (e.g. pdf, github, postgres, arabic, salla)' },
         kind: { type: 'string', enum: ['skill', 'mcp', 'plugin'], description: 'Filter by artifact kind' },
+        verificationLevel: {
+          type: 'string',
+          enum: ['source-scanned', 'manifest-scanned', 'metadata-only'],
+          description: 'Filter by verification depth (use source-scanned for full audited skills)',
+        },
         region: { type: 'string', enum: ['global', 'mena'], description: 'Filter by global or MENA/Arabic catalog' },
-        minScore: { type: 'number', description: 'Minimum trust score (0-100)' },
+        minScore: { type: 'number', description: 'Minimum pure technical security score (0-100)' },
         includeQuarantined: { type: 'boolean', description: 'Include quarantined dangerous items (default true for visibility)' },
         limit: { type: 'number', description: 'Maximum results to return (default 25, max 100)' },
       },
@@ -117,9 +122,12 @@ async function callTool(name, args = {}) {
       );
     }
     if (args.kind) items = items.filter((i) => i.kind === args.kind);
+    if (args.verificationLevel) items = items.filter((i) => i.verificationLevel === args.verificationLevel);
     if (args.region) items = items.filter((i) => i.region === args.region);
     if (args.includeQuarantined === false) items = items.filter((i) => !i.trust.quarantined);
-    if (typeof args.minScore === 'number') items = items.filter((i) => i.trust.score >= args.minScore);
+    if (typeof args.minScore === 'number') {
+      items = items.filter((i) => typeof i.trust.securityScore === 'number' && i.trust.securityScore >= args.minScore);
+    }
 
     const limit = Math.min(100, Math.max(1, Number(args.limit) || 25));
     const sliced = items.slice(0, limit);
@@ -132,13 +140,16 @@ async function callTool(name, args = {}) {
         title: i.title,
         kind: i.kind,
         category: i.category,
+        verificationLevel: i.verificationLevel || 'metadata-only',
+        securityScore: i.trust.securityScore ?? null,
+        reputationScore: i.trust.reputationScore ?? null,
         score: i.trust.score,
         grade: i.trust.grade,
         stars: i.trust.stars,
         verified: i.trust.verified,
         quarantined: i.trust.quarantined,
         sha256: i.trust.sha256,
-        installCmd: i.trust.quarantined ? null : i.installCmd,
+        installCmd: i.trust.quarantined || i.verificationLevel === 'metadata-only' ? null : i.installCmd,
       })),
     };
   }
@@ -195,7 +206,7 @@ async function handleLine(line) {
       result: {
         protocolVersion: '2024-11-05',
         capabilities: { tools: {} },
-        serverInfo: { name: 'skilltrust-mcp', version: '1.0.0' },
+        serverInfo: { name: 'skilltrust-mcp', version: '2.0.0' },
       },
     });
     return;

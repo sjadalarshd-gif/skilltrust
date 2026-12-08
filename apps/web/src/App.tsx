@@ -15,7 +15,7 @@ import {
   Terminal,
   SlidersHorizontal,
 } from 'lucide-react';
-import type { ArtifactKind, TrustGrade } from '@skilltrust/scanner';
+import type { ArtifactKind, TrustGrade, VerificationLevel } from '@skilltrust/scanner';
 import type { Lang, RegistryIndex, RegistryItem } from './types';
 import { appBaseUrl } from './types';
 import { getCopy } from './i18n';
@@ -52,6 +52,7 @@ export default function App() {
     return new URLSearchParams(window.location.search).get('q') || '';
   });
   const [kindFilter, setKindFilter] = useState<'all' | ArtifactKind>('all');
+  const [tierFilter, setTierFilter] = useState<'all' | VerificationLevel>('all');
   const [gradeFilter, setGradeFilter] = useState<'all' | TrustGrade | 'quarantined'>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [verifiedOnly, setVerifiedOnly] = useState(false);
@@ -106,6 +107,7 @@ export default function App() {
     const q = query.trim().toLowerCase();
     const list = registry.items.filter((item) => {
       if (kindFilter !== 'all' && item.kind !== kindFilter) return false;
+      if (tierFilter !== 'all' && (item.verificationLevel || 'metadata-only') !== tierFilter) return false;
       if (verifiedOnly && !item.trust.verified) return false;
       if (menaOnly && item.region !== 'mena') return false;
       if (categoryFilter !== 'all' && item.category !== categoryFilter) return false;
@@ -127,11 +129,11 @@ export default function App() {
       return [...list].sort((a, b) => b.githubStars - a.githubStars || b.trust.score - a.trust.score);
     }
     return list;
-  }, [registry, query, kindFilter, gradeFilter, categoryFilter, verifiedOnly, menaOnly, sortBy]);
+  }, [registry, query, kindFilter, tierFilter, gradeFilter, categoryFilter, verifiedOnly, menaOnly, sortBy]);
 
   useEffect(() => {
     setPage(1);
-  }, [query, kindFilter, gradeFilter, categoryFilter, verifiedOnly, menaOnly, sortBy]);
+  }, [query, kindFilter, tierFilter, gradeFilter, categoryFilter, verifiedOnly, menaOnly, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const pagedItems = useMemo(
@@ -142,6 +144,7 @@ export default function App() {
   const resetFilters = () => {
     setQuery('');
     setKindFilter('all');
+    setTierFilter('all');
     setGradeFilter('all');
     setCategoryFilter('all');
     setVerifiedOnly(false);
@@ -190,7 +193,7 @@ export default function App() {
               <div className="flex items-center gap-1.5">
                 <span className="text-base font-extrabold tracking-tight text-white">SkillTrust</span>
                 <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
-                  v1.1
+                  v2.0
                 </span>
               </div>
               <p className="hidden text-[11px] text-slate-400 sm:block">{t.brandSub}</p>
@@ -326,29 +329,78 @@ export default function App() {
               </div>
 
               {registry && (
-                <div className="mt-8 grid grid-cols-2 gap-3 border-t border-slate-800/80 pt-6 sm:grid-cols-3 lg:grid-cols-5">
-                  {[
-                    { label: t.stats.indexed, value: registry.stats.total.toLocaleString(), accent: 'text-white' },
-                    { label: t.stats.mcps, value: registry.stats.mcps.toLocaleString(), accent: 'text-cyan-400' },
-                    { label: t.stats.skills, value: registry.stats.skills.toLocaleString(), accent: 'text-emerald-400' },
-                    { label: t.stats.plugins, value: registry.stats.plugins.toLocaleString(), accent: 'text-indigo-400' },
-                    {
-                      label: t.stats.ecosystems,
-                      value: `${registry.stats.activeSources || 20}+`,
-                      accent: 'text-amber-300',
-                    },
-                  ].map((s) => (
-                    <div
-                      key={s.label}
-                      className="rounded-xl border border-slate-800/70 bg-slate-950/60 px-4 py-3 text-center"
-                    >
-                      <div dir="ltr" className={`font-mono text-2xl font-extrabold ${s.accent}`}>
-                        {s.value}
+                <>
+                  <div className="mt-8 grid grid-cols-2 gap-3 border-t border-slate-800/80 pt-6 sm:grid-cols-3 lg:grid-cols-5">
+                    {[
+                      { label: t.stats.indexed, value: registry.stats.total.toLocaleString(), accent: 'text-white' },
+                      { label: t.stats.mcps, value: registry.stats.mcps.toLocaleString(), accent: 'text-cyan-400' },
+                      { label: t.stats.skills, value: registry.stats.skills.toLocaleString(), accent: 'text-emerald-400' },
+                      { label: t.stats.plugins, value: registry.stats.plugins.toLocaleString(), accent: 'text-indigo-400' },
+                      {
+                        label: t.stats.ecosystems,
+                        value: `${registry.stats.activeSources || 20}+`,
+                        accent: 'text-amber-300',
+                      },
+                    ].map((s) => (
+                      <div
+                        key={s.label}
+                        className="rounded-xl border border-slate-800/70 bg-slate-950/60 px-4 py-3 text-center"
+                      >
+                        <div dir="ltr" className={`font-mono text-2xl font-extrabold ${s.accent}`}>
+                          {s.value}
+                        </div>
+                        <div className="mt-0.5 text-[11px] font-medium text-slate-400">{s.label}</div>
                       </div>
-                      <div className="mt-0.5 text-[11px] font-medium text-slate-400">{s.label}</div>
+                    ))}
+                  </div>
+
+                  {/* Honest Verification Transparency Strip */}
+                  {registry.stats.verificationBreakdown && (
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800/80 bg-slate-950/80 px-4 py-2.5 text-[11px]">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                        <span className="font-semibold text-slate-300">
+                          {lang === 'ar' ? 'شفافية مستويات الفحص:' : 'Verification Transparency:'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setTierFilter(tierFilter === 'source-scanned' ? 'all' : 'source-scanned')}
+                          className="font-mono text-emerald-300 hover:underline"
+                        >
+                          {lang === 'ar' ? 'مصدر مفحوص' : 'Source Scanned'}:{' '}
+                          {registry.stats.verificationBreakdown.sourceScanned.toLocaleString()}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setTierFilter(tierFilter === 'manifest-scanned' ? 'all' : 'manifest-scanned')}
+                          className="font-mono text-cyan-300 hover:underline"
+                        >
+                          {lang === 'ar' ? 'مانيفست مفحوص' : 'Manifest Scanned'}:{' '}
+                          {registry.stats.verificationBreakdown.manifestScanned.toLocaleString()}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setTierFilter(tierFilter === 'metadata-only' ? 'all' : 'metadata-only')}
+                          className="font-mono text-slate-400 hover:underline"
+                        >
+                          {lang === 'ar' ? 'بيانات وصفية (غير مفحوص)' : 'Metadata Only (Unaudited)'}:{' '}
+                          {registry.stats.verificationBreakdown.metadataOnly.toLocaleString()}
+                        </button>
+                        <span className="font-mono text-rose-300">
+                          {lang === 'ar' ? 'محجوب أمنياً' : 'Quarantined'}: {registry.stats.quarantined}
+                        </span>
+                      </div>
+                      <a
+                        href={`${import.meta.env.BASE_URL}api/v1/transparency.json`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        dir="ltr"
+                        className="font-mono text-[11px] text-emerald-400 hover:underline"
+                      >
+                        /transparency.json ↗
+                      </a>
                     </div>
-                  ))}
-                </div>
+                  )}
+                </>
               )}
             </section>
 
@@ -391,6 +443,17 @@ export default function App() {
                   </button>
 
                   <select
+                    value={tierFilter}
+                    onChange={(e) => setTierFilter(e.target.value as 'all' | VerificationLevel)}
+                    className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-200 outline-none"
+                  >
+                    <option value="all">{lang === 'ar' ? 'كل مستويات الفحص' : 'All Audit Tiers'}</option>
+                    <option value="source-scanned">{lang === 'ar' ? 'مصدر مفحوص فقط' : 'Source Scanned'}</option>
+                    <option value="manifest-scanned">{lang === 'ar' ? 'مانيفست مفحوص' : 'Manifest Scanned'}</option>
+                    <option value="metadata-only">{lang === 'ar' ? 'بيانات وصفية فقط (U)' : 'Metadata Only (U)'}</option>
+                  </select>
+
+                  <select
                     value={gradeFilter}
                     onChange={(e) => setGradeFilter(e.target.value as 'all' | TrustGrade | 'quarantined')}
                     className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-200 outline-none"
@@ -400,6 +463,7 @@ export default function App() {
                     <option value="B">Grade B (78–89)</option>
                     <option value="C">Grade C (62–77)</option>
                     <option value="D">Grade D (45–61)</option>
+                    <option value="U">Grade U (Unaudited Metadata)</option>
                     <option value="quarantined">Quarantined (F)</option>
                   </select>
 
@@ -542,6 +606,9 @@ export default function App() {
             </a>
             <a href={`${import.meta.env.BASE_URL}llms-full.txt`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">
               /llms-full.txt
+            </a>
+            <a href={`${import.meta.env.BASE_URL}api/v1/transparency.json`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">
+              /transparency.json
             </a>
             <a href={`${import.meta.env.BASE_URL}api/v1/openapi.json`} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300">
               /openapi.json

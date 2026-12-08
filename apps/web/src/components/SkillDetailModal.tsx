@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { X, Copy, Check, ExternalLink, ShieldAlert, Fingerprint, Terminal, Award, Lock, Share2, Sparkles } from 'lucide-react';
+import { X, Copy, Check, ExternalLink, ShieldAlert, Fingerprint, Terminal, Award, Lock, Share2, Sparkles, Flag, Cpu } from 'lucide-react';
 import { renderTrustBadgeSvg } from '@skilltrust/scanner';
 import type { Lang, RegistryDetail, RegistryItem } from '../types';
 import { appBaseUrl, safeHttpsUrl } from '../types';
 import { getCopy } from '../i18n';
-import { FindingsList, PillarBars, ScoreRing, VerifiedBadge } from './TrustVisuals';
+import { FindingsList, PillarBars, ScoreRing, VerificationTierBadge, VerifiedBadge } from './TrustVisuals';
+import { CONTACT_EMAIL } from './EmailCheckoutModal';
 
 // In-memory cache of loaded shard JSON files so opening multiple artifacts is instant
 const shardCache = new Map<string, Record<string, RegistryDetail>>();
@@ -94,6 +95,7 @@ export function SkillDetailModal({ item, lang, onClose, onRequestVerified }: Pro
               <span className="font-mono text-xs text-slate-400" dir="ltr">
                 {item.id}
               </span>
+              <VerificationTierBadge level={item.verificationLevel} lang={lang} />
               {quarantined ? (
                 <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/50 bg-rose-500/20 px-2 py-0.5 text-[11px] font-semibold text-rose-200">
                   <Lock className="h-3 w-3" />
@@ -130,10 +132,16 @@ export function SkillDetailModal({ item, lang, onClose, onRequestVerified }: Pro
             </div>
           )}
 
-          {/* Top Grid: Score Ring + 4-Pillar Breakdown */}
+          {/* Top Grid: Pure Security Score Ring + Separate Reputation + Technical Pillars */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
             <div className="flex flex-col gap-3 md:col-span-4">
-              <ScoreRing score={item.trust.score} grade={item.trust.grade} stars={item.trust.stars} />
+              <ScoreRing
+                score={item.trust.score}
+                grade={item.trust.grade}
+                stars={item.trust.stars}
+                reputationScore={item.trust.reputationScore}
+                lang={lang}
+              />
 
               {safeRepo && (
                 <a
@@ -146,6 +154,18 @@ export function SkillDetailModal({ item, lang, onClose, onRequestVerified }: Pro
                   {t.openGithub}
                 </a>
               )}
+
+              <a
+                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                  `[SkillTrust Security Report] Suspicious Artifact: ${item.id}`
+                )}&body=${encodeURIComponent(
+                  `Artifact ID: ${item.id}\nRepo: ${item.repoUrl}\nReason / Security Evidence:\n`
+                )}`}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/8 px-4 py-2 text-[11px] font-semibold text-rose-300 transition hover:bg-rose-500/15"
+              >
+                <Flag className="h-3.5 w-3.5" />
+                {lang === 'ar' ? 'الإبلاغ عن خطر أمني في هذه الأداة' : 'Report Security Concern'}
+              </a>
 
               {detail && (
                 <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-3">
@@ -180,6 +200,66 @@ export function SkillDetailModal({ item, lang, onClose, onRequestVerified }: Pro
               )}
             </div>
           </div>
+
+          {/* Capabilities & Behavior Profile ("What does this artifact actually do?") */}
+          {detail?.capabilities && (
+            <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-slate-200">
+                  <Cpu className="h-4 w-4 text-cyan-400" />
+                  <span>
+                    {lang === 'ar'
+                      ? 'ماذا تفعل هذه الأداة فعلياً؟ (ملف الصلاحيات والقدرات)'
+                      : 'What Does This Artifact Actually Do? (Capability Profile)'}
+                  </span>
+                </div>
+                {detail.analyzersRun && (
+                  <span dir="ltr" className="font-mono text-[10px] text-slate-500">
+                    Engines: {detail.analyzersRun.join(' · ')}
+                  </span>
+                )}
+              </div>
+
+              {item.verificationLevel === 'metadata-only' ? (
+                <p className="text-xs text-slate-400">
+                  {lang === 'ar'
+                    ? 'هذا الإدراج عبارة عن بيانات وصفية فقط ولم يُفحص كوده الأصلي بعد — يُمنع تثبيته تلقائياً حتى فحص المصدر الفعلي عبر `skilltrust gate`.'
+                    : 'Metadata-only directory listing: original source has not been fetched or scanned yet. Automatic installation is blocked until the upstream source passes `skilltrust gate`.'}
+                </p>
+              ) : (
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-5 text-xs">
+                  {[
+                    { k: lang === 'ar' ? 'تنفيذ طرفية (Shell)' : 'Shell Exec', v: detail.capabilities.shellExec },
+                    { k: lang === 'ar' ? 'قراءة ملفات' : 'FS Read', v: detail.capabilities.filesystemRead },
+                    { k: lang === 'ar' ? 'كتابة ملفات' : 'FS Write', v: detail.capabilities.filesystemWrite },
+                    { k: lang === 'ar' ? 'اتصال شبكة' : 'Network', v: detail.capabilities.networkAccess },
+                    { k: lang === 'ar' ? 'وصول لأسرار/بيئة' : 'Secrets/Env', v: detail.capabilities.secretAccess },
+                  ].map((cap) => (
+                    <div
+                      key={cap.k}
+                      className={`rounded-lg border px-2.5 py-2 text-center ${
+                        cap.v
+                          ? 'border-amber-500/35 bg-amber-500/10 text-amber-200'
+                          : 'border-slate-800 bg-slate-900/60 text-slate-400'
+                      }`}
+                    >
+                      <div className="text-[10px]">{cap.k}</div>
+                      <div className="mt-0.5 font-mono text-[11px] font-bold">
+                        {cap.v ? (lang === 'ar' ? 'نعم' : 'YES') : lang === 'ar' ? 'لا' : 'No'}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {detail.capabilities.externalHosts.length > 0 && (
+                <div className="text-[11px] text-slate-400" dir="ltr">
+                  <span className="font-semibold text-slate-300">External Hosts: </span>
+                  <span className="font-mono text-cyan-300">{detail.capabilities.externalHosts.join(', ')}</span>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Security Findings */}
           <div>

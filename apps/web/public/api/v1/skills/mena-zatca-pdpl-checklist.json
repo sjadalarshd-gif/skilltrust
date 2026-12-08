@@ -19,11 +19,14 @@
   "githubStars": 280,
   "installCmd": "npx skilltrust install mena-zatca-pdpl-checklist",
   "auditDepth": "deep-source",
+  "verificationLevel": "source-scanned",
   "featured": true,
   "trust": {
-    "score": 92,
+    "score": 100,
+    "securityScore": 100,
+    "reputationScore": 70,
     "grade": "A",
-    "stars": 4.5,
+    "stars": 5,
     "verified": false,
     "quarantined": false,
     "sha256": "80b3673def37d310a4e8b802eec7cc4fe70ac16d7e82abeec65fdaecb9f0b6a3",
@@ -35,14 +38,11 @@
       "info": 0
     },
     "pillars": {
-      "provenance": {
-        "score": 22,
-        "max": 30,
+      "security": {
+        "score": 50,
+        "max": 50,
         "notes": [
-          "Open & human-auditable source",
-          "Public repository (skilltrust-mena/arabic-agent-skills)",
-          "Declared license: Apache-2.0",
-          "Active community adoption (280★)"
+          "Zero findings across Static, AST, Taint Dataflow & Obfuscation analyzers"
         ]
       },
       "integrity": {
@@ -55,18 +55,21 @@
           "Clear progressive-disclosure description"
         ]
       },
-      "security": {
-        "score": 35,
-        "max": 35,
-        "notes": [
-          "Zero dangerous patterns across all static rules"
-        ]
-      },
       "permissions": {
-        "score": 10,
-        "max": 10,
+        "score": 25,
+        "max": 25,
         "notes": [
           "Scoped allowed-tools (Read, Glob, Grep)"
+        ]
+      },
+      "provenance": {
+        "score": 70,
+        "max": 100,
+        "notes": [
+          "Independent source reputation (NOT a security guarantee)",
+          "Public repository (skilltrust-mena/arabic-agent-skills)",
+          "Declared license: Apache-2.0",
+          "Active community adoption (280★)"
         ]
       }
     }
@@ -80,8 +83,32 @@
     "Cursor",
     "Codex CLI"
   ],
+  "capabilities": {
+    "shellExec": false,
+    "filesystemRead": true,
+    "filesystemWrite": false,
+    "networkAccess": false,
+    "secretAccess": false,
+    "externalHosts": [],
+    "declaredTools": [
+      "Read",
+      "Glob",
+      "Grep"
+    ],
+    "mcpPackages": [],
+    "mcpRemotes": []
+  },
+  "analyzersRun": [
+    "static-rules",
+    "ast-evasion",
+    "taint-dataflow",
+    "obfuscation-decoder",
+    "capability-mcp-profiler"
+  ],
   "findings": [],
   "contentRedacted": false,
+  "contentTruncated": false,
+  "contentFull": "---\nname: zatca-pdpl-guard\ndescription: Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing before external API calls.\nlicense: Apache-2.0\nallowed-tools: Read Glob Grep\nmetadata:\n  author: skilltrust-mena\n  version: \"1.0.0\"\n---\n\n# ZATCA & PDPL Compliance Review\nVerify TLV QR encoding fields and redact personal identifiers before sending prompts to third-party LLM endpoints.\n",
   "contentPreview": "---\nname: zatca-pdpl-guard\ndescription: Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing before external API calls.\nlicense: Apache-2.0\nallowed-tools: Read Glob Grep\nmetadata:\n  author: skilltrust-mena\n  version: \"1.0.0\"\n---\n\n# ZATCA & PDPL Compliance Review\nVerify TLV QR encoding fields and redact personal identifiers before sending prompts to third-party LLM endpoints.\n",
-  "scannedAt": "2026-12-07T22:58:49.630Z"
+  "scannedAt": "2026-12-08T06:53:11.837Z"
 }

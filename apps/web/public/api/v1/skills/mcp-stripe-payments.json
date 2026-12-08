@@ -19,9 +19,12 @@
   "githubStars": 6300,
   "installCmd": "npx skilltrust install mcp-stripe-payments",
   "auditDepth": "deep-source",
+  "verificationLevel": "source-scanned",
   "featured": true,
   "trust": {
-    "score": 98,
+    "score": 95,
+    "securityScore": 95,
+    "reputationScore": 100,
     "grade": "A",
     "stars": 5,
     "verified": true,
@@ -35,14 +38,11 @@
       "info": 0
     },
     "pillars": {
-      "provenance": {
-        "score": 30,
-        "max": 30,
+      "security": {
+        "score": 50,
+        "max": 50,
         "notes": [
-          "Open & human-auditable source",
-          "Verified publisher (stripe)",
-          "Declared license: MIT",
-          "High community adoption (6,300★)"
+          "Zero findings across Static, AST, Taint Dataflow & Obfuscation analyzers"
         ]
       },
       "integrity": {
@@ -50,22 +50,25 @@
         "max": 25,
         "notes": [
           "SHA-256 pinned (3eec3689dcde…)",
-          "Valid structured manifest metadata",
-          "Deterministic content digest"
-        ]
-      },
-      "security": {
-        "score": 35,
-        "max": 35,
-        "notes": [
-          "Zero dangerous patterns across all static rules"
+          "Valid structured JSON manifest",
+          "Deterministic SHA-256 manifest digest"
         ]
       },
       "permissions": {
-        "score": 8,
-        "max": 10,
+        "score": 20,
+        "max": 25,
         "notes": [
-          "Standard MCP tool boundary"
+          "Standard MCP manifest boundary (runtime source audit recommended)"
+        ]
+      },
+      "provenance": {
+        "score": 100,
+        "max": 100,
+        "notes": [
+          "Independent source reputation (NOT a security guarantee)",
+          "Recognized publisher organization (stripe)",
+          "Declared license: MIT",
+          "High community adoption (6,300★)"
         ]
       }
     }
@@ -78,8 +81,28 @@
     "Claude Code",
     "Cursor"
   ],
+  "capabilities": {
+    "shellExec": false,
+    "filesystemRead": false,
+    "filesystemWrite": false,
+    "networkAccess": false,
+    "secretAccess": false,
+    "externalHosts": [],
+    "declaredTools": [],
+    "mcpPackages": [],
+    "mcpRemotes": []
+  },
+  "analyzersRun": [
+    "static-rules",
+    "ast-evasion",
+    "taint-dataflow",
+    "obfuscation-decoder",
+    "capability-mcp-profiler"
+  ],
   "findings": [],
   "contentRedacted": false,
+  "contentTruncated": false,
+  "contentFull": "{\n  \"name\": \"stripe-agent-toolkit\",\n  \"description\": \"Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
   "contentPreview": "{\n  \"name\": \"stripe-agent-toolkit\",\n  \"description\": \"Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
-  "scannedAt": "2026-12-07T22:58:49.625Z"
+  "scannedAt": "2026-12-08T06:53:11.831Z"
 }

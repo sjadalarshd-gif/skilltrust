@@ -211,7 +211,13 @@ export function LiveScanner({ lang }: { lang: Lang }) {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
             <div className="sm:col-span-5">
-              <ScoreRing score={report.score} grade={report.grade} stars={report.stars} />
+              <ScoreRing
+                score={report.score}
+                grade={report.grade}
+                stars={report.stars}
+                reputationScore={report.reputationScore}
+                lang={lang}
+              />
             </div>
             <div className="flex flex-col justify-between gap-3 sm:col-span-7">
               <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">

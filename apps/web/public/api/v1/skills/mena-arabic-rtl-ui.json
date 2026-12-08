@@ -19,11 +19,14 @@
   "githubStars": 420,
   "installCmd": "npx skilltrust install mena-arabic-rtl-ui",
   "auditDepth": "deep-source",
+  "verificationLevel": "source-scanned",
   "featured": true,
   "trust": {
-    "score": 92,
+    "score": 100,
+    "securityScore": 100,
+    "reputationScore": 70,
     "grade": "A",
-    "stars": 4.5,
+    "stars": 5,
     "verified": false,
     "quarantined": false,
     "sha256": "9e882b6828394cf5002baece5b0fe75464b043531c91e392781f534c81cdbb19",
@@ -35,14 +38,11 @@
       "info": 0
     },
     "pillars": {
-      "provenance": {
-        "score": 22,
-        "max": 30,
+      "security": {
+        "score": 50,
+        "max": 50,
         "notes": [
-          "Open & human-auditable source",
-          "Public repository (skilltrust-mena/arabic-agent-skills)",
-          "Declared license: MIT",
-          "Active community adoption (420★)"
+          "Zero findings across Static, AST, Taint Dataflow & Obfuscation analyzers"
         ]
       },
       "integrity": {
@@ -55,18 +55,21 @@
           "Clear progressive-disclosure description"
         ]
       },
-      "security": {
-        "score": 35,
-        "max": 35,
-        "notes": [
-          "Zero dangerous patterns across all static rules"
-        ]
-      },
       "permissions": {
-        "score": 10,
-        "max": 10,
+        "score": 25,
+        "max": 25,
         "notes": [
           "Scoped allowed-tools (Read, Write, Edit, Glob)"
+        ]
+      },
+      "provenance": {
+        "score": 70,
+        "max": 100,
+        "notes": [
+          "Independent source reputation (NOT a security guarantee)",
+          "Public repository (skilltrust-mena/arabic-agent-skills)",
+          "Declared license: MIT",
+          "Active community adoption (420★)"
         ]
       }
     }
@@ -80,8 +83,33 @@
     "Cursor",
     "Codex CLI"
   ],
+  "capabilities": {
+    "shellExec": false,
+    "filesystemRead": true,
+    "filesystemWrite": true,
+    "networkAccess": false,
+    "secretAccess": false,
+    "externalHosts": [],
+    "declaredTools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob"
+    ],
+    "mcpPackages": [],
+    "mcpRemotes": []
+  },
+  "analyzersRun": [
+    "static-rules",
+    "ast-evasion",
+    "taint-dataflow",
+    "obfuscation-decoder",
+    "capability-mcp-profiler"
+  ],
   "findings": [],
   "contentRedacted": false,
+  "contentTruncated": false,
+  "contentFull": "---\nname: arabic-rtl-ui\ndescription: Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation, and seamless RTL/LTR switching.\nlicense: MIT\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: skilltrust-mena\n  version: \"1.1.0\"\n---\n\n# Arabic RTL & Bilingual UI Craft\n1. Always use CSS logical properties (inline-start, inline-end, ps-*, pe-*).\n2. Wrap code blocks, CLI commands, and SHA-256 hashes in dir=\"ltr\".\n",
   "contentPreview": "---\nname: arabic-rtl-ui\ndescription: Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation, and seamless RTL/LTR switching.\nlicense: MIT\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: skilltrust-mena\n  version: \"1.1.0\"\n---\n\n# Arabic RTL & Bilingual UI Craft\n1. Always use CSS logical properties (inline-start, inline-end, ps-*, pe-*).\n2. Wrap code blocks, CLI commands, and SHA-256 hashes in dir=\"ltr\".\n",
-  "scannedAt": "2026-12-07T22:58:49.628Z"
+  "scannedAt": "2026-12-08T06:53:11.835Z"
 }

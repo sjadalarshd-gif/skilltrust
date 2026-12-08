@@ -1,15 +1,25 @@
+import {
+  analyzeCapabilitiesAndMcp,
+  runAstEvasionAnalyzer,
+  runDataflowAnalyzer,
+  runObfuscationAnalyzer,
+} from './analyzers.js';
 import { sha256Hex } from './hash.js';
 import { detectArtifactKind, parseJsonManifest, parseSkillFrontmatter } from './parser.js';
 import { runStaticRules, VERIFIED_ORGS } from './rules.js';
 import type {
+  ArtifactCapabilities,
+  ParsedFrontmatter,
   PillarBreakdown,
   ScanInput,
   SecurityFinding,
   TrustGrade,
   TrustReport,
+  VerificationLevel,
 } from './types.js';
 
-export function gradeFromScore(score: number): TrustGrade {
+export function gradeFromScore(score: number | null): TrustGrade {
+  if (score === null) return 'U';
   if (score >= 90) return 'A';
   if (score >= 78) return 'B';
   if (score >= 62) return 'C';
@@ -17,7 +27,8 @@ export function gradeFromScore(score: number): TrustGrade {
   return 'F';
 }
 
-export function starsFromScore(score: number): number {
+export function starsFromScore(score: number | null): number {
+  if (score === null) return 0;
   const raw = Math.max(1, Math.min(5, (score / 100) * 5));
   return Math.round(raw * 2) / 2;
 }
@@ -46,13 +57,33 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
+function resolveVerificationLevel(source: ScanInput['source']): VerificationLevel {
+  if (source?.verificationLevel) return source.verificationLevel;
+  if (source?.auditDepth === 'metadata-index') return 'metadata-only';
+  if (source?.auditDepth === 'manifest') return 'manifest-scanned';
+  return 'source-scanned';
+}
+
+function dedupeFindings(findings: SecurityFinding[]): SecurityFinding[] {
+  const seen = new Set<string>();
+  const out: SecurityFinding[] = [];
+  for (const f of findings) {
+    const key = `${f.id}:${f.line ?? 0}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(f);
+  }
+  return out;
+}
+
 export function scanArtifact(input: ScanInput): TrustReport {
-  const content = (input.content ?? '').slice(0, 250_000); // Hard cap input size against memory DoS
+  const content = (input.content ?? '').slice(0, 250_000);
   const source = input.source ?? {};
   const kind = detectArtifactKind(content, input.kind);
   const sha256 = sha256Hex(content);
+  const verificationLevel = resolveVerificationLevel(source);
 
-  let parsed = {};
+  let parsed: ParsedFrontmatter = {};
   let hasFrontmatter = false;
 
   if (kind === 'skill') {
@@ -64,57 +95,145 @@ export function scanArtifact(input: ScanInput): TrustReport {
     hasFrontmatter = Object.keys(parsed).length > 0;
   }
 
-  const findings: SecurityFinding[] = runStaticRules(content);
-
-  // --- Pillar 1: Provenance (max 30) ---
-  let provenanceScore = 10;
-  const provenanceNotes: string[] = ['Open & human-auditable source'];
+  // --- Independent Reputation Score (0-100) — SEPARATE from Security Score ---
+  let reputationScore = 20;
+  const provenanceNotes: string[] = ['Independent source reputation (NOT a security guarantee)'];
   const ownerLower = (source.owner ?? '').toLowerCase();
   const isVerifiedOrg = Boolean(source.verifiedOrg) || (ownerLower !== '' && VERIFIED_ORGS.has(ownerLower));
 
   if (isVerifiedOrg) {
-    provenanceScore += 12;
-    provenanceNotes.push(`Verified publisher (${source.owner || 'official'})`);
+    reputationScore += 40;
+    provenanceNotes.push(`Recognized publisher organization (${source.owner || 'official'})`);
   } else if (source.owner && source.repo) {
-    provenanceScore += 6;
+    reputationScore += 20;
     provenanceNotes.push(`Public repository (${source.owner}/${source.repo})`);
   } else {
     provenanceNotes.push('No repository provenance attached');
   }
 
-  const license = source.license || (parsed as { license?: string }).license;
+  const license = source.license || parsed.license;
   if (license && license !== 'Unspecified') {
-    provenanceScore += 4;
+    reputationScore += 20;
     provenanceNotes.push(`Declared license: ${license}`);
   }
 
   if (typeof source.stars === 'number') {
     if (source.stars >= 1000) {
-      provenanceScore += 4;
+      reputationScore += 20;
       provenanceNotes.push(`High community adoption (${source.stars.toLocaleString()}★)`);
     } else if (source.stars >= 100) {
-      provenanceScore += 2;
+      reputationScore += 10;
       provenanceNotes.push(`Active community adoption (${source.stars.toLocaleString()}★)`);
     }
   }
-  provenanceScore = Math.min(30, provenanceScore);
+  reputationScore = Math.max(0, Math.min(100, reputationScore));
 
-  // --- Pillar 2: Spec Compliance & Integrity (max 25) ---
-  const auditDepth = source.auditDepth || 'deep-source';
-  let integrityScore = auditDepth === 'metadata-index' ? 6 : 10;
-  const integrityNotes: string[] = [
-    auditDepth === 'metadata-index'
-      ? 'Metadata-indexed (full source scan pending on install)'
-      : `SHA-256 pinned (${sha256.slice(0, 12)}…)`,
+  // --- Metadata-Only Gate: NEVER award a full security grade to unscanned metadata ---
+  if (verificationLevel === 'metadata-only') {
+    const metaFindings = runStaticRules(content);
+    const hasCriticalMeta = metaFindings.some((f) => f.severity === 'critical');
+    const emptyCaps: ArtifactCapabilities = {
+      shellExec: false,
+      filesystemRead: false,
+      filesystemWrite: false,
+      networkAccess: false,
+      secretAccess: false,
+      externalHosts: [],
+      declaredTools: [],
+      mcpPackages: [],
+      mcpRemotes: [],
+    };
+
+    const securityScore: number | null = hasCriticalMeta ? 15 : null;
+    const score = hasCriticalMeta ? 15 : 0;
+    const grade: TrustGrade = hasCriticalMeta ? 'F' : 'U';
+    const quarantined = hasCriticalMeta;
+
+    const pillars: PillarBreakdown = {
+      security: {
+        score: hasCriticalMeta ? 0 : 0,
+        max: 50,
+        notes: hasCriticalMeta
+          ? ['Critical threat pattern detected even in directory metadata']
+          : ['Original source NOT yet fetched or scanned — no security score granted'],
+      },
+      integrity: {
+        score: 0,
+        max: 25,
+        notes: ['Metadata listing only — source SHA-256 requires full source retrieval'],
+      },
+      permissions: {
+        score: 0,
+        max: 25,
+        notes: ['Permissions unknown until original source/manifest is scanned'],
+      },
+      provenance: {
+        score: reputationScore,
+        max: 100,
+        notes: provenanceNotes,
+      },
+    };
+
+    return {
+      score,
+      securityScore,
+      reputationScore,
+      verificationLevel,
+      grade,
+      stars: hasCriticalMeta ? 1.0 : 0,
+      verified: false,
+      quarantined,
+      kind,
+      sha256,
+      pillars,
+      capabilities: emptyCaps,
+      analyzersRun: ['metadata-only-not-scanned'],
+      findings: metaFindings,
+      parsed,
+      scannedAt: new Date().toISOString(),
+      summary: {
+        critical: metaFindings.filter((f) => f.severity === 'critical').length,
+        high: metaFindings.filter((f) => f.severity === 'high').length,
+        medium: metaFindings.filter((f) => f.severity === 'medium').length,
+        low: metaFindings.filter((f) => f.severity === 'low').length,
+        info: metaFindings.filter((f) => f.severity === 'info').length,
+      },
+    };
+  }
+
+  // --- Full Multi-Engine Technical Security Analysis (Manifest or Full Source) ---
+  const analyzersRun = [
+    'static-rules',
+    'ast-evasion',
+    'taint-dataflow',
+    'obfuscation-decoder',
+    'capability-mcp-profiler',
   ];
 
-  if (auditDepth === 'metadata-index') {
-    if (hasFrontmatter) {
-      integrityScore += 5;
-      integrityNotes.push('Structured repository metadata verified');
-    }
-  } else if (kind === 'skill') {
-    const fm = parsed as { name?: string; description?: string };
+  const staticFindings = runStaticRules(content);
+  const astFindings = runAstEvasionAnalyzer(content);
+  const dataflowFindings = runDataflowAnalyzer(content);
+  const obfuscationFindings = runObfuscationAnalyzer(content);
+  const { capabilities, findings: mcpFindings } = analyzeCapabilitiesAndMcp(
+    content,
+    kind,
+    parsed.allowedTools,
+    parsed.raw
+  );
+
+  const findings: SecurityFinding[] = dedupeFindings([
+    ...staticFindings,
+    ...astFindings,
+    ...dataflowFindings,
+    ...obfuscationFindings,
+    ...mcpFindings,
+  ]);
+
+  // --- Technical Pillar 1: Spec & SHA-256 Integrity (max 25) ---
+  let integrityScore = 10;
+  const integrityNotes: string[] = [`SHA-256 pinned (${sha256.slice(0, 12)}…)`];
+
+  if (kind === 'skill') {
     if (hasFrontmatter) {
       integrityScore += 5;
       integrityNotes.push('Valid YAML frontmatter block');
@@ -130,47 +249,36 @@ export function scanArtifact(input: ScanInput): TrustReport {
         penalty: 0,
       });
     }
-    if (fm.name && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(fm.name) && fm.name.length <= 64) {
+    if (parsed.name && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(parsed.name) && parsed.name.length <= 64) {
       integrityScore += 5;
-      integrityNotes.push(`Spec-valid skill name: ${fm.name}`);
+      integrityNotes.push(`Spec-valid skill name: ${parsed.name}`);
     }
-    if (fm.description && fm.description.length >= 16 && fm.description.length <= 1024) {
+    if (parsed.description && parsed.description.length >= 16 && parsed.description.length <= 1024) {
       integrityScore += 5;
       integrityNotes.push('Clear progressive-disclosure description');
     }
   } else {
     if (hasFrontmatter) {
       integrityScore += 10;
-      integrityNotes.push('Valid structured manifest metadata');
+      integrityNotes.push('Valid structured JSON manifest');
     }
     if (source.hasLockHash !== false) {
       integrityScore += 5;
-      integrityNotes.push('Deterministic content digest');
+      integrityNotes.push('Deterministic SHA-256 manifest digest');
     }
   }
   integrityScore = Math.min(25, integrityScore);
 
-  // --- Pillar 3: Static Security Analysis (max 35) ---
-  let totalPenalty = 0;
-  for (const f of findings) {
-    totalPenalty += f.penalty;
-  }
-  const securityScore = Math.max(0, 35 - totalPenalty);
-  const securityNotes: string[] =
-    totalPenalty === 0
-      ? ['Zero dangerous patterns across all static rules']
-      : [`${findings.filter((f) => f.penalty > 0).length} security finding(s) deducted ${totalPenalty} pts`];
-
-  // --- Pillar 4: Permission Posture (max 10) ---
-  let permissionsScore = 6;
+  // --- Technical Pillar 2: Permission Posture (max 25) ---
+  let permissionsScore = 18;
   const permissionsNotes: string[] = [];
-  const fmTools = (parsed as { allowedTools?: string[] }).allowedTools;
+  const fmTools = parsed.allowedTools;
 
   if (fmTools && fmTools.length > 0) {
     const hasWildcard = fmTools.some((t) => t === '*' || t.toLowerCase() === 'all');
     if (hasWildcard) {
-      permissionsScore = 2;
-      permissionsNotes.push('Wildcard tool permissions requested');
+      permissionsScore = 4;
+      permissionsNotes.push('Wildcard tool permissions requested (*)');
       findings.push({
         id: 'PERM-001',
         title: 'Wildcard Allowed-Tools Permission',
@@ -179,39 +287,70 @@ export function scanArtifact(input: ScanInput): TrustReport {
         category: 'permissions',
         message: 'Artifact requests unrestricted wildcard tool access instead of minimal required tools.',
         messageAr: 'يطلب المورد صلاحيات مفتوحة لجميع الأدوات بدلاً من الاكتفاء بالأدوات اللازمة.',
-        penalty: 8,
+        penalty: 10,
       });
     } else {
-      permissionsScore = 10;
+      permissionsScore = 25;
       permissionsNotes.push(`Scoped allowed-tools (${fmTools.join(', ')})`);
     }
   } else if (kind === 'mcp') {
-    const hasExecRisk = findings.some((f) => f.category === 'command-exec' || f.category === 'exfiltration');
-    permissionsScore = hasExecRisk ? 3 : 8;
-    permissionsNotes.push(hasExecRisk ? 'Elevated execution risk detected' : 'Standard MCP tool boundary');
+    const hasExecRisk =
+      capabilities.shellExec ||
+      findings.some((f) => f.category === 'command-exec' || f.category === 'exfiltration' || f.id === 'MCP-003');
+    permissionsScore = hasExecRisk ? 8 : 20;
+    permissionsNotes.push(
+      hasExecRisk
+        ? 'Elevated execution/shell boundary — requires sandbox isolation'
+        : 'Standard MCP manifest boundary (runtime source audit recommended)'
+    );
   } else {
-    permissionsNotes.push('Standard workspace permission inheritance');
+    permissionsNotes.push('Standard workspace permission inheritance (no explicit allowed-tools scope)');
   }
 
-  const pillars: PillarBreakdown = {
-    provenance: { score: provenanceScore, max: 30, notes: provenanceNotes },
-    integrity: { score: integrityScore, max: 25, notes: integrityNotes },
-    security: { score: securityScore, max: 35, notes: securityNotes },
-    permissions: { score: permissionsScore, max: 10, notes: permissionsNotes },
-  };
+  // --- Technical Pillar 3: Multi-Engine Security Analysis (max 50) ---
+  let totalPenalty = 0;
+  for (const f of findings) {
+    totalPenalty += f.penalty;
+  }
+  const securityPillarScore = Math.max(0, 50 - totalPenalty);
+  const securityNotes: string[] =
+    totalPenalty === 0
+      ? ['Zero findings across Static, AST, Taint Dataflow & Obfuscation analyzers']
+      : [`${findings.filter((f) => f.penalty > 0).length} finding(s) deducted ${totalPenalty} pts across security engines`];
 
-  let score = provenanceScore + integrityScore + securityScore + permissionsScore;
+  if (verificationLevel === 'manifest-scanned') {
+    securityNotes.push('Manifest-only scan: score capped at 75/100 until runtime source code is audited');
+  }
 
-  // Hard cap on critical findings so poisoned artifacts NEVER pass as safe
+  // Pure technical security score (ZERO org/stars boost!)
+  let securityScore = securityPillarScore + integrityScore + permissionsScore;
+
+  // Hard cap on critical findings so poisoned artifacts NEVER pass as safe (even from verified orgs!)
   const hasCritical = findings.some((f) => f.severity === 'critical');
   if (hasCritical) {
-    score = Math.min(score, 44);
+    securityScore = Math.min(securityScore, 25);
+  } else if (verificationLevel === 'manifest-scanned') {
+    // Manifest scan alone cannot earn Grade A or B
+    securityScore = Math.min(securityScore, 75);
   }
-  score = Math.max(0, Math.min(100, Math.round(score)));
+  securityScore = Math.max(0, Math.min(100, Math.round(securityScore)));
 
-  const grade = gradeFromScore(score);
-  const stars = starsFromScore(score);
-  const quarantined = hasCritical || score < 45;
+  const pillars: PillarBreakdown = {
+    security: { score: securityPillarScore, max: 50, notes: securityNotes },
+    integrity: { score: integrityScore, max: 25, notes: integrityNotes },
+    permissions: { score: permissionsScore, max: 25, notes: permissionsNotes },
+    provenance: { score: reputationScore, max: 100, notes: provenanceNotes },
+  };
+
+  const score = securityScore;
+  const grade = gradeFromScore(securityScore);
+  const stars = starsFromScore(securityScore);
+  const quarantined = hasCritical || securityScore < 45;
+
+  const isSourceAudited =
+    verificationLevel === 'source-scanned' ||
+    verificationLevel === 'runtime-tested' ||
+    verificationLevel === 'independently-audited';
 
   const summary = {
     critical: findings.filter((f) => f.severity === 'critical').length,
@@ -223,13 +362,18 @@ export function scanArtifact(input: ScanInput): TrustReport {
 
   return {
     score,
+    securityScore,
+    reputationScore,
+    verificationLevel,
     grade,
     stars,
-    verified: isVerifiedOrg && !quarantined && score >= 85,
+    verified: isVerifiedOrg && isSourceAudited && !quarantined && securityScore >= 85,
     quarantined,
     kind,
     sha256,
     pillars,
+    capabilities,
+    analyzersRun,
     findings,
     parsed,
     scannedAt: new Date().toISOString(),
@@ -244,8 +388,8 @@ export function renderTrustBadgeSvg(
   quarantined = false
 ): string {
   const safeScore = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
-  const safeStars = Math.max(1, Math.min(5, Number(stars) || 1)).toFixed(1);
-  const safeGrade: TrustGrade = ['A', 'B', 'C', 'D', 'F'].includes(grade) ? grade : 'F';
+  const safeStars = Math.max(0, Math.min(5, Number(stars) || 0)).toFixed(1);
+  const safeGrade: TrustGrade = ['A', 'B', 'C', 'D', 'F', 'U'].includes(grade) ? grade : 'F';
 
   const colorMap: Record<TrustGrade, string> = {
     A: '#10b981',
@@ -253,15 +397,18 @@ export function renderTrustBadgeSvg(
     C: '#f59e0b',
     D: '#f97316',
     F: '#dc2626',
+    U: '#475569',
   };
   const color = quarantined ? '#dc2626' : colorMap[safeGrade];
   const label = 'SkillTrust';
   const value = quarantined
     ? `QUARANTINED · ${safeGrade} · ${safeScore}/100`
-    : `${safeGrade} · ${safeScore}/100 · ★${safeStars}`;
+    : safeGrade === 'U'
+      ? 'UNAUDITED · METADATA ONLY'
+      : `${safeGrade} · ${safeScore}/100 · ★${safeStars}`;
 
   const leftW = 72;
-  const rightW = quarantined ? 168 : 128;
+  const rightW = quarantined || safeGrade === 'U' ? 172 : 128;
   const totalW = leftW + rightW;
 
   const aria = escapeXml(`${label}: ${value}`);
