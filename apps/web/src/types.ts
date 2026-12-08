@@ -75,6 +75,7 @@ export interface RegistryItem {
 export interface RegistryDetail extends RegistryItem {
   path?: string;
   rawUrl?: string;
+  filesScanned?: string[];
   fetchMode?: string;
   compatibleAgents: string[];
   trust: RegistryItem['trust'] & {

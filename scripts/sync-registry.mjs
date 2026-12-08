@@ -27,6 +27,7 @@
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -37,6 +38,8 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(ROOT, 'data');
+const SCAN_CACHE_FILE = path.join(DATA_DIR, 'scan-cache.json');
 const PUBLIC_DIR = path.join(ROOT, 'apps', 'web', 'public');
 const WELL_KNOWN_DIR = path.join(PUBLIC_DIR, '.well-known');
 const API_DIR = path.join(PUBLIC_DIR, 'api', 'v1');
@@ -718,8 +721,168 @@ async function fetchAntigravitySkillsIndex() {
 }
 
 /**
- * 2b. Live-fetch real upstream SKILL.md files in bounded concurrent batches
- * so top skills genuinely qualify as `source-scanned` (not metadata-only!).
+ * 2b. Tarball Bulk Source Scanner (1 HTTP request = thousands of real upstream SKILL.md / .cursorrules files!)
+ * Eliminates GitHub per-file rate limits while genuinely auditing actual source files with all 5 engines.
+ */
+async function downloadAndExtractTarball(tarUrl, timeoutMs = 45000) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'skilltrust-tar-'));
+  const tarFile = path.join(tmpDir, 'repo.tar.gz');
+  const extractDir = path.join(tmpDir, 'extracted');
+  fs.mkdirSync(extractDir, { recursive: true });
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(tarUrl, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'SkillTrust-Global-Indexer/2.1' },
+    });
+    if (!res.ok) {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+      return null;
+    }
+    const buf = Buffer.from(await res.arrayBuffer());
+    fs.writeFileSync(tarFile, buf);
+    execFileSync('tar', ['-xzf', tarFile, '-C', extractDir], { stdio: 'ignore' });
+    const roots = fs.readdirSync(extractDir).filter((d) => fs.statSync(path.join(extractDir, d)).isDirectory());
+    if (roots.length === 0) {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+      return null;
+    }
+    return { tmpDir, rootDir: path.join(extractDir, roots[0]) };
+  } catch {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function walkFiles(dir, predicate, out = [], maxFiles = 5000) {
+  if (out.length >= maxFiles || !fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (out.length >= maxFiles) break;
+    if (entry.name.startsWith('.git') || entry.name === 'node_modules') continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkFiles(full, predicate, out, maxFiles);
+    } else if (predicate(entry.name, full)) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+/**
+ * Enrich ALL sickn33/antigravity-awesome-skills items directly from 1 tarball download (3,300+ real SKILL.md files!)
+ */
+async function enrichAntigravityViaTarball(antigravityItems) {
+  if (antigravityItems.length === 0) return { attempted: 0, fetched: 0, mode: 'skipped' };
+  const extracted = await downloadAndExtractTarball(
+    'https://codeload.github.com/sickn33/antigravity-awesome-skills/tar.gz/refs/heads/main',
+    60000
+  );
+  if (!extracted) {
+    // Fallback to direct HTTP batch if tarball download fails
+    const fallback = await enrichRealSkillSources(antigravityItems, 80, 12);
+    return { attempted: fallback.attempted, fetched: fallback.fetched, mode: 'http-fallback' };
+  }
+  let fetched = 0;
+  try {
+    for (const item of antigravityItems) {
+      if (!item.path) continue;
+      const diskPath = path.join(extracted.rootDir, item.path);
+      if (fs.existsSync(diskPath)) {
+        const text = fs.readFileSync(diskPath, 'utf8');
+        if (text.trim().length >= 30) {
+          item.content = text;
+          item.auditDepth = 'deep-source';
+          item.verificationLevel = 'source-scanned';
+          item.fetchMode = 'tarball-source';
+          fetched++;
+        }
+      }
+    }
+  } finally {
+    fs.rmSync(extracted.tmpDir, { recursive: true, force: true });
+  }
+  return { attempted: antigravityItems.length, fetched, mode: 'tarball' };
+}
+
+/**
+ * Scan multi-skill repositories directly from 1 tarball (anthropics/skills, ComposioHQ/awesome-claude-skills, PatrickJS/awesome-cursorrules)
+ */
+async function fetchTarballSkillRepo({ owner, repo, branch, fileRegex, tag, license = 'MIT', defaultCategory = 'Developer Tools' }) {
+  const extracted = await downloadAndExtractTarball(
+    `https://codeload.github.com/${owner}/${repo}/tar.gz/refs/heads/${branch}`,
+    45000
+  );
+  if (!extracted) return [];
+  const results = [];
+  try {
+    const files = walkFiles(extracted.rootDir, (name) => fileRegex.test(name), [], 1500);
+    for (const fullPath of files) {
+      const rel = path.relative(extracted.rootDir, fullPath).replace(/\\/g, '/');
+      if (/^readme\.md$/i.test(rel)) continue;
+      const text = fs.readFileSync(fullPath, 'utf8');
+      if (text.trim().length < 40) continue;
+
+      const parentDir = path.dirname(rel);
+      const baseSlug =
+        parentDir && parentDir !== '.'
+          ? slugify(parentDir.split('/').slice(-2).join('-'))
+          : slugify(path.basename(rel, path.extname(rel)));
+      if (!baseSlug || baseSlug.length < 2) continue;
+
+      const id = `skill-${slugify(`${owner}-${baseSlug}`)}`;
+      const titleMatch = text.match(/^name:\s*(.+)$/m) || text.match(/^#\s+(.+)$/m);
+      const title = cleanText(titleMatch ? titleMatch[1] : baseSlug.replace(/-/g, ' ')).slice(0, 90);
+      const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${rel}`;
+      const repoUrl = `https://github.com/${owner}/${repo}/blob/${branch}/${rel}`;
+      const category = normalizeCategory(`${parentDir} ${title}`);
+
+      results.push({
+        id,
+        title: title || baseSlug,
+        kind: 'skill',
+        category: category === 'General' ? defaultCategory : category,
+        region: /arab|mena|saudi|iraq|egypt|uae|rtl|salla|zid|zatca|hijri/i.test(`${title} ${text.slice(0, 400)}`)
+          ? 'mena'
+          : 'global',
+        tags: ['skill', tag, slugify(category)].filter(Boolean).slice(0, 4),
+        owner,
+        repo: `${repo}/${baseSlug}`,
+        repoUrl,
+        rawUrl,
+        path: rel,
+        license,
+        stars: 0,
+        auditDepth: 'deep-source',
+        verificationLevel: 'source-scanned',
+        compatibleAgents: ['Antigravity (agy)', 'Claude Code', 'Cursor', 'Codex CLI'],
+        fetchMode: `tarball-${tag}`,
+        content: text,
+        allowSubpathRepo: true,
+      });
+    }
+  } finally {
+    fs.rmSync(extracted.tmpDir, { recursive: true, force: true });
+  }
+  return results;
+}
+
+function loadPersistentScanCache() {
+  if (!fs.existsSync(SCAN_CACHE_FILE)) return {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(SCAN_CACHE_FILE, 'utf8'));
+    return parsed && typeof parsed.entries === 'object' ? parsed.entries : {};
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Fallback direct HTTP enrichment when tarball download isn't available
  */
 async function enrichRealSkillSources(items, maxFetch = 80, concurrency = 12) {
   const candidates = items.filter((i) => i.rawUrl && i.verificationLevel === 'metadata-only').slice(0, maxFetch);
@@ -947,16 +1110,75 @@ async function main() {
   let awesomePluginsCount = 0;
   let activeFeeds = 0;
 
-  if (process.env.SKILLTRUST_OFFLINE !== '1') {
-    const [officialMcps, antigravitySkills, ...feedResults] = await Promise.all([
-      fetchOfficialMcpRegistry(140),
-      fetchAntigravitySkillsIndex(),
-      ...AWESOME_FEEDS.map((f) => fetchAwesomeMarkdown(f.url, f.kind, f.tag)),
-    ]);
+  const persistentCache = loadPersistentScanCache();
+  let cacheUpgradesApplied = 0;
+  let unreachableReposCount = 0;
 
-    // Real upstream SKILL.md retrieval for top Antigravity skills (real source-scanned audit!)
-    const enrichStats = await enrichRealSkillSources(antigravitySkills, 80, 12);
-    liveSkillSourceEnriched = enrichStats.fetched;
+  if (process.env.SKILLTRUST_OFFLINE !== '1') {
+    const [officialMcps, antigravitySkills, anthropicTarSkills, composioTarSkills, cursorTarSkills, ...feedResults] =
+      await Promise.all([
+        fetchOfficialMcpRegistry(140),
+        fetchAntigravitySkillsIndex(),
+        fetchTarballSkillRepo({
+          owner: 'anthropics',
+          repo: 'skills',
+          branch: 'main',
+          fileRegex: /^SKILL\.md$/i,
+          tag: 'anthropics-official',
+          license: 'Apache-2.0',
+        }),
+        fetchTarballSkillRepo({
+          owner: 'ComposioHQ',
+          repo: 'awesome-claude-skills',
+          branch: 'master',
+          fileRegex: /^SKILL\.md$/i,
+          tag: 'composio-tarball',
+          license: 'MIT',
+        }),
+        fetchTarballSkillRepo({
+          owner: 'PatrickJS',
+          repo: 'awesome-cursorrules',
+          branch: 'main',
+          fileRegex: /(\.cursorrules|\.mdc)$/i,
+          tag: 'cursorrules-tarball',
+          license: 'MIT',
+        }),
+        ...AWESOME_FEEDS.map((f) => fetchAwesomeMarkdown(f.url, f.kind, f.tag)),
+      ]);
+
+    // Real upstream SKILL.md bulk scan for ALL 3,300+ Antigravity skills via 1 tarball download!
+    const enrichStats = await enrichAntigravityViaTarball(antigravitySkills);
+    liveSkillSourceEnriched =
+      enrichStats.fetched + anthropicTarSkills.length + composioTarSkills.length + cursorTarSkills.length;
+
+    const tarballRepos = [
+      { name: 'anthropics/skills (Tarball Source Scan)', items: anthropicTarSkills },
+      { name: 'ComposioHQ/awesome-claude-skills (Tarball Source Scan)', items: composioTarSkills },
+      { name: 'PatrickJS/awesome-cursorrules (Tarball Source Scan)', items: cursorTarSkills },
+    ];
+    for (const tr of tarballRepos) {
+      if (tr.items.length > 0) activeFeeds++;
+      let added = 0;
+      for (const item of tr.items) {
+        if (!byId.has(item.id)) {
+          byId.set(item.id, item);
+          added++;
+          awesomeSkillsCount++;
+        } else {
+          duplicatesSkipped++;
+        }
+      }
+      sourceAuditLog.push({
+        name: tr.name,
+        kind: 'skill',
+        status: tr.items.length > 0 ? 'ok' : 'unavailable',
+        rawFetched: tr.items.length,
+        uniqueAdded: added,
+        liveSourceFetched: added,
+        verificationTier: 'source-scanned',
+        lastSyncedAt: new Date().toISOString(),
+      });
+    }
 
     if (officialMcps.length > 0) activeFeeds++;
     if (antigravitySkills.length > 0) activeFeeds++;
@@ -1043,6 +1265,11 @@ async function main() {
   const shards = new Map();
 
   for (const raw of byId.values()) {
+    const cached = persistentCache[raw.id];
+    if (cached && cached.status === 'unreachable') {
+      unreachableReposCount++;
+    }
+
     const verificationLevel =
       raw.verificationLevel ||
       (raw.auditDepth === 'metadata-index'
@@ -1051,24 +1278,48 @@ async function main() {
           ? 'manifest-scanned'
           : 'source-scanned');
 
-    const report = scanArtifact({
-      content: raw.content,
-      kind: raw.kind,
-      source: {
-        owner: raw.owner,
-        repo: raw.repo,
-        url: raw.repoUrl,
-        rawUrl: raw.rawUrl,
-        path: raw.path,
-        stars: raw.stars,
-        license: raw.license || undefined,
-        auditDepth: raw.auditDepth || 'deep-source',
-        verificationLevel,
-      },
-    });
+    // Use rolling crawler persistent cache when an item was previously metadata-only/manifest-scanned
+    // and our scheduled crawler has already retrieved & scanned its real upstream source files!
+    const useCachedSourceScan =
+      verificationLevel !== 'source-scanned' &&
+      cached &&
+      cached.status === 'source-scanned' &&
+      cached.report &&
+      typeof cached.report.sha256 === 'string';
+
+    let report;
+    let effectiveLevel = verificationLevel;
+    let effectiveRawUrl = raw.rawUrl;
+    let effectiveFetchMode = raw.fetchMode;
+    let effectiveFilesScanned = raw.path ? [raw.path] : undefined;
+
+    if (useCachedSourceScan) {
+      report = cached.report;
+      effectiveLevel = 'source-scanned';
+      effectiveRawUrl = cached.rawUrl || raw.rawUrl;
+      effectiveFetchMode = 'crawler-source-cache';
+      effectiveFilesScanned = cached.filesScanned || effectiveFilesScanned;
+      cacheUpgradesApplied++;
+    } else {
+      report = scanArtifact({
+        content: raw.content,
+        kind: raw.kind,
+        source: {
+          owner: raw.owner,
+          repo: raw.repo,
+          url: raw.repoUrl,
+          rawUrl: raw.rawUrl,
+          path: raw.path,
+          stars: raw.stars,
+          license: raw.license || undefined,
+          auditDepth: raw.auditDepth || 'deep-source',
+          verificationLevel,
+        },
+      });
+    }
 
     const isQuarantined = report.quarantined;
-    const isUnaudited = report.verificationLevel === 'metadata-only';
+    const isUnaudited = effectiveLevel === 'metadata-only';
     // P0 #2 & #5: NEVER generate an install command for Quarantined OR Metadata-Only unaudited items!
     const installCmd = isQuarantined || isUnaudited ? null : `npx skilltrust install ${raw.id}`;
 
@@ -1076,7 +1327,7 @@ async function main() {
       id: raw.id,
       title: raw.title,
       titleAr: raw.titleAr || undefined,
-      description: cleanText(report.parsed.description || raw.content.slice(0, 145)).slice(0, 140),
+      description: cleanText(report.parsed?.description || raw.content.slice(0, 145)).slice(0, 140),
       kind: raw.kind,
       category: raw.category,
       region: raw.region,
@@ -1084,11 +1335,11 @@ async function main() {
       owner: raw.owner,
       repo: raw.repo,
       repoUrl: raw.repoUrl,
-      license: raw.license || report.parsed.license || 'Unspecified',
+      license: raw.license || report.parsed?.license || 'Unspecified',
       githubStars: raw.stars || 0,
       installCmd,
-      auditDepth: raw.auditDepth || 'deep-source',
-      verificationLevel: report.verificationLevel,
+      auditDepth: effectiveLevel === 'source-scanned' ? 'deep-source' : raw.auditDepth || 'deep-source',
+      verificationLevel: effectiveLevel,
       featured: Boolean(raw.featured),
       trust: {
         score: report.score,
@@ -1106,16 +1357,19 @@ async function main() {
 
     compactItems.push(compact);
 
-    const isFullSourceStored = !isQuarantined && report.verificationLevel === 'source-scanned';
-    const previewLimit = 2500;
+    // Store inline contentFull ONLY for featured core items to keep repo/shards lean;
+    // all 3,500+ tarball/crawled source-scanned skills verify exact SHA-256 via `rawUrl` on install.
+    const isFullSourceStored = !isQuarantined && featuredIds.has(raw.id) && effectiveLevel === 'source-scanned';
+    const previewLimit = featuredIds.has(raw.id) ? 2500 : 1200;
     const isTruncated = !isFullSourceStored && raw.content.length > previewLimit;
 
     const fullDetail = {
       ...compact,
       titleAr: raw.titleAr || raw.title,
       path: raw.path,
-      rawUrl: raw.rawUrl || undefined,
-      fetchMode: raw.fetchMode,
+      rawUrl: effectiveRawUrl || undefined,
+      filesScanned: effectiveFilesScanned,
+      fetchMode: effectiveFetchMode,
       compatibleAgents: raw.compatibleAgents || ['Antigravity (agy)', 'Claude Code', 'Cursor'],
       trust: {
         ...compact.trust,
@@ -1356,6 +1610,8 @@ async function main() {
     counts: {
       uniqueArtifacts: stats.total,
       duplicatesRemoved: duplicatesSkipped,
+      crawlerCacheUpgrades: cacheUpgradesApplied,
+      unreachableReposDetected: unreachableReposCount,
       byVerificationLevel: verificationBreakdown,
       byKind: { skills: stats.skills, mcps: stats.mcps, plugins: stats.plugins },
       bySecurityStatus,

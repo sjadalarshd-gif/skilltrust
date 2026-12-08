@@ -258,6 +258,12 @@ export function SkillDetailModal({ item, lang, onClose, onRequestVerified }: Pro
                   <span className="font-mono text-cyan-300">{detail.capabilities.externalHosts.join(', ')}</span>
                 </div>
               )}
+              {detail.filesScanned && detail.filesScanned.length > 0 && (
+                <div className="text-[11px] text-slate-400" dir="ltr">
+                  <span className="font-semibold text-slate-300">Source Files Audited: </span>
+                  <span className="font-mono text-emerald-300">{detail.filesScanned.join(', ')}</span>
+                </div>
+              )}
             </div>
           )}
 

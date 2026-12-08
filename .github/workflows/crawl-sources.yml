@@ -1,0 +1,40 @@
+name: Rolling Source Audit Crawler (Every 6h)
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: 'Number of repositories to deep-scan in this run'
+        required: false
+        default: '500'
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci || npm install
+      - run: npm run build:scanner
+      - name: Crawl & deep-scan upstream MCP/plugin/skill source files
+        env:
+          CRAWL_BATCH_SIZE: ${{ github.event.inputs.batch_size || '500' }}
+          CRAWL_CONCURRENCY: '20'
+        run: node scripts/crawl-sources.mjs
+      - name: Rebuild registry with updated source-scanned cache
+        run: npm run sync
+      - name: Commit updated scan cache and transparency report
+        run: |
+          git config user.name "skilltrust-bot"
+          git config user.email "bot@skilltrust.dev"
+          git add data/scan-cache.json apps/web/public/api apps/web/public/llms.txt apps/web/public/llms-full.txt apps/web/public/sitemap.xml apps/web/public/feed.xml apps/web/public/.well-known
+          git diff --cached --quiet || git commit -m "chore(crawler): rolling upstream source security scan batch"
+          git push

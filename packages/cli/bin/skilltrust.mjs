@@ -361,12 +361,12 @@ async function cmdInstall(args, flags) {
     return;
   }
 
-  // P0 #1: NEVER install previews — require complete non-truncated `contentFull` (or explicit --fetch-source)
+  // P0 #1: NEVER install previews — require complete inline `contentFull` OR fetch exact verified source from `rawUrl`
   let content = !detail.contentTruncated && typeof detail.contentFull === 'string' ? detail.contentFull : null;
 
   if (!content) {
-    if (flags['fetch-source'] && typeof detail.rawUrl === 'string' && /^https:\/\//i.test(detail.rawUrl)) {
-      const res = await fetch(detail.rawUrl, { headers: { 'User-Agent': 'SkillTrust-CLI/2.0' } });
+    if (typeof detail.rawUrl === 'string' && /^https:\/\//i.test(detail.rawUrl)) {
+      const res = await fetch(detail.rawUrl, { headers: { 'User-Agent': 'SkillTrust-CLI/2.1' } });
       if (!res.ok) throw new Error(`HTTP ${res.status} fetching full source from ${detail.rawUrl}`);
       content = await res.text();
     } else {
@@ -374,7 +374,7 @@ async function cmdInstall(args, flags) {
         installed: false,
         blocked: true,
         missingFullSource: true,
-        reason: `Refusing to install "${id}" without complete verified source (previews are never installed). Pass --fetch-source if an upstream HTTPS rawUrl is pinned.`,
+        reason: `Refusing to install "${id}" without complete verified source (previews are never installed and no upstream HTTPS rawUrl is pinned).`,
         id,
       };
       if (flags.json) console.log(JSON.stringify(payload, null, 2));
