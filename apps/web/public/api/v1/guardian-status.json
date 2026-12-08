@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-08T10:01:11.973Z",
-  "syncedAt": "2026-12-08T15:00:28.916Z",
-  "cyclesRun": 1,
-  "gitCommit": "792d420",
+  "lastCycleAt": "2026-12-08T22:42:34.553Z",
+  "syncedAt": "2026-12-08T22:43:14.885Z",
+  "cyclesRun": 2,
+  "gitCommit": "4b220e2",
   "metrics": {
-    "totalIndexed": 27114,
-    "sourceScanned": 4713,
-    "manifestScanned": 13720,
-    "metadataOnly": 8681,
-    "quarantined": 67,
-    "discovered24x7": 73,
-    "crawlerUpgrades": 411,
-    "unreachableDetected": 84
+    "totalIndexed": 27172,
+    "sourceScanned": 5073,
+    "manifestScanned": 13525,
+    "metadataOnly": 8574,
+    "quarantined": 87,
+    "discovered24x7": 136,
+    "crawlerUpgrades": 708,
+    "unreachableDetected": 112
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-boksajang-vibebox",
-      "title": "vibebox",
+      "id": "plugin-fiorastudio-buddy",
+      "title": "buddy",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 19,
-      "auditedAt": "2026-12-08T10:01:11.973Z"
+      "lines": 54,
+      "auditedAt": "2026-12-08T22:42:33.664Z"
     },
     {
-      "id": "plugin-eloktev-hermes-artifact-relay",
-      "title": "hermes-artifact-relay",
+      "id": "plugin-ai-kaiva-bridge",
+      "title": "bridge",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 35,
+      "auditedAt": "2026-12-08T22:42:33.312Z"
+    },
+    {
+      "id": "plugin-google-elephant-goldfish-model",
+      "title": "elephant-goldfish-model",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 33,
-      "auditedAt": "2026-12-08T10:01:11.830Z"
+      "lines": 42,
+      "auditedAt": "2026-12-08T22:42:33.218Z"
     },
     {
-      "id": "plugin-kayungko-dsh-plugin-product-design",
-      "title": "dsh-plugin-product-design",
+      "id": "plugin-kunickiaj-codemem",
+      "title": "codemem",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 53,
-      "auditedAt": "2026-12-08T10:01:11.715Z"
+      "lines": 81,
+      "auditedAt": "2026-12-08T22:42:32.753Z"
     },
     {
-      "id": "plugin-edmonds-commerce-limited-claude-code-hooks-daemon",
-      "title": "claude-code-hooks-daemon",
+      "id": "plugin-kinprove-genealogy-research-recipes",
+      "title": "genealogy-research-recipes",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 49,
+      "auditedAt": "2026-12-08T22:42:32.644Z"
+    },
+    {
+      "id": "plugin-mertkayacs-ultramod",
+      "title": "ultramod",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 75,
+      "auditedAt": "2026-12-08T22:42:32.543Z"
+    },
+    {
+      "id": "plugin-grishan0v-echolot",
+      "title": "echolot",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 318,
-      "auditedAt": "2026-12-08T10:01:11.156Z"
+      "lines": 233,
+      "auditedAt": "2026-12-08T22:42:32.328Z"
     },
     {
-      "id": "plugin-zucchini-chat-shared-chrome-mcp",
-      "title": "shared-chrome-mcp",
+      "id": "plugin-seanlf-via-claude-code",
+      "title": "via-claude-code",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 29,
-      "auditedAt": "2026-12-08T10:01:10.901Z"
-    },
-    {
-      "id": "plugin-cedarloom-cedarloom",
-      "title": "cedarloom",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 12,
-      "auditedAt": "2026-12-08T10:01:10.796Z"
-    },
-    {
-      "id": "plugin-arbiterforge-codearbiter",
-      "title": "codeArbiter",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 38,
-      "auditedAt": "2026-12-08T10:01:10.615Z"
-    },
-    {
-      "id": "plugin-curie-eng-curie",
-      "title": "curie",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 83,
-      "lines": 739,
-      "auditedAt": "2026-12-08T10:01:10.501Z"
+      "lines": 30,
+      "auditedAt": "2026-12-08T22:42:32.115Z"
     }
   ]
 }

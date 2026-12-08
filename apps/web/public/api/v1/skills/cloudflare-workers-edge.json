@@ -115,5 +115,5 @@
   "contentTruncated": false,
   "contentFull": "---\nname: cloudflare-workers\ndescription: Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers.\nlicense: Apache-2.0\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: cloudflare\n  version: \"1.5.0\"\n---\n\n# Cloudflare Edge Development\nUse Web Standards APIs and configure _headers with strict CSP and X-Content-Type-Options for static Pages deployments.\n",
   "contentPreview": "---\nname: cloudflare-workers\ndescription: Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers.\nlicense: Apache-2.0\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: cloudflare\n  version: \"1.5.0\"\n---\n\n# Cloudflare Edge Development\nUse Web Standards APIs and configure _headers with strict CSP and X-Content-Type-Options for static Pages deployments.\n",
-  "scannedAt": "2026-12-08T15:00:23.363Z"
+  "scannedAt": "2026-12-08T22:43:11.552Z"
 }

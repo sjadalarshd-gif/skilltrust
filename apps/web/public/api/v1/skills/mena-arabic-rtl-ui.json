@@ -114,5 +114,5 @@
   "contentTruncated": false,
   "contentFull": "---\nname: arabic-rtl-ui\ndescription: Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation, and seamless RTL/LTR switching.\nlicense: MIT\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: skilltrust-mena\n  version: \"1.1.0\"\n---\n\n# Arabic RTL & Bilingual UI Craft\n1. Always use CSS logical properties (inline-start, inline-end, ps-*, pe-*).\n2. Wrap code blocks, CLI commands, and SHA-256 hashes in dir=\"ltr\".\n",
   "contentPreview": "---\nname: arabic-rtl-ui\ndescription: Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation, and seamless RTL/LTR switching.\nlicense: MIT\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: skilltrust-mena\n  version: \"1.1.0\"\n---\n\n# Arabic RTL & Bilingual UI Craft\n1. Always use CSS logical properties (inline-start, inline-end, ps-*, pe-*).\n2. Wrap code blocks, CLI commands, and SHA-256 hashes in dir=\"ltr\".\n",
-  "scannedAt": "2026-12-08T15:00:23.369Z"
+  "scannedAt": "2026-12-08T22:43:11.559Z"
 }
