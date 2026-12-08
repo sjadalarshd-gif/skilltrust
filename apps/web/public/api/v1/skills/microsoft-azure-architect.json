@@ -77,6 +77,9 @@
   "shard": "j",
   "path": "skills/azure-typescript/SKILL.md",
   "rawUrl": "https://raw.githubusercontent.com/microsoft/skills/main/skills/azure-typescript/SKILL.md",
+  "filesScanned": [
+    "skills/azure-typescript/SKILL.md"
+  ],
   "fetchMode": "verified-core",
   "compatibleAgents": [
     "Antigravity (agy)",
@@ -112,5 +115,5 @@
   "contentTruncated": false,
   "contentFull": "---\nname: azure-typescript\ndescription: Ground coding agents on current Azure SDK for JavaScript/TypeScript patterns, DefaultAzureCredential auth, and typed infrastructure templates.\nlicense: MIT\nallowed-tools: Read Glob Grep Edit\nmetadata:\n  author: microsoft\n  version: \"1.1.0\"\n---\n\n# Azure TypeScript Grounding\nAlways use DefaultAzureCredential instead of hardcoded connection strings. Pin SDK major versions and handle transient errors cleanly.\n",
   "contentPreview": "---\nname: azure-typescript\ndescription: Ground coding agents on current Azure SDK for JavaScript/TypeScript patterns, DefaultAzureCredential auth, and typed infrastructure templates.\nlicense: MIT\nallowed-tools: Read Glob Grep Edit\nmetadata:\n  author: microsoft\n  version: \"1.1.0\"\n---\n\n# Azure TypeScript Grounding\nAlways use DefaultAzureCredential instead of hardcoded connection strings. Pin SDK major versions and handle transient errors cleanly.\n",
-  "scannedAt": "2026-12-08T07:09:40.759Z"
+  "scannedAt": "2026-12-08T09:19:51.658Z"
 }

@@ -77,6 +77,9 @@
   "shard": "a",
   "path": "skills/workers/SKILL.md",
   "rawUrl": "https://raw.githubusercontent.com/cloudflare/skills/main/skills/workers/SKILL.md",
+  "filesScanned": [
+    "skills/workers/SKILL.md"
+  ],
   "fetchMode": "verified-core",
   "compatibleAgents": [
     "Antigravity (agy)",
@@ -112,5 +115,5 @@
   "contentTruncated": false,
   "contentFull": "---\nname: cloudflare-workers\ndescription: Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers.\nlicense: Apache-2.0\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: cloudflare\n  version: \"1.5.0\"\n---\n\n# Cloudflare Edge Development\nUse Web Standards APIs and configure _headers with strict CSP and X-Content-Type-Options for static Pages deployments.\n",
   "contentPreview": "---\nname: cloudflare-workers\ndescription: Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers.\nlicense: Apache-2.0\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: cloudflare\n  version: \"1.5.0\"\n---\n\n# Cloudflare Edge Development\nUse Web Standards APIs and configure _headers with strict CSP and X-Content-Type-Options for static Pages deployments.\n",
-  "scannedAt": "2026-12-08T07:09:40.764Z"
+  "scannedAt": "2026-12-08T09:19:51.659Z"
 }

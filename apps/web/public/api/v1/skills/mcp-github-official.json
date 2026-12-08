@@ -76,6 +76,9 @@
   "shard": "9",
   "path": "mcp.json",
   "rawUrl": "https://raw.githubusercontent.com/github/github-mcp-server/main/package.json",
+  "filesScanned": [
+    "mcp.json"
+  ],
   "fetchMode": "verified-core",
   "compatibleAgents": [
     "Antigravity (agy)",
@@ -106,5 +109,5 @@
   "contentTruncated": false,
   "contentFull": "{\n  \"name\": \"github-mcp-server\",\n  \"description\": \"Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
   "contentPreview": "{\n  \"name\": \"github-mcp-server\",\n  \"description\": \"Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
-  "scannedAt": "2026-12-08T07:09:40.769Z"
+  "scannedAt": "2026-12-08T09:19:51.660Z"
 }

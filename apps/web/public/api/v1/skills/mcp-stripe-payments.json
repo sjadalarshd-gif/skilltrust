@@ -75,6 +75,9 @@
   },
   "shard": "t",
   "path": "mcp.json",
+  "filesScanned": [
+    "mcp.json"
+  ],
   "fetchMode": "verified-core",
   "compatibleAgents": [
     "Antigravity (agy)",
@@ -104,5 +107,5 @@
   "contentTruncated": false,
   "contentFull": "{\n  \"name\": \"stripe-agent-toolkit\",\n  \"description\": \"Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
   "contentPreview": "{\n  \"name\": \"stripe-agent-toolkit\",\n  \"description\": \"Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
-  "scannedAt": "2026-12-08T07:09:40.788Z"
+  "scannedAt": "2026-12-08T09:19:51.662Z"
 }
