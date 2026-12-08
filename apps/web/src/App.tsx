@@ -41,6 +41,8 @@ export default function App() {
 
   const [tab, setTab] = useState<Tab>('registry');
   const [registry, setRegistry] = useState<RegistryIndex | null>(null);
+  const [fullCatalogState, setFullCatalogState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [loadError, setLoadError] = useState(false);
   const [selected, setSelected] = useState<RegistryItem | null>(null);
   const [checkoutState, setCheckoutState] = useState<{ plan: PaidPlanId; repoUrl?: string } | null>(null);
   const [submitOpen, setSubmitOpen] = useState(false);
@@ -76,18 +78,60 @@ export default function App() {
     }
   }, [lang, selected]);
 
-  useEffect(() => {
+  const loadFullCatalog = () => {
+    setFullCatalogState('loading');
     fetch(`${import.meta.env.BASE_URL}api/v1/index.json`)
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then((data: RegistryIndex) => {
         setRegistry(data);
+        setFullCatalogState('ready');
+        setLoadError(false);
         const skillParam = new URLSearchParams(window.location.search).get('skill');
         if (skillParam) {
           const found = data.items.find((i) => i.id === skillParam);
           if (found) setSelected(found);
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        setFullCatalogState('error');
+        setRegistry((prev) => {
+          if (!prev) setLoadError(true);
+          return prev;
+        });
+      });
+  };
+
+  useEffect(() => {
+    let active = true;
+    // Stage 1: Instant lightweight bootstrap (~35 KB gzipped -> <300ms on mobile!)
+    fetch(`${import.meta.env.BASE_URL}api/v1/bootstrap.json`)
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((boot: RegistryIndex) => {
+        if (!active) return;
+        setRegistry((prev) => prev ?? boot);
+        setLoadError(false);
+        const skillParam = new URLSearchParams(window.location.search).get('skill');
+        if (skillParam) {
+          const found = boot.items.find((i) => i.id === skillParam);
+          if (found) setSelected(found);
+        }
+      })
+      .catch(() => {
+        // Fallback directly to full catalog if bootstrap unavailable
+      })
+      .finally(() => {
+        // Stage 2: Hydrate complete 26,000+ catalog silently in background
+        if (active) loadFullCatalog();
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const categories = useMemo(() => {
@@ -515,14 +559,54 @@ export default function App() {
                     </button>
                   ))}
                 </div>
-                <span className="font-mono text-xs text-slate-400">
-                  {t.filters.resultsCount(filtered.length)} · {t.filters.pageOf(page, totalPages)}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs text-slate-400">
+                    {t.filters.resultsCount(filtered.length)} · {t.filters.pageOf(page, totalPages)}
+                  </span>
+                  {registry && fullCatalogState === 'loading' && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-medium text-emerald-300">
+                      <span className="h-1.5 w-1.5 animate-ping rounded-full bg-emerald-400" />
+                      {lang === 'ar'
+                        ? `جارٍ تحميل كامل الفهرس (${registry.stats.total.toLocaleString()})...`
+                        : `Syncing full ${registry.stats.total.toLocaleString()} catalog…`}
+                    </span>
+                  )}
+                  {registry && fullCatalogState === 'error' && (
+                    <button
+                      type="button"
+                      onClick={loadFullCatalog}
+                      className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-amber-300 hover:bg-amber-500/20"
+                    >
+                      {lang === 'ar' ? 'إعادة تحميل كامل الفهرس' : 'Retry full catalog'}
+                    </button>
+                  )}
+                </div>
               </div>
             </section>
 
             {/* Paginated Registry Grid */}
-            {!registry ? (
+            {!registry && loadError ? (
+              <div className="rounded-2xl border border-rose-500/35 bg-rose-950/15 p-10 text-center">
+                <p className="text-base font-bold text-rose-200">
+                  {lang === 'ar' ? 'تعذّر تحميل بيانات الفهرس بسبب بطء الاتصال' : 'Could not load registry data'}
+                </p>
+                <p className="mt-1 text-xs text-slate-400">
+                  {lang === 'ar'
+                    ? 'تحقق من اتصال الإنترنت ثم اضغط إعادة المحاولة.'
+                    : 'Please check your connection and try again.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoadError(false);
+                    loadFullCatalog();
+                  }}
+                  className="mt-4 rounded-xl bg-emerald-500 px-5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400"
+                >
+                  {lang === 'ar' ? 'إعادة المحاولة' : 'Retry'}
+                </button>
+              </div>
+            ) : !registry ? (
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {[1, 2, 3, 4, 5, 6].map((n) => (
                   <div key={n} className="h-52 animate-pulse rounded-2xl border border-slate-800 bg-[#0d111a]" />

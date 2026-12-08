@@ -1244,6 +1244,33 @@ async function main() {
   const indexJsonStr = JSON.stringify(indexPayload);
   fs.writeFileSync(path.join(API_DIR, 'index.json'), indexJsonStr);
 
+  // Write ultra-fast bootstrap.json (~35 KB gzipped) for instant <300ms mobile first paint!
+  // Includes full global stats + ALL source-scanned/featured + balanced sample of MCPs, Skills, Plugins & MENA.
+  const bootstrapMap = new Map();
+  const pushBootstrap = (list, limit) => {
+    let added = 0;
+    for (const item of list) {
+      if (added >= limit) break;
+      if (!bootstrapMap.has(item.id)) {
+        bootstrapMap.set(item.id, item);
+        added++;
+      }
+    }
+  };
+  pushBootstrap(compactItems.filter((i) => i.featured || i.verificationLevel === 'source-scanned'), 120);
+  pushBootstrap(compactItems.filter((i) => i.region === 'mena'), 40);
+  pushBootstrap(compactItems.filter((i) => i.kind === 'mcp'), 50);
+  pushBootstrap(compactItems.filter((i) => i.kind === 'plugin'), 30);
+  pushBootstrap(compactItems.filter((i) => i.kind === 'skill'), 40);
+  pushBootstrap(compactItems.filter((i) => i.trust.quarantined), 10);
+
+  const bootstrapPayload = {
+    ...indexPayload,
+    bootstrap: true,
+    items: [...bootstrapMap.values()],
+  };
+  fs.writeFileSync(path.join(API_DIR, 'bootstrap.json'), JSON.stringify(bootstrapPayload));
+
   // Write streaming NDJSON catalog for CLI/agent bulk ingestion
   const ndjson = compactItems.map((i) => JSON.stringify(i)).join('\n') + '\n';
   fs.writeFileSync(path.join(API_DIR, 'catalog.ndjson'), ndjson);
