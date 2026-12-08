@@ -109,5 +109,5 @@
   "contentTruncated": false,
   "contentFull": "{\n  \"name\": \"github-mcp-server\",\n  \"description\": \"Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
   "contentPreview": "{\n  \"name\": \"github-mcp-server\",\n  \"description\": \"Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
-  "scannedAt": "2026-12-08T09:19:51.660Z"
+  "scannedAt": "2026-12-08T10:01:46.021Z"
 }

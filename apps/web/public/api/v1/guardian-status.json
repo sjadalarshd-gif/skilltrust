@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "3.0.0",
+  "engineVersion": "3.0.0",
+  "status": "online",
+  "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
+  "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
+  "lastCycleAt": "2026-12-08T10:01:11.973Z",
+  "syncedAt": "2026-12-08T10:01:49.383Z",
+  "cyclesRun": 1,
+  "gitCommit": "b39777e",
+  "metrics": {
+    "totalIndexed": 27113,
+    "sourceScanned": 4713,
+    "manifestScanned": 13720,
+    "metadataOnly": 8680,
+    "quarantined": 67,
+    "discovered24x7": 73,
+    "crawlerUpgrades": 411,
+    "unreachableDetected": 84
+  },
+  "recentDiscoveries": [
+    {
+      "id": "plugin-boksajang-vibebox",
+      "title": "vibebox",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 19,
+      "auditedAt": "2026-12-08T10:01:11.973Z"
+    },
+    {
+      "id": "plugin-eloktev-hermes-artifact-relay",
+      "title": "hermes-artifact-relay",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 33,
+      "auditedAt": "2026-12-08T10:01:11.830Z"
+    },
+    {
+      "id": "plugin-kayungko-dsh-plugin-product-design",
+      "title": "dsh-plugin-product-design",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 53,
+      "auditedAt": "2026-12-08T10:01:11.715Z"
+    },
+    {
+      "id": "plugin-edmonds-commerce-limited-claude-code-hooks-daemon",
+      "title": "claude-code-hooks-daemon",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 318,
+      "auditedAt": "2026-12-08T10:01:11.156Z"
+    },
+    {
+      "id": "plugin-zucchini-chat-shared-chrome-mcp",
+      "title": "shared-chrome-mcp",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 29,
+      "auditedAt": "2026-12-08T10:01:10.901Z"
+    },
+    {
+      "id": "plugin-cedarloom-cedarloom",
+      "title": "cedarloom",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 12,
+      "auditedAt": "2026-12-08T10:01:10.796Z"
+    },
+    {
+      "id": "plugin-arbiterforge-codearbiter",
+      "title": "codeArbiter",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 38,
+      "auditedAt": "2026-12-08T10:01:10.615Z"
+    },
+    {
+      "id": "plugin-curie-eng-curie",
+      "title": "curie",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 739,
+      "auditedAt": "2026-12-08T10:01:10.501Z"
+    }
+  ]
+}
