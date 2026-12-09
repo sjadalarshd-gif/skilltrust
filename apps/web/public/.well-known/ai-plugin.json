@@ -2,8 +2,8 @@
   "schema_version": "v1",
   "name_for_human": "SkillTrust Security Registry",
   "name_for_model": "skilltrust",
-  "description_for_human": "Search and verify security trust scores across 27,221 AI agent skills, MCP servers, and plugins.",
-  "description_for_model": "Read-only global security registry indexing 27,221 audited SKILL.md skills, MCP servers, and plugins with zero-LLM trust scores (0-100, Grade A-F) and SHA-256 digests.",
+  "description_for_human": "Search and verify security trust scores across 27,282 AI agent skills, MCP servers, and plugins.",
+  "description_for_model": "Read-only global security registry indexing 27,282 audited SKILL.md skills, MCP servers, and plugins with zero-LLM trust scores (0-100, Grade A-F) and SHA-256 digests.",
   "auth": {
     "type": "none"
   },
