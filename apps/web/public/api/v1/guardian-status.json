@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-09T08:11:08.593Z",
-  "syncedAt": "2026-12-09T17:29:45.059Z",
-  "cyclesRun": 3,
-  "gitCommit": "bc1f958",
+  "lastCycleAt": "2026-12-09T23:45:52.597Z",
+  "syncedAt": "2026-12-09T23:46:47.633Z",
+  "cyclesRun": 4,
+  "gitCommit": "f8296cb",
   "metrics": {
-    "totalIndexed": 27282,
-    "sourceScanned": 6046,
-    "manifestScanned": 13024,
-    "metadataOnly": 8212,
-    "quarantined": 145,
-    "discovered24x7": 186,
-    "crawlerUpgrades": 1574,
-    "unreachableDetected": 276
+    "totalIndexed": 27329,
+    "sourceScanned": 6310,
+    "manifestScanned": 12872,
+    "metadataOnly": 8147,
+    "quarantined": 151,
+    "discovered24x7": 237,
+    "crawlerUpgrades": 1787,
+    "unreachableDetected": 303
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-rune-kit-rune",
-      "title": "rune",
+      "id": "plugin-harnessprotocol-harness-kit",
+      "title": "harness-kit",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 83,
-      "auditedAt": "2026-12-09T08:11:07.628Z"
+      "lines": 55,
+      "auditedAt": "2026-12-09T23:45:51.824Z"
     },
     {
-      "id": "plugin-grotyx-academic-writing-c-claudecode",
-      "title": "Academic_writing_c_claudecode",
+      "id": "plugin-eduair94-cambio-uruguay",
+      "title": "cambio-uruguay",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 92,
-      "auditedAt": "2026-12-09T08:11:06.850Z"
+      "lines": 1034,
+      "auditedAt": "2026-12-09T23:45:51.382Z"
     },
     {
-      "id": "plugin-mcpgate-de-maisecrets",
-      "title": "maisecrets",
+      "id": "plugin-nmayp-carpool",
+      "title": "carpool",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 65,
-      "auditedAt": "2026-12-09T08:11:06.716Z"
+      "lines": 44,
+      "auditedAt": "2026-12-09T23:45:51.228Z"
     },
     {
-      "id": "plugin-nomadop-session-watcher",
-      "title": "session-watcher",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 88,
-      "lines": 77,
-      "auditedAt": "2026-12-09T08:11:06.030Z"
-    },
-    {
-      "id": "plugin-stuinfla-ruvnet-brain",
-      "title": "ruvnet-brain",
+      "id": "plugin-losandes-pi-crust",
+      "title": "pi-crust",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 209,
-      "auditedAt": "2026-12-09T08:11:05.645Z"
+      "lines": 29,
+      "auditedAt": "2026-12-09T23:45:50.790Z"
     },
     {
-      "id": "plugin-sysevol-ai-codenib",
-      "title": "CodeNib",
+      "id": "plugin-artjack-verdict",
+      "title": "verdict",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 301,
-      "auditedAt": "2026-12-09T08:11:05.339Z"
+      "lines": 150,
+      "auditedAt": "2026-12-09T23:45:50.259Z"
     },
     {
-      "id": "plugin-watertian-cc-hud",
-      "title": "cc-hud",
+      "id": "plugin-vishalhabib99-mcp-doctor",
+      "title": "mcp-doctor",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 263,
-      "auditedAt": "2026-12-09T08:11:05.249Z"
+      "lines": 45,
+      "auditedAt": "2026-12-09T23:45:50.248Z"
     },
     {
-      "id": "plugin-sebasgc0399-odd-workspace-template",
-      "title": "odd-workspace-template",
+      "id": "plugin-gtapps-hermitd",
+      "title": "hermitd",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 11,
-      "auditedAt": "2026-12-09T08:11:05.141Z"
+      "lines": 16,
+      "auditedAt": "2026-12-09T23:45:49.745Z"
+    },
+    {
+      "id": "plugin-jrnxf-kb",
+      "title": "kb",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 16,
+      "auditedAt": "2026-12-09T23:45:49.383Z"
     }
   ]
 }
