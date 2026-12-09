@@ -113,5 +113,5 @@
   "contentTruncated": false,
   "contentFull": "---\nname: zatca-pdpl-guard\ndescription: Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing before external API calls.\nlicense: Apache-2.0\nallowed-tools: Read Glob Grep\nmetadata:\n  author: skilltrust-mena\n  version: \"1.0.0\"\n---\n\n# ZATCA & PDPL Compliance Review\nVerify TLV QR encoding fields and redact personal identifiers before sending prompts to third-party LLM endpoints.\n",
   "contentPreview": "---\nname: zatca-pdpl-guard\ndescription: Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing before external API calls.\nlicense: Apache-2.0\nallowed-tools: Read Glob Grep\nmetadata:\n  author: skilltrust-mena\n  version: \"1.0.0\"\n---\n\n# ZATCA & PDPL Compliance Review\nVerify TLV QR encoding fields and redact personal identifiers before sending prompts to third-party LLM endpoints.\n",
-  "scannedAt": "2026-12-08T22:55:14.466Z"
+  "scannedAt": "2026-12-09T08:11:44.667Z"
 }

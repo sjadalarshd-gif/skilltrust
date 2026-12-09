@@ -3,7 +3,7 @@
   "info": {
     "title": "SkillTrust Global AI Agent Skills, MCP & Plugins Security Registry API",
     "version": "1.1.0",
-    "description": "Zero-auth, CORS-enabled static registry indexing 27,172 audited AI agent skills (SKILL.md), MCP servers, and plugins with deterministic zero-LLM security scoring and SHA-256 pinning.",
+    "description": "Zero-auth, CORS-enabled static registry indexing 27,221 audited AI agent skills (SKILL.md), MCP servers, and plugins with deterministic zero-LLM security scoring and SHA-256 pinning.",
     "contact": {
       "email": "sjadalarshd@gmail.com",
       "url": "https://sjadalarshd-gif.github.io/skilltrust"
