@@ -1,6 +1,6 @@
 {
   "name": "SkillTrust Global Security Registry",
-  "description": "Global trust-scored security registry indexing 27,330 AI agent skills (SKILL.md), MCP servers, and plugins with deterministic zero-LLM scanning and SHA-256 integrity pinning.",
+  "description": "Global trust-scored security registry indexing 27,382 AI agent skills (SKILL.md), MCP servers, and plugins with deterministic zero-LLM scanning and SHA-256 integrity pinning.",
   "url": "https://sjadalarshd-gif.github.io/skilltrust/",
   "version": "1.1.0",
   "capabilities": {
@@ -15,10 +15,10 @@
     "openapi": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/openapi.json"
   },
   "stats": {
-    "total": 27330,
-    "mcps": 19385,
-    "skills": 7167,
-    "plugins": 778,
+    "total": 27382,
+    "mcps": 19408,
+    "skills": 7182,
+    "plugins": 792,
     "activeSources": 23
   },
   "contact": {

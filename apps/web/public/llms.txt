@@ -1,15 +1,15 @@
 # SkillTrust — Global AI Agent Skills, MCP Servers & Plugins Security Registry
 
 > Live Portal: https://sjadalarshd-gif.github.io/skilltrust/
-> Indexing 27,330 real AI agent skills (SKILL.md), MCP servers, and plugins across 23 authoritative open ecosystems with zero-LLM deterministic security auditing, SHA-256 integrity pinning, and transparent Quarantine enforcement.
+> Indexing 27,382 real AI agent skills (SKILL.md), MCP servers, and plugins across 23 authoritative open ecosystems with zero-LLM deterministic security auditing, SHA-256 integrity pinning, and transparent Quarantine enforcement.
 
 ## Coverage Summary (Updated Daily)
-- Total Audited Artifacts: 27,330
-- MCP Servers: 19,385
-- Agent Skills (SKILL.md): 7,167
-- AI Agent Plugins & Extensions: 778
-- MENA & Arabic Native Tools: 137 | Categories: 2873
-- Verified Publishers: 36 | Grade A: 4847 | Grade B: 1288 | Quarantined: 159
+- Total Audited Artifacts: 27,382
+- MCP Servers: 19,408
+- Agent Skills (SKILL.md): 7,182
+- AI Agent Plugins & Extensions: 792
+- MENA & Arabic Native Tools: 137 | Categories: 2880
+- Verified Publishers: 36 | Grade A: 4923 | Grade B: 1401 | Quarantined: 166
 
 ## Machine-Readable Endpoints (Zero Auth · CORS Enabled)
 - Portal (EN): https://sjadalarshd-gif.github.io/skilltrust/
