@@ -5,18 +5,18 @@
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
   "lastCycleAt": "2026-12-09T23:45:52.597Z",
-  "syncedAt": "2026-12-09T23:46:47.633Z",
+  "syncedAt": "2026-12-10T02:06:16.113Z",
   "cyclesRun": 4,
-  "gitCommit": "f8296cb",
+  "gitCommit": "60b3e8e",
   "metrics": {
-    "totalIndexed": 27329,
-    "sourceScanned": 6310,
-    "manifestScanned": 12872,
-    "metadataOnly": 8147,
-    "quarantined": 151,
+    "totalIndexed": 27330,
+    "sourceScanned": 6501,
+    "manifestScanned": 12740,
+    "metadataOnly": 8089,
+    "quarantined": 159,
     "discovered24x7": 237,
-    "crawlerUpgrades": 1787,
-    "unreachableDetected": 303
+    "crawlerUpgrades": 1978,
+    "unreachableDetected": 338
   },
   "recentDiscoveries": [
     {
