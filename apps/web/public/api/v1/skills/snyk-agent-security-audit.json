@@ -114,5 +114,5 @@
   "contentTruncated": false,
   "contentFull": "---\nname: security-audit\ndescription: Perform OWASP Top 10 static code review, secret scanning, and dependency vulnerability triage on repositories before merging pull requests.\nlicense: Apache-2.0\nallowed-tools: Read Glob Grep\nmetadata:\n  author: snyk\n  version: \"2.0.1\"\n---\n\n# Security Audit Workflow\nScan for hardcoded credentials, SQL string interpolation, and unsafe deserialization; report file path, line number, and minimal safe patch.\n",
   "contentPreview": "---\nname: security-audit\ndescription: Perform OWASP Top 10 static code review, secret scanning, and dependency vulnerability triage on repositories before merging pull requests.\nlicense: Apache-2.0\nallowed-tools: Read Glob Grep\nmetadata:\n  author: snyk\n  version: \"2.0.1\"\n---\n\n# Security Audit Workflow\nScan for hardcoded credentials, SQL string interpolation, and unsafe deserialization; report file path, line number, and minimal safe patch.\n",
-  "scannedAt": "2026-12-10T19:01:26.782Z"
+  "scannedAt": "2026-12-10T21:45:53.562Z"
 }
