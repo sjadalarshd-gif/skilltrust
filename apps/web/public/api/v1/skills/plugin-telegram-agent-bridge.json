@@ -107,5 +107,5 @@
   "contentTruncated": false,
   "contentFull": "{\n  \"name\": \"telegram-commerce-plugin\",\n  \"description\": \"Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows.\",\n  \"license\": \"MIT\",\n  \"version\": \"1.1.0\",\n  \"capabilities\": [\n    \"skills\",\n    \"hooks\"\n  ]\n}",
   "contentPreview": "{\n  \"name\": \"telegram-commerce-plugin\",\n  \"description\": \"Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows.\",\n  \"license\": \"MIT\",\n  \"version\": \"1.1.0\",\n  \"capabilities\": [\n    \"skills\",\n    \"hooks\"\n  ]\n}",
-  "scannedAt": "2026-12-10T21:45:53.570Z"
+  "scannedAt": "2026-12-11T04:54:34.024Z"
 }

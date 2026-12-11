@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-10T11:46:07.605Z",
-  "syncedAt": "2026-12-10T21:45:58.780Z",
-  "cyclesRun": 5,
-  "gitCommit": "40325bf",
+  "lastCycleAt": "2026-12-11T04:53:57.172Z",
+  "syncedAt": "2026-12-11T04:54:38.429Z",
+  "cyclesRun": 6,
+  "gitCommit": "1432760",
   "metrics": {
-    "totalIndexed": 27383,
-    "sourceScanned": 6955,
-    "manifestScanned": 12439,
-    "metadataOnly": 7989,
-    "quarantined": 169,
-    "discovered24x7": 292,
-    "crawlerUpgrades": 2377,
-    "unreachableDetected": 519
+    "totalIndexed": 27444,
+    "sourceScanned": 7238,
+    "manifestScanned": 12260,
+    "metadataOnly": 7946,
+    "quarantined": 179,
+    "discovered24x7": 332,
+    "crawlerUpgrades": 2598,
+    "unreachableDetected": 585
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-thuong180702-ideagauntlet",
-      "title": "IdeaGauntlet",
+      "id": "plugin-rjmurillo-ai-agents",
+      "title": "ai-agents",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 119,
-      "auditedAt": "2026-12-10T11:46:07.207Z"
+      "lines": 765,
+      "auditedAt": "2026-12-11T04:53:56.323Z"
     },
     {
-      "id": "plugin-ikalus1988-misakanet",
-      "title": "MisakaNet",
+      "id": "plugin-hermes-labs-ai-lintlang",
+      "title": "lintlang",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 282,
-      "auditedAt": "2026-12-10T11:46:06.715Z"
+      "lines": 93,
+      "auditedAt": "2026-12-11T04:53:56.004Z"
     },
     {
-      "id": "plugin-jikig-ai-soleur",
-      "title": "soleur",
+      "id": "plugin-petukhovart-jig",
+      "title": "jig",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 44,
-      "auditedAt": "2026-12-10T11:46:06.518Z"
+      "lines": 28,
+      "auditedAt": "2026-12-11T04:53:55.849Z"
     },
     {
-      "id": "plugin-darkworldcoder-market-mirror",
-      "title": "market-mirror",
+      "id": "plugin-axisrow-tg-content-factory",
+      "title": "tg_content_factory",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 49,
-      "auditedAt": "2026-12-10T11:46:05.781Z"
+      "lines": 349,
+      "auditedAt": "2026-12-11T04:53:55.736Z"
     },
     {
-      "id": "plugin-nirholas-mcp-notify",
-      "title": "mcp-notify",
+      "id": "plugin-techeretic-sandy",
+      "title": "sandy",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 482,
+      "auditedAt": "2026-12-11T04:53:55.262Z"
+    },
+    {
+      "id": "plugin-jiamingshi-jsphys-web-forager",
+      "title": "web-forager",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 32,
-      "auditedAt": "2026-12-10T11:46:05.588Z"
+      "lines": 83,
+      "auditedAt": "2026-12-11T04:53:55.103Z"
     },
     {
-      "id": "plugin-broneq-bdk",
-      "title": "bdk",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 39,
-      "auditedAt": "2026-12-10T11:46:05.471Z"
-    },
-    {
-      "id": "plugin-punt-labs-vox",
-      "title": "vox",
-      "kind": "plugin",
+      "id": "skill-flaviomartil-herdr-jev",
+      "title": "herdr-jev",
+      "kind": "skill",
       "grade": "B",
-      "score": 83,
-      "lines": 937,
-      "auditedAt": "2026-12-10T11:46:05.253Z"
+      "score": 78,
+      "lines": 29,
+      "auditedAt": "2026-12-11T04:53:53.953Z"
     },
     {
-      "id": "plugin-itpartypattaya-holographic-memory",
-      "title": "holographic-memory",
-      "kind": "plugin",
+      "id": "skill-markifact-markifact-mcp",
+      "title": "markifact-mcp",
+      "kind": "skill",
       "grade": "B",
-      "score": 83,
-      "lines": 41,
-      "auditedAt": "2026-12-10T11:46:05.102Z"
+      "score": 78,
+      "lines": 73,
+      "auditedAt": "2026-12-11T04:53:53.748Z"
     }
   ]
 }
