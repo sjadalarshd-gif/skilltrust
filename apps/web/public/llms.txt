@@ -8,7 +8,7 @@
 - MCP Servers: 19,430
 - Agent Skills (SKILL.md): 7,271
 - AI Agent Plugins & Extensions: 798
-- MENA & Arabic Native Tools: 138 | Categories: 2857
+- MENA & Arabic Native Tools: 138 | Categories: 2862
 - Verified Publishers: 36 | Grade A: 5154 | Grade B: 1694 | Quarantined: 181
 
 ## Machine-Readable Endpoints (Zero Auth · CORS Enabled)

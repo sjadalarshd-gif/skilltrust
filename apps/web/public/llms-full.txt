@@ -1,6 +1,6 @@
 # SkillTrust — Extended Global AI Skills, MCP Servers & Plugins Security Catalog
 
-Generated: 2026-12-11T13:07:39.674Z
+Generated: 2026-12-11T20:17:06.146Z
 Portal: https://sjadalarshd-gif.github.io/skilltrust/
 Total Indexed: 27,499 (19,430 MCPs · 7,271 Skills · 798 Plugins)
 
