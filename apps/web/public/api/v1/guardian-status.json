@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-11T04:53:57.172Z",
-  "syncedAt": "2026-12-11T20:17:06.146Z",
-  "cyclesRun": 6,
-  "gitCommit": "931886b",
+  "lastCycleAt": "2026-12-11T22:33:14.921Z",
+  "syncedAt": "2026-12-11T22:33:57.949Z",
+  "cyclesRun": 7,
+  "gitCommit": "30b49e6",
   "metrics": {
-    "totalIndexed": 27499,
-    "sourceScanned": 7348,
-    "manifestScanned": 12195,
-    "metadataOnly": 7956,
-    "quarantined": 181,
-    "discovered24x7": 332,
-    "crawlerUpgrades": 2708,
-    "unreachableDetected": 776
+    "totalIndexed": 27549,
+    "sourceScanned": 7641,
+    "manifestScanned": 12006,
+    "metadataOnly": 7902,
+    "quarantined": 190,
+    "discovered24x7": 388,
+    "crawlerUpgrades": 2945,
+    "unreachableDetected": 806
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-rjmurillo-ai-agents",
-      "title": "ai-agents",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 83,
-      "lines": 765,
-      "auditedAt": "2026-12-11T04:53:56.323Z"
-    },
-    {
-      "id": "plugin-hermes-labs-ai-lintlang",
-      "title": "lintlang",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 83,
-      "lines": 93,
-      "auditedAt": "2026-12-11T04:53:56.004Z"
-    },
-    {
-      "id": "plugin-petukhovart-jig",
-      "title": "jig",
+      "id": "plugin-flaviozanoni-minos",
+      "title": "minos",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 28,
-      "auditedAt": "2026-12-11T04:53:55.849Z"
+      "lines": 25,
+      "auditedAt": "2026-12-11T22:33:13.913Z"
     },
     {
-      "id": "plugin-axisrow-tg-content-factory",
-      "title": "tg_content_factory",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 83,
-      "lines": 349,
-      "auditedAt": "2026-12-11T04:53:55.736Z"
-    },
-    {
-      "id": "plugin-techeretic-sandy",
-      "title": "sandy",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 83,
-      "lines": 482,
-      "auditedAt": "2026-12-11T04:53:55.262Z"
-    },
-    {
-      "id": "plugin-jiamingshi-jsphys-web-forager",
-      "title": "web-forager",
+      "id": "plugin-drnachio-postext",
+      "title": "postext",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 83,
-      "auditedAt": "2026-12-11T04:53:55.103Z"
+      "lines": 25,
+      "auditedAt": "2026-12-11T22:33:13.773Z"
     },
     {
-      "id": "skill-flaviomartil-herdr-jev",
-      "title": "herdr-jev",
-      "kind": "skill",
-      "grade": "B",
-      "score": 78,
-      "lines": 29,
-      "auditedAt": "2026-12-11T04:53:53.953Z"
+      "id": "plugin-tbogdan-llm-orchestrator",
+      "title": "llm-orchestrator",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 68,
+      "auditedAt": "2026-12-11T22:33:13.650Z"
     },
     {
-      "id": "skill-markifact-markifact-mcp",
-      "title": "markifact-mcp",
-      "kind": "skill",
+      "id": "plugin-bendrucker-claude",
+      "title": "claude",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 56,
+      "auditedAt": "2026-12-11T22:33:13.141Z"
+    },
+    {
+      "id": "plugin-hansxiao7-agent-orgchat",
+      "title": "agent-orgchat",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 40,
+      "auditedAt": "2026-12-11T22:33:12.804Z"
+    },
+    {
+      "id": "plugin-tracetoon-tracetoon",
+      "title": "tracetoon",
+      "kind": "plugin",
       "grade": "B",
-      "score": 78,
-      "lines": 73,
-      "auditedAt": "2026-12-11T04:53:53.748Z"
+      "score": 83,
+      "lines": 156,
+      "auditedAt": "2026-12-11T22:33:12.685Z"
+    },
+    {
+      "id": "plugin-taskade-mcp",
+      "title": "mcp",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 44,
+      "auditedAt": "2026-12-11T22:33:12.395Z"
+    },
+    {
+      "id": "plugin-singh-ap-awesome-claude-mods",
+      "title": "awesome-claude-mods",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 23,
+      "auditedAt": "2026-12-11T22:33:12.386Z"
     }
   ]
 }

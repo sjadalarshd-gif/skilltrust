@@ -107,5 +107,5 @@
   "contentTruncated": false,
   "contentFull": "{\n  \"name\": \"stripe-agent-toolkit\",\n  \"description\": \"Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
   "contentPreview": "{\n  \"name\": \"stripe-agent-toolkit\",\n  \"description\": \"Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
-  "scannedAt": "2026-12-11T20:17:02.231Z"
+  "scannedAt": "2026-12-11T22:33:53.942Z"
 }
