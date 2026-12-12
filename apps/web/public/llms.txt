@@ -1,15 +1,15 @@
 # SkillTrust — Global AI Agent Skills, MCP Servers & Plugins Security Registry
 
 > Live Portal: https://sjadalarshd-gif.github.io/skilltrust/
-> Indexing 27,592 real AI agent skills (SKILL.md), MCP servers, and plugins across 23 authoritative open ecosystems with zero-LLM deterministic security auditing, SHA-256 integrity pinning, and transparent Quarantine enforcement.
+> Indexing 27,631 real AI agent skills (SKILL.md), MCP servers, and plugins across 23 authoritative open ecosystems with zero-LLM deterministic security auditing, SHA-256 integrity pinning, and transparent Quarantine enforcement.
 
 ## Coverage Summary (Updated Daily)
-- Total Audited Artifacts: 27,592
-- MCP Servers: 19,456
-- Agent Skills (SKILL.md): 7,323
-- AI Agent Plugins & Extensions: 813
-- MENA & Arabic Native Tools: 138 | Categories: 2883
-- Verified Publishers: 36 | Grade A: 5418 | Grade B: 1944 | Quarantined: 203
+- Total Audited Artifacts: 27,631
+- MCP Servers: 19,473
+- Agent Skills (SKILL.md): 7,334
+- AI Agent Plugins & Extensions: 824
+- MENA & Arabic Native Tools: 137 | Categories: 2883
+- Verified Publishers: 36 | Grade A: 5566 | Grade B: 2100 | Quarantined: 219
 
 ## Machine-Readable Endpoints (Zero Auth · CORS Enabled)
 - Portal (EN): https://sjadalarshd-gif.github.io/skilltrust/
@@ -70,7 +70,7 @@
 - **skill-ai-analyzer** [SKILL] — Grade **A** (100/100, ★5.0) — ai-analyzer: AI驱动的综合健康分析系统，整合多维度健康数据、识别异常模式、整理风险因素、提供一般性健康信息。支持智能问答和AI健康报告生成。 (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-ai-analyzer)
 - **skill-competitor-analysis** [SKILL] — Grade **A** (100/100, ★5.0) — competitor-analysis: Research competitors with Browserbase discovery, enrichment lanes, screenshots, matrices, and HTML reports. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-competitor-analysis)
 - **skill-django-perf-review** [SKILL] — Grade **A** (100/100, ★5.0) — django-perf-review: Django performance code review. Use when asked to "review Django performance", "find N+1 queries", "optimize Django", "check queryset perfor (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-django-perf-review)
-- **skill-eas-simulator** [SKILL] — Grade **A** (100/100, ★5.0) — eas-simulator: Curated upstream guidance for Eas Simulator; use when the workflow matches the user goal. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-eas-simulator)
+- **skill-eas-simulator** [SKILL] — Grade **A** (100/100, ★5.0) — eas-simulator: Run and interact with a remote iOS simulator or Android emulator on EAS infrastructure when local devices are unavailable. (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-eas-simulator)
 - **skill-examprep-ai** [SKILL] — Grade **A** (100/100, ★5.0) — examprep-ai: Exam preparation assistant that converts syllabi, past papers, or notes into a ranked High Score Roadmap. Covers theory, numericals, MCQs, c (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-examprep-ai)
 - **skill-family-health-analyzer** [SKILL] — Grade **A** (100/100, ★5.0) — family-health-analyzer: 整理家族病史和已知健康记录，识别需要医生或遗传咨询师评估的线索，不计算未经验证的个体发病概率 (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-family-health-analyzer)
 - **skill-favicon** [SKILL] — Grade **A** (100/100, ★5.0) — favicon: Generate favicons from a source image (https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-favicon)
