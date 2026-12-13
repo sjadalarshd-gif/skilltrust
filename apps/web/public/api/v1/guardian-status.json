@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-13T05:45:48.237Z",
-  "syncedAt": "2026-12-13T18:36:49.454Z",
-  "cyclesRun": 9,
-  "gitCommit": "019429e",
+  "lastCycleAt": "2026-12-13T20:30:10.640Z",
+  "syncedAt": "2026-12-13T20:30:55.644Z",
+  "cyclesRun": 10,
+  "gitCommit": "3944a08",
   "metrics": {
-    "totalIndexed": 27998,
-    "sourceScanned": 9118,
-    "manifestScanned": 11231,
-    "metadataOnly": 7649,
-    "quarantined": 244,
-    "discovered24x7": 466,
-    "crawlerUpgrades": 4000,
-    "unreachableDetected": 961
+    "totalIndexed": 28036,
+    "sourceScanned": 9394,
+    "manifestScanned": 11208,
+    "metadataOnly": 7434,
+    "quarantined": 270,
+    "discovered24x7": 510,
+    "crawlerUpgrades": 4232,
+    "unreachableDetected": 967
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-thameema-memnos",
-      "title": "memnos",
+      "id": "plugin-nk-batman21-afar",
+      "title": "afar",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 22,
+      "auditedAt": "2026-12-13T20:30:09.667Z"
+    },
+    {
+      "id": "plugin-corvinlabs-corvinos",
+      "title": "CorvinOS",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 62,
-      "auditedAt": "2026-12-13T05:45:46.885Z"
+      "lines": 911,
+      "auditedAt": "2026-12-13T20:30:09.038Z"
     },
     {
-      "id": "plugin-emeraldleaf-okl",
-      "title": "okl",
+      "id": "plugin-blauwtje-bossy",
+      "title": "bossy",
       "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 24,
+      "auditedAt": "2026-12-13T20:30:08.643Z"
+    },
+    {
+      "id": "plugin-specialone0007-subtitle-it",
+      "title": "subtitle-it",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 31,
+      "auditedAt": "2026-12-13T20:30:07.615Z"
+    },
+    {
+      "id": "plugin-vegardjorg-ravenseat",
+      "title": "ravenseat",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 31,
+      "auditedAt": "2026-12-13T20:30:06.941Z"
+    },
+    {
+      "id": "plugin-erkamyaman-safe-anything",
+      "title": "safe-anything",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 31,
+      "auditedAt": "2026-12-13T20:30:06.725Z"
+    },
+    {
+      "id": "skill-synthixx-motion-graphics-master-skill",
+      "title": "motion-graphics-master-skill",
+      "kind": "skill",
+      "grade": "A",
+      "score": 93,
+      "lines": 122,
+      "auditedAt": "2026-12-13T20:30:05.300Z"
+    },
+    {
+      "id": "skill-egonex-ai-understand-anything",
+      "title": "Understand-Anything",
+      "kind": "skill",
       "grade": "B",
       "score": 78,
-      "lines": 315,
-      "auditedAt": "2026-12-13T05:45:46.697Z"
-    },
-    {
-      "id": "plugin-chipweaver-veripower",
-      "title": "veripower",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 41,
-      "auditedAt": "2026-12-13T05:45:46.395Z"
-    },
-    {
-      "id": "plugin-erenthedeveloper0-form-and-force",
-      "title": "form-and-force",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 83,
-      "lines": 18,
-      "auditedAt": "2026-12-13T05:45:45.817Z"
-    },
-    {
-      "id": "plugin-nirholas-xactions",
-      "title": "XActions",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 83,
-      "lines": 371,
-      "auditedAt": "2026-12-13T05:45:45.022Z"
-    },
-    {
-      "id": "plugin-agenticpawan-fullstack-pilot",
-      "title": "FullStack-Pilot",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 30,
-      "auditedAt": "2026-12-13T05:45:44.859Z"
-    },
-    {
-      "id": "plugin-samsung-tizen-agent-skills",
-      "title": "tizen-agent-skills",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 18,
-      "auditedAt": "2026-12-13T05:45:44.761Z"
-    },
-    {
-      "id": "plugin-hermes-labs-ai-fidelis",
-      "title": "fidelis",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 83,
-      "lines": 142,
-      "auditedAt": "2026-12-13T05:45:44.518Z"
+      "lines": 65,
+      "auditedAt": "2026-12-13T20:30:04.929Z"
     }
   ]
 }
