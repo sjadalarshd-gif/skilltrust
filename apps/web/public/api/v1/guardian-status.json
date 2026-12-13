@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-12T12:40:07.548Z",
-  "syncedAt": "2026-12-13T03:42:00.490Z",
-  "cyclesRun": 8,
-  "gitCommit": "8a0ace0",
+  "lastCycleAt": "2026-12-13T05:45:48.237Z",
+  "syncedAt": "2026-12-13T05:46:28.266Z",
+  "cyclesRun": 9,
+  "gitCommit": "9253c91",
   "metrics": {
-    "totalIndexed": 27660,
-    "sourceScanned": 8549,
-    "manifestScanned": 11411,
-    "metadataOnly": 7700,
-    "quarantined": 233,
-    "discovered24x7": 430,
-    "crawlerUpgrades": 3770,
-    "unreachableDetected": 921
+    "totalIndexed": 27693,
+    "sourceScanned": 8824,
+    "manifestScanned": 11222,
+    "metadataOnly": 7647,
+    "quarantined": 244,
+    "discovered24x7": 466,
+    "crawlerUpgrades": 4009,
+    "unreachableDetected": 961
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-teamrig-teamrig",
-      "title": "teamrig",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 32,
-      "auditedAt": "2026-12-12T12:40:06.032Z"
-    },
-    {
-      "id": "plugin-deliciousbuding-codex-browser-bridge",
-      "title": "codex-browser-bridge",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 33,
-      "auditedAt": "2026-12-12T12:40:05.561Z"
-    },
-    {
-      "id": "plugin-zeikar-pianoize",
-      "title": "pianoize",
+      "id": "plugin-thameema-memnos",
+      "title": "memnos",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 48,
-      "auditedAt": "2026-12-12T12:40:05.289Z"
+      "lines": 62,
+      "auditedAt": "2026-12-13T05:45:46.885Z"
     },
     {
-      "id": "plugin-mhrabea-tagteam-ai",
-      "title": "tagteam-ai",
+      "id": "plugin-emeraldleaf-okl",
+      "title": "okl",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 78,
+      "lines": 315,
+      "auditedAt": "2026-12-13T05:45:46.697Z"
+    },
+    {
+      "id": "plugin-chipweaver-veripower",
+      "title": "veripower",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 41,
+      "auditedAt": "2026-12-13T05:45:46.395Z"
+    },
+    {
+      "id": "plugin-erenthedeveloper0-form-and-force",
+      "title": "form-and-force",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 104,
-      "auditedAt": "2026-12-12T12:40:05.178Z"
+      "lines": 18,
+      "auditedAt": "2026-12-13T05:45:45.817Z"
     },
     {
-      "id": "plugin-rishavm713-create-token-zombie",
-      "title": "token-zombie",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 15,
-      "auditedAt": "2026-12-12T12:40:04.500Z"
-    },
-    {
-      "id": "plugin-littlechenliya-teamlead",
-      "title": "teamlead",
+      "id": "plugin-nirholas-xactions",
+      "title": "XActions",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 243,
-      "auditedAt": "2026-12-12T12:40:04.103Z"
+      "lines": 371,
+      "auditedAt": "2026-12-13T05:45:45.022Z"
     },
     {
-      "id": "plugin-lintsure-plugin",
-      "title": "plugin",
+      "id": "plugin-agenticpawan-fullstack-pilot",
+      "title": "FullStack-Pilot",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 7,
-      "auditedAt": "2026-12-12T12:40:03.965Z"
+      "lines": 30,
+      "auditedAt": "2026-12-13T05:45:44.859Z"
     },
     {
-      "id": "plugin-aldianriski-lean-flow",
-      "title": "lean-flow",
+      "id": "plugin-samsung-tizen-agent-skills",
+      "title": "tizen-agent-skills",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 19,
-      "auditedAt": "2026-12-12T12:40:02.860Z"
+      "lines": 18,
+      "auditedAt": "2026-12-13T05:45:44.761Z"
+    },
+    {
+      "id": "plugin-hermes-labs-ai-fidelis",
+      "title": "fidelis",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 142,
+      "auditedAt": "2026-12-13T05:45:44.518Z"
     }
   ]
 }
