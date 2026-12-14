@@ -8,8 +8,8 @@
 - MCP Servers: 19,519
 - Agent Skills (SKILL.md): 7,696
 - AI Agent Plugins & Extensions: 844
-- MENA & Arabic Native Tools: 137 | Categories: 2856
-- Verified Publishers: 72 | Grade A: 6173 | Grade B: 3058 | Quarantined: 328
+- MENA & Arabic Native Tools: 137 | Categories: 2852
+- Verified Publishers: 72 | Grade A: 6168 | Grade B: 3051 | Quarantined: 327
 
 ## Machine-Readable Endpoints (Zero Auth · CORS Enabled)
 - Portal (EN): https://sjadalarshd-gif.github.io/skilltrust/
