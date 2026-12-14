@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-13T20:30:10.640Z",
-  "syncedAt": "2026-12-13T20:44:24.907Z",
-  "cyclesRun": 10,
-  "gitCommit": "61e29b5",
+  "lastCycleAt": "2026-12-14T09:14:09.002Z",
+  "syncedAt": "2026-12-14T09:14:48.263Z",
+  "cyclesRun": 11,
+  "gitCommit": "5c8f8bc",
   "metrics": {
-    "totalIndexed": 28036,
-    "sourceScanned": 9657,
-    "manifestScanned": 11207,
-    "metadataOnly": 7172,
-    "quarantined": 288,
-    "discovered24x7": 510,
-    "crawlerUpgrades": 4495,
-    "unreachableDetected": 969
+    "totalIndexed": 28059,
+    "sourceScanned": 9931,
+    "manifestScanned": 11221,
+    "metadataOnly": 6907,
+    "quarantined": 307,
+    "discovered24x7": 537,
+    "crawlerUpgrades": 4742,
+    "unreachableDetected": 970
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-nk-batman21-afar",
-      "title": "afar",
+      "id": "plugin-pbj-2-clauderipple",
+      "title": "clauderipple",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 22,
-      "auditedAt": "2026-12-13T20:30:09.667Z"
+      "lines": 92,
+      "auditedAt": "2026-12-14T09:14:08.175Z"
     },
     {
-      "id": "plugin-corvinlabs-corvinos",
-      "title": "CorvinOS",
+      "id": "plugin-keli-wen-cospan",
+      "title": "cospan",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 108,
+      "auditedAt": "2026-12-14T09:14:07.053Z"
+    },
+    {
+      "id": "plugin-kiemtn-98-cc-ai-stack",
+      "title": "cc-ai-stack",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 17,
+      "auditedAt": "2026-12-14T09:14:06.460Z"
+    },
+    {
+      "id": "plugin-devantler-tech-agent-plugins",
+      "title": "agent-plugins",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 14,
+      "auditedAt": "2026-12-14T09:14:06.234Z"
+    },
+    {
+      "id": "plugin-motherduckdb-agent-skills",
+      "title": "agent-skills",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 9,
+      "auditedAt": "2026-12-14T09:14:05.966Z"
+    },
+    {
+      "id": "plugin-flaviomartil-herdr-jev",
+      "title": "herdr-jev",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 911,
-      "auditedAt": "2026-12-13T20:30:09.038Z"
+      "lines": 100,
+      "auditedAt": "2026-12-14T09:14:05.758Z"
     },
     {
-      "id": "plugin-blauwtje-bossy",
-      "title": "bossy",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 24,
-      "auditedAt": "2026-12-13T20:30:08.643Z"
-    },
-    {
-      "id": "plugin-specialone0007-subtitle-it",
-      "title": "subtitle-it",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 83,
-      "lines": 31,
-      "auditedAt": "2026-12-13T20:30:07.615Z"
-    },
-    {
-      "id": "plugin-vegardjorg-ravenseat",
-      "title": "ravenseat",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 31,
-      "auditedAt": "2026-12-13T20:30:06.941Z"
-    },
-    {
-      "id": "plugin-erkamyaman-safe-anything",
-      "title": "safe-anything",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 31,
-      "auditedAt": "2026-12-13T20:30:06.725Z"
-    },
-    {
-      "id": "skill-synthixx-motion-graphics-master-skill",
-      "title": "motion-graphics-master-skill",
+      "id": "skill-parkjui92-fact-verify",
+      "title": "fact-verify",
       "kind": "skill",
       "grade": "A",
       "score": 93,
-      "lines": 122,
-      "auditedAt": "2026-12-13T20:30:05.300Z"
+      "lines": 348,
+      "auditedAt": "2026-12-14T09:14:03.406Z"
     },
     {
-      "id": "skill-egonex-ai-understand-anything",
-      "title": "Understand-Anything",
+      "id": "skill-nvidia-skillspector",
+      "title": "SkillSpector",
       "kind": "skill",
       "grade": "B",
       "score": 78,
-      "lines": 65,
-      "auditedAt": "2026-12-13T20:30:04.929Z"
+      "lines": 16,
+      "auditedAt": "2026-12-14T09:14:01.718Z"
     }
   ]
 }
