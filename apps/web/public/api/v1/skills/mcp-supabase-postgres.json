@@ -107,5 +107,5 @@
   "contentTruncated": false,
   "contentFull": "{\n  \"name\": \"supabase-mcp\",\n  \"description\": \"Inspect PostgreSQL schemas, generate migrations, review RLS policies, and query Supabase projects with read-only safety modes.\",\n  \"license\": \"Apache-2.0\",\n  \"transport\": \"stdio\"\n}",
   "contentPreview": "{\n  \"name\": \"supabase-mcp\",\n  \"description\": \"Inspect PostgreSQL schemas, generate migrations, review RLS policies, and query Supabase projects with read-only safety modes.\",\n  \"license\": \"Apache-2.0\",\n  \"transport\": \"stdio\"\n}",
-  "scannedAt": "2026-12-14T09:14:44.684Z"
+  "scannedAt": "2026-12-14T11:54:38.751Z"
 }

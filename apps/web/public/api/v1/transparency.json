@@ -1,15 +1,15 @@
 {
   "schemaVersion": "3.0.0",
   "version": "3.0.0",
-  "generatedAt": "2026-12-14T09:14:48.263Z",
+  "generatedAt": "2026-12-14T11:54:43.015Z",
   "siteUrl": "https://sjadalarshd-gif.github.io/skilltrust",
   "buildProvenance": {
-    "gitCommit": "5c8f8bc13ab6c03c01f085588f6e6ae301fdbd60",
-    "gitCommitShort": "5c8f8bc",
-    "repoCommitUrl": "https://github.com/sjadalarshd-gif/skilltrust/commit/5c8f8bc13ab6c03c01f085588f6e6ae301fdbd60",
+    "gitCommit": "8d69c9bd2c4ad013c15093181e001cdb75e12669",
+    "gitCommitShort": "8d69c9b",
+    "repoCommitUrl": "https://github.com/sjadalarshd-gif/skilltrust/commit/8d69c9bd2c4ad013c15093181e001cdb75e12669",
     "artifactsSha256": {
-      "indexJson": "bc6f3c8570c0c64facd1479f4f8784a4ea92db183020eaceb2c94f4945c969c7",
-      "catalogNdjson": "0c20951ccd6404a68496d1067bea6ac798d059244faa3a08d4fe2bf903f21296"
+      "indexJson": "42e3502bd42d08635fbe33e8920414ae9357c1e2c4b49c17180c1200f1d09a66",
+      "catalogNdjson": "46725f1aac3dd69a605643bdfd7eba55b1c75f42d32ceb49da353ae54a3fe767"
     }
   },
   "methodology": {
@@ -33,12 +33,12 @@
   "counts": {
     "uniqueArtifacts": 28059,
     "duplicatesRemoved": 1421,
-    "crawlerCacheUpgrades": 4742,
-    "unreachableReposDetected": 970,
+    "crawlerCacheUpgrades": 5006,
+    "unreachableReposDetected": 969,
     "byVerificationLevel": {
-      "sourceScanned": 9931,
-      "manifestScanned": 11221,
-      "metadataOnly": 6907,
+      "sourceScanned": 10195,
+      "manifestScanned": 11209,
+      "metadataOnly": 6655,
       "runtimeTested": 0,
       "independentlyAudited": 0
     },
@@ -48,15 +48,15 @@
       "plugins": 844
     },
     "bySecurityStatus": {
-      "sourceScannedPassed": 9054,
-      "sourceScannedCaution": 572,
-      "manifestAuditedPassed": 11220,
+      "sourceScannedPassed": 9231,
+      "sourceScannedCaution": 638,
+      "manifestAuditedPassed": 11208,
       "manifestAuditedCaution": 0,
-      "unauditedMetadataOnly": 6906,
-      "quarantined": 307
+      "unauditedMetadataOnly": 6654,
+      "quarantined": 328
     },
     "quarantinedByTier": {
-      "sourceScanned": 305,
+      "sourceScanned": 326,
       "manifestScanned": 1,
       "metadataOnly": 1
     },
@@ -75,7 +75,7 @@
       "rawFetched": 16,
       "uniqueAdded": 16,
       "liveSourceFetched": 5,
-      "lastSyncedAt": "2026-12-14T09:14:15.609Z"
+      "lastSyncedAt": "2026-12-14T11:54:10.551Z"
     },
     {
       "name": "SkillTrust 24/7 Autonomous Discovery Agent",
@@ -95,7 +95,7 @@
       "uniqueAdded": 20,
       "liveSourceFetched": 20,
       "verificationTier": "source-scanned",
-      "lastSyncedAt": "2026-12-14T09:14:44.630Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.679Z"
     },
     {
       "name": "ComposioHQ/awesome-claude-skills (Tarball Source Scan)",
@@ -105,7 +105,7 @@
       "uniqueAdded": 838,
       "liveSourceFetched": 838,
       "verificationTier": "source-scanned",
-      "lastSyncedAt": "2026-12-14T09:14:44.630Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.680Z"
     },
     {
       "name": "PatrickJS/awesome-cursorrules (Tarball Source Scan)",
@@ -115,7 +115,7 @@
       "uniqueAdded": 1,
       "liveSourceFetched": 1,
       "verificationTier": "source-scanned",
-      "lastSyncedAt": "2026-12-14T09:14:44.630Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.680Z"
     },
     {
       "name": "Official MCP Registry (registry.modelcontextprotocol.io)",
@@ -124,7 +124,7 @@
       "rawFetched": 14000,
       "uniqueAdded": 14000,
       "verificationTier": "manifest-scanned",
-      "lastSyncedAt": "2026-12-14T09:14:44.640Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.694Z"
     },
     {
       "name": "sickn33/antigravity-awesome-skills",
@@ -134,7 +134,7 @@
       "uniqueAdded": 3777,
       "liveSourceFetched": 3777,
       "verificationTier": "mixed (source-scanned + metadata-only)",
-      "lastSyncedAt": "2026-12-14T09:14:44.642Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.696Z"
     },
     {
       "name": "punkpeye-mcp",
@@ -143,7 +143,7 @@
       "rawFetched": 5080,
       "uniqueAdded": 4875,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.647Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.703Z"
     },
     {
       "name": "wong2-mcp",
@@ -152,7 +152,7 @@
       "rawFetched": 500,
       "uniqueAdded": 278,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.648Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.703Z"
     },
     {
       "name": "rohitg00-mcp",
@@ -161,7 +161,7 @@
       "rawFetched": 406,
       "uniqueAdded": 67,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.648Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.704Z"
     },
     {
       "name": "appcypher-mcp",
@@ -170,7 +170,7 @@
       "rawFetched": 4,
       "uniqueAdded": 4,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.648Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.704Z"
     },
     {
       "name": "official-mcp-ref",
@@ -179,7 +179,7 @@
       "rawFetched": 24,
       "uniqueAdded": 24,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.648Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.704Z"
     },
     {
       "name": "voltagent-skills",
@@ -188,7 +188,7 @@
       "rawFetched": 1399,
       "uniqueAdded": 1381,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.649Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.705Z"
     },
     {
       "name": "openclaw-skills",
@@ -197,7 +197,7 @@
       "rawFetched": 792,
       "uniqueAdded": 791,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.649Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.706Z"
     },
     {
       "name": "heilcheng-skills",
@@ -206,7 +206,7 @@
       "rawFetched": 437,
       "uniqueAdded": 320,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.650Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.706Z"
     },
     {
       "name": "claude-skills",
@@ -215,7 +215,7 @@
       "rawFetched": 256,
       "uniqueAdded": 159,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.650Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.706Z"
     },
     {
       "name": "composio-skills",
@@ -224,7 +224,7 @@
       "rawFetched": 61,
       "uniqueAdded": 27,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.650Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.706Z"
     },
     {
       "name": "travisvn-skills",
@@ -233,7 +233,7 @@
       "rawFetched": 23,
       "uniqueAdded": 4,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.650Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.706Z"
     },
     {
       "name": "cursorrules",
@@ -242,7 +242,7 @@
       "rawFetched": 214,
       "uniqueAdded": 214,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.650Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.706Z"
     },
     {
       "name": "claude-code-plugins",
@@ -251,7 +251,7 @@
       "rawFetched": 246,
       "uniqueAdded": 246,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.650Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.707Z"
     },
     {
       "name": "mcp-clients",
@@ -260,7 +260,7 @@
       "rawFetched": 0,
       "uniqueAdded": 0,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.650Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.707Z"
     },
     {
       "name": "e2b-ai-agents",
@@ -269,7 +269,7 @@
       "rawFetched": 90,
       "uniqueAdded": 86,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.650Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.707Z"
     },
     {
       "name": "kyrolabs-agents",
@@ -278,7 +278,7 @@
       "rawFetched": 267,
       "uniqueAdded": 250,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.651Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.707Z"
     },
     {
       "name": "langchain-plugins",
@@ -287,7 +287,7 @@
       "rawFetched": 208,
       "uniqueAdded": 142,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.651Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.707Z"
     },
     {
       "name": "llm-agent-apps",
@@ -296,7 +296,7 @@
       "rawFetched": 2,
       "uniqueAdded": 2,
       "verificationTier": "metadata-only",
-      "lastSyncedAt": "2026-12-14T09:14:44.651Z"
+      "lastSyncedAt": "2026-12-14T11:54:38.707Z"
     }
   ]
 }
