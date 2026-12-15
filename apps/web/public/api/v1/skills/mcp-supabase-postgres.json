@@ -10,14 +10,15 @@
     "mcp",
     "supabase",
     "postgres",
-    "sql"
+    "sql",
+    "official"
   ],
   "owner": "supabase",
   "repo": "mcp-server-supabase",
   "repoUrl": "https://github.com/supabase-community/supabase-mcp",
   "license": "Apache-2.0",
   "githubStars": 8900,
-  "installCmd": "npx skilltrust install mcp-supabase-postgres",
+  "installCmd": "npx @skilltrust/cli install mcp-supabase-postgres",
   "auditDepth": "deep-source",
   "verificationLevel": "source-scanned",
   "featured": true,
@@ -107,5 +108,5 @@
   "contentTruncated": false,
   "contentFull": "{\n  \"name\": \"supabase-mcp\",\n  \"description\": \"Inspect PostgreSQL schemas, generate migrations, review RLS policies, and query Supabase projects with read-only safety modes.\",\n  \"license\": \"Apache-2.0\",\n  \"transport\": \"stdio\"\n}",
   "contentPreview": "{\n  \"name\": \"supabase-mcp\",\n  \"description\": \"Inspect PostgreSQL schemas, generate migrations, review RLS policies, and query Supabase projects with read-only safety modes.\",\n  \"license\": \"Apache-2.0\",\n  \"transport\": \"stdio\"\n}",
-  "scannedAt": "2026-12-15T09:18:30.350Z"
+  "scannedAt": "2026-12-15T15:18:47.657Z"
 }

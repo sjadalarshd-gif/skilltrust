@@ -10,14 +10,15 @@
     "cloudflare",
     "workers",
     "edge",
-    "pages"
+    "pages",
+    "official"
   ],
   "owner": "cloudflare",
   "repo": "skills",
   "repoUrl": "https://github.com/cloudflare/skills",
   "license": "Apache-2.0",
   "githubStars": 9600,
-  "installCmd": "npx skilltrust install cloudflare-workers-edge",
+  "installCmd": "npx @skilltrust/cli install cloudflare-workers-edge",
   "auditDepth": "deep-source",
   "verificationLevel": "source-scanned",
   "featured": true,
@@ -115,5 +116,5 @@
   "contentTruncated": false,
   "contentFull": "---\nname: cloudflare-workers\ndescription: Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers.\nlicense: Apache-2.0\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: cloudflare\n  version: \"1.5.0\"\n---\n\n# Cloudflare Edge Development\nUse Web Standards APIs and configure _headers with strict CSP and X-Content-Type-Options for static Pages deployments.\n",
   "contentPreview": "---\nname: cloudflare-workers\ndescription: Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers.\nlicense: Apache-2.0\nallowed-tools: Read Write Edit Glob\nmetadata:\n  author: cloudflare\n  version: \"1.5.0\"\n---\n\n# Cloudflare Edge Development\nUse Web Standards APIs and configure _headers with strict CSP and X-Content-Type-Options for static Pages deployments.\n",
-  "scannedAt": "2026-12-15T09:18:30.346Z"
+  "scannedAt": "2026-12-15T15:18:47.643Z"
 }

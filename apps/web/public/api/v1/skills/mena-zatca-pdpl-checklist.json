@@ -10,14 +10,15 @@
     "zatca",
     "pdpl",
     "compliance",
-    "saudi"
+    "saudi",
+    "mena"
   ],
   "owner": "skilltrust-mena",
   "repo": "arabic-agent-skills",
   "repoUrl": "https://github.com/skilltrust-mena/arabic-agent-skills",
   "license": "Apache-2.0",
   "githubStars": 280,
-  "installCmd": "npx skilltrust install mena-zatca-pdpl-checklist",
+  "installCmd": "npx @skilltrust/cli install mena-zatca-pdpl-checklist",
   "auditDepth": "deep-source",
   "verificationLevel": "source-scanned",
   "featured": true,
@@ -113,5 +114,5 @@
   "contentTruncated": false,
   "contentFull": "---\nname: zatca-pdpl-guard\ndescription: Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing before external API calls.\nlicense: Apache-2.0\nallowed-tools: Read Glob Grep\nmetadata:\n  author: skilltrust-mena\n  version: \"1.0.0\"\n---\n\n# ZATCA & PDPL Compliance Review\nVerify TLV QR encoding fields and redact personal identifiers before sending prompts to third-party LLM endpoints.\n",
   "contentPreview": "---\nname: zatca-pdpl-guard\ndescription: Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing before external API calls.\nlicense: Apache-2.0\nallowed-tools: Read Glob Grep\nmetadata:\n  author: skilltrust-mena\n  version: \"1.0.0\"\n---\n\n# ZATCA & PDPL Compliance Review\nVerify TLV QR encoding fields and redact personal identifiers before sending prompts to third-party LLM endpoints.\n",
-  "scannedAt": "2026-12-15T09:18:30.353Z"
+  "scannedAt": "2026-12-15T15:18:47.668Z"
 }

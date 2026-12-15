@@ -4,10 +4,19 @@
   :root {
     --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --bg-canvas: #06080e;
+    --surface-depth-1: rgba(12, 17, 27, 0.84);
+    --surface-depth-2: rgba(16, 23, 37, 0.9);
+    --specular-top: rgba(255, 255, 255, 0.11);
+    --specular-edge: rgba(255, 255, 255, 0.05);
+    --glow-emerald: rgba(16, 185, 129, 0.22);
+    --glow-cyan: rgba(6, 182, 212, 0.18);
+    --glow-rose: rgba(244, 63, 94, 0.22);
   }
 
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   html[lang="ar"] {
@@ -16,26 +25,165 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #07090e;
+    background-color: var(--bg-canvas);
     color: #f1f5f9;
     overflow-x: hidden;
     background-image:
-      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16, 185, 129, 0.12), transparent 65%),
-      radial-gradient(ellipse 50% 40% at 85% 10%, rgba(6, 182, 212, 0.07), transparent 60%);
+      radial-gradient(ellipse 85% 52% at 50% -14%, rgba(16, 185, 129, 0.14), transparent 66%),
+      radial-gradient(ellipse 55% 42% at 88% 8%, rgba(6, 182, 212, 0.09), transparent 62%),
+      radial-gradient(ellipse 48% 36% at 12% 24%, rgba(99, 102, 241, 0.06), transparent 64%);
     background-attachment: fixed;
   }
 
-  code, pre, .font-mono {
+  code,
+  pre,
+  .font-mono {
     font-family: var(--font-mono);
   }
 
+  /* WCAG 2.2 AA High-Contrast Keyboard Focus Ring */
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
   select:focus-visible,
-  textarea:focus-visible {
-    outline: 2px solid rgba(16, 185, 129, 0.75);
+  textarea:focus-visible,
+  [role="tab"]:focus-visible {
+    outline: 2px solid #34d399;
     outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Cinematic 2.5D Glassmorphic Depth System (GPU-Only, Zero WebGL)
+   ========================================================================== */
+
+.glass-25d {
+  position: relative;
+  background: linear-gradient(165deg, rgba(17, 24, 39, 0.86) 0%, rgba(9, 13, 22, 0.93) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow:
+    inset 0 1px 0 0 var(--specular-top),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 22px 50px -24px rgba(0, 0, 0, 0.82),
+    0 8px 20px -12px rgba(2, 6, 23, 0.7);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-25d-elevated {
+  position: relative;
+  background: linear-gradient(155deg, rgba(20, 29, 47, 0.9) 0%, rgba(10, 15, 25, 0.95) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  box-shadow:
+    inset 0 1px 0 0 rgba(52, 211, 153, 0.22),
+    inset 0 0 24px -14px rgba(16, 185, 129, 0.16),
+    0 26px 56px -24px rgba(0, 0, 0, 0.88),
+    0 12px 28px -16px rgba(16, 185, 129, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-25d-danger {
+  position: relative;
+  background: linear-gradient(160deg, rgba(36, 14, 24, 0.82) 0%, rgba(12, 14, 23, 0.94) 68%);
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  box-shadow:
+    inset 0 1px 0 0 rgba(251, 113, 133, 0.24),
+    inset 0 0 26px -16px rgba(244, 63, 94, 0.16),
+    0 22px 48px -24px rgba(0, 0, 0, 0.85),
+    0 10px 24px -16px rgba(244, 63, 94, 0.2);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-25d-interactive {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease;
+  will-change: transform;
+}
+
+.glass-25d-interactive:hover {
+  transform: translate3d(0, -2.5px, 0);
+  border-color: rgba(52, 211, 153, 0.38);
+  box-shadow:
+    inset 0 1px 0 0 rgba(110, 231, 183, 0.26),
+    0 24px 52px -22px rgba(0, 0, 0, 0.88),
+    0 12px 30px -16px rgba(16, 185, 129, 0.28);
+}
+
+.glass-25d-danger.glass-25d-interactive:hover {
+  border-color: rgba(251, 113, 133, 0.52);
+  box-shadow:
+    inset 0 1px 0 0 rgba(253, 164, 175, 0.32),
+    0 24px 52px -22px rgba(0, 0, 0, 0.88),
+    0 12px 30px -16px rgba(244, 63, 94, 0.3);
+}
+
+/* Architectural 2.5D spatial grid mask for spotlight heroes */
+.spatial-grid-mask {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 25%, #000 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 25%, #000 25%, transparent 80%);
+}
+
+/* Subtle GPU-composited radar pulse & ambient beam animations */
+@keyframes radarPulseRing {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes subtleFloatGlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+    opacity: 1;
+  }
+}
+
+.radar-pulse-ring {
+  animation: radarPulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.ambient-float-glow {
+  animation: subtleFloatGlow 6s ease-in-out infinite;
+}
+
+/* Respect prefers-reduced-motion strictly (WCAG 2.2 / 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .glass-25d-interactive:hover {
+    transform: none;
   }
 }
 
@@ -54,7 +202,7 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0f17;
+  background: #080c14;
 }
 ::-webkit-scrollbar-thumb {
   background: #1e293b;

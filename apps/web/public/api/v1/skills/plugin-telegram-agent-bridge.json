@@ -10,14 +10,15 @@
     "telegram",
     "bot",
     "automation",
-    "mena"
+    "mena",
+    "plugin"
   ],
   "owner": "skilltrust-mena",
   "repo": "telegram-commerce-plugin",
   "repoUrl": "https://github.com/skilltrust-mena/telegram-commerce-plugin",
   "license": "MIT",
   "githubStars": 195,
-  "installCmd": "npx skilltrust install plugin-telegram-agent-bridge",
+  "installCmd": "npx @skilltrust/cli install plugin-telegram-agent-bridge",
   "auditDepth": "deep-source",
   "verificationLevel": "source-scanned",
   "featured": true,
@@ -107,5 +108,5 @@
   "contentTruncated": false,
   "contentFull": "{\n  \"name\": \"telegram-commerce-plugin\",\n  \"description\": \"Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows.\",\n  \"license\": \"MIT\",\n  \"version\": \"1.1.0\",\n  \"capabilities\": [\n    \"skills\",\n    \"hooks\"\n  ]\n}",
   "contentPreview": "{\n  \"name\": \"telegram-commerce-plugin\",\n  \"description\": \"Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows.\",\n  \"license\": \"MIT\",\n  \"version\": \"1.1.0\",\n  \"capabilities\": [\n    \"skills\",\n    \"hooks\"\n  ]\n}",
-  "scannedAt": "2026-12-15T09:18:30.353Z"
+  "scannedAt": "2026-12-15T15:18:47.670Z"
 }

@@ -1,22 +1,22 @@
 {
-  "schemaVersion": "3.0.0",
-  "engineVersion": "3.0.0",
+  "schemaVersion": "3.1.0",
+  "engineVersion": "3.1.0",
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
   "lastCycleAt": "2026-12-15T09:00:46.541Z",
-  "syncedAt": "2026-12-15T09:18:35.690Z",
+  "syncedAt": "2026-12-15T15:18:56.280Z",
   "cyclesRun": 12,
-  "gitCommit": "12230d7",
+  "gitCommit": "37764cb",
   "metrics": {
-    "totalIndexed": 28134,
-    "sourceScanned": 10763,
-    "manifestScanned": 11185,
-    "metadataOnly": 6186,
-    "quarantined": 358,
+    "totalIndexed": 27186,
+    "sourceScanned": 7033,
+    "manifestScanned": 10365,
+    "metadataOnly": 9788,
+    "quarantined": 339,
     "discovered24x7": 583,
-    "crawlerUpgrades": 5496,
-    "unreachableDetected": 972
+    "crawlerUpgrades": 5495,
+    "unreachableDetected": 953
   },
   "recentDiscoveries": [
     {

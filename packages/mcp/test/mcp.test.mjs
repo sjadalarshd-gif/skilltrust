@@ -30,7 +30,7 @@ function runMcpSession(requests) {
   });
 }
 
-test('MCP server initializes, lists 4 tools, searches registry, and scans malicious input', async () => {
+test('MCP server initializes, lists 6 tools, searches registry, and scans malicious input', async () => {
   const res = await runMcpSession([
     { jsonrpc: '2.0', id: 1, method: 'initialize', params: {} },
     { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} },
@@ -53,7 +53,11 @@ test('MCP server initializes, lists 4 tools, searches registry, and scans malici
 
   assert.equal(res.length, 4);
   assert.equal(res[0].result.serverInfo.name, 'skilltrust-mcp');
-  assert.equal(res[1].result.tools.length, 4);
+  assert.equal(res[0].result.serverInfo.version, '3.2.0');
+  assert.equal(res[1].result.tools.length, 6);
+  const names = res[1].result.tools.map((t) => t.name);
+  assert.ok(names.includes('get_security_advisories'));
+  assert.ok(names.includes('check_drift_radar'));
 
   const searchPayload = JSON.parse(res[2].result.content[0].text);
   assert.ok(searchPayload.total >= 4);

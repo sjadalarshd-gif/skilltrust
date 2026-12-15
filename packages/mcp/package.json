@@ -1,6 +1,6 @@
 {
   "name": "@skilltrust/mcp",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "type": "module",
   "license": "MIT",
   "description": "SkillTrust MCP Server — Expose verified AI skill discovery, trust inspection, and security scanning directly to agents over stdio MCP",
@@ -24,6 +24,6 @@
     "test": "node --test test/mcp.test.mjs"
   },
   "dependencies": {
-    "@skilltrust/scanner": "3.1.0"
+    "@skilltrust/scanner": "3.2.0"
   }
 }

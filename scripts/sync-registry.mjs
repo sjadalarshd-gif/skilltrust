@@ -36,6 +36,7 @@ import {
   shardKeyForId,
 } from '../packages/scanner/dist/index.js';
 import { CANONICAL_CATEGORIES, categorySlug, normalizeCategory } from './taxonomy.mjs';
+import { generateAdvisoriesAndDrift } from './drift-radar.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -1316,6 +1317,7 @@ async function main() {
 
   // Step 3: Security-Scan EVERY artifact with Multi-Engine Scanner & Honest Verification Levels
   const compactItems = [];
+  const allFullDetails = [];
   const archivedUnreachable = [];
   const shards = new Map();
   const prevToolsHashes = loadToolsHashRegistry();
@@ -1500,6 +1502,7 @@ async function main() {
     const sk = compact.shard;
     if (!shards.has(sk)) shards.set(sk, {});
     shards.get(sk)[raw.id] = fullDetail;
+    allFullDetails.push(fullDetail);
 
     if (featuredIds.has(raw.id)) {
       fs.writeFileSync(path.join(SKILLS_DIR, `${raw.id}.json`), JSON.stringify(fullDetail, null, 2));
@@ -1550,6 +1553,17 @@ async function main() {
   }
 
   const nowIso = new Date().toISOString();
+
+  // Generate STSA Security Advisories (index.json + OSV 1.6.0 osv.json) & Longitudinal Drift Radar
+  const advisoryRadar = generateAdvisoriesAndDrift({
+    fullDetails: allFullDetails,
+    siteUrl: SITE_URL,
+    engineVersion: ENGINE_VERSION,
+    nowIso,
+    dataDir: DATA_DIR,
+    apiDir: API_DIR,
+    writeHistory: process.env.SKILLTRUST_WRITE_HISTORY !== '0' && process.env.SKILLTRUST_OFFLINE !== '1',
+  });
 
   // Write Canonical 16-Category Shards (/api/v1/categories/<slug>.json + /api/v1/categories/index.json)
   const byCategory = new Map();
@@ -1628,7 +1642,9 @@ async function main() {
     unaudited: compactItems.filter((e) => e.trust.grade === 'U').length,
     quarantined: compactItems.filter((e) => e.trust.quarantined).length,
     archivedUnreachable: archivedUnreachable.length,
-    rugPullsDetected,
+    rugPullsDetected: Math.max(rugPullsDetected, advisoryRadar.driftSummary.rugPulls),
+    advisories: advisoryRadar.advisoriesStats.total,
+    driftEvents: advisoryRadar.driftSummary.totalEvents,
     skills: compactItems.filter((e) => e.kind === 'skill').length,
     mcps: compactItems.filter((e) => e.kind === 'mcp').length,
     plugins: compactItems.filter((e) => e.kind === 'plugin').length,
@@ -1673,6 +1689,9 @@ async function main() {
       categoriesIndex: `${SITE_URL}/api/v1/categories/index.json`,
       categoryShardTemplate: `${SITE_URL}/api/v1/categories/{slug}.json`,
       archivedUnreachable: `${SITE_URL}/api/v1/archived-unreachable.json`,
+      advisories: `${SITE_URL}/api/v1/advisories/index.json`,
+      advisoriesOsv: `${SITE_URL}/api/v1/advisories/osv.json`,
+      driftRadar: `${SITE_URL}/api/v1/drift-radar.json`,
       transparency: `${SITE_URL}/api/v1/transparency.json`,
       shardTemplate: `${SITE_URL}/api/v1/shards/{firstChar}.json`,
       badgeShardTemplate: `${SITE_URL}/api/v1/badge-shards/{firstChar}.json`,
@@ -1779,6 +1798,9 @@ async function main() {
       artifactsSha256: {
         indexJson: indexSha256,
         catalogNdjson: catalogSha256,
+        advisoriesIndex: advisoryRadar.sha256.advisoriesIndex,
+        advisoriesOsv: advisoryRadar.sha256.advisoriesOsv,
+        driftRadar: advisoryRadar.sha256.driftRadar,
       },
     },
     methodology: {
@@ -1809,7 +1831,9 @@ async function main() {
       crawlerCacheUpgrades: cacheUpgradesApplied,
       unreachableReposDetected: unreachableReposCount,
       archivedUnreachable: archivedUnreachable.length,
-      rugPullsDetected,
+      rugPullsDetected: stats.rugPullsDetected,
+      advisoriesPublished: advisoryRadar.advisoriesStats.total,
+      driftEventsTracked: advisoryRadar.driftSummary.totalEvents,
       byVerificationLevel: verificationBreakdown,
       byKind: { skills: stats.skills, mcps: stats.mcps, plugins: stats.plugins },
       bySecurityStatus,
@@ -1901,6 +1925,27 @@ async function main() {
           responses: { '200': { description: 'Archived unreachable repositories list' } },
         },
       },
+      '/api/v1/advisories/index.json': {
+        get: {
+          operationId: 'getSecurityAdvisories',
+          summary: 'Fetch SkillTrust Security Advisories (STSA) catalog with severity, CWE & attack-type filters',
+          responses: { '200': { description: 'Bilingual STSA advisories catalog JSON' } },
+        },
+      },
+      '/api/v1/advisories/osv.json': {
+        get: {
+          operationId: 'getSecurityAdvisoriesOsv',
+          summary: 'Fetch OSV 1.6.0 compatible SkillTrust Security Advisories vulnerability feed',
+          responses: { '200': { description: 'OSV 1.6.0 vulnerability bundle JSON' } },
+        },
+      },
+      '/api/v1/drift-radar.json': {
+        get: {
+          operationId: 'getDriftRadar',
+          summary: 'Fetch longitudinal Rug-Pull & Trust Drift Radar timeline tracking grade, SHA-256, toolsHash & capability changes',
+          responses: { '200': { description: 'Drift radar telemetry & events JSON' } },
+        },
+      },
       '/api/v1/shards/{shard}.json': {
         get: {
           operationId: 'getRegistryShard',
@@ -1957,6 +2002,9 @@ async function main() {
     `- Complete JSON Index: ${SITE_URL}/api/v1/index.json`,
     `- Sharded Full Audit Details: ${SITE_URL}/api/v1/shards/{0-9|a-z|_}.json`,
     `- Streaming NDJSON Catalog: ${SITE_URL}/api/v1/catalog.ndjson`,
+    `- STSA Security Advisories (JSON): ${SITE_URL}/api/v1/advisories/index.json`,
+    `- STSA Advisories (OSV 1.6.0): ${SITE_URL}/api/v1/advisories/osv.json`,
+    `- Rug-Pull & Drift Radar: ${SITE_URL}/api/v1/drift-radar.json`,
     `- OpenAPI 3.1 Spec: ${SITE_URL}/api/v1/openapi.json`,
     `- Extended Agent Catalog: ${SITE_URL}/llms-full.txt`,
     `- RSS Feed: ${SITE_URL}/feed.xml`,
@@ -2035,6 +2083,9 @@ async function main() {
     { loc: `${SITE_URL}/llms.txt`, priority: '0.9', changefreq: 'daily' },
     { loc: `${SITE_URL}/llms-full.txt`, priority: '0.85', changefreq: 'daily' },
     { loc: `${SITE_URL}/feed.xml`, priority: '0.8', changefreq: 'daily' },
+    { loc: `${SITE_URL}/api/v1/advisories/index.json`, priority: '0.85', changefreq: 'daily' },
+    { loc: `${SITE_URL}/api/v1/advisories/osv.json`, priority: '0.85', changefreq: 'daily' },
+    { loc: `${SITE_URL}/api/v1/drift-radar.json`, priority: '0.85', changefreq: 'daily' },
     { loc: `${SITE_URL}/api/v1/openapi.json`, priority: '0.8', changefreq: 'weekly' },
     ...compactItems.slice(0, 200).map((item) => ({
       loc: `${SITE_URL}/?skill=${encodeURIComponent(item.id)}`,
@@ -2104,6 +2155,9 @@ async function main() {
     endpoints: {
       index: `${SITE_URL}/api/v1/index.json`,
       catalogNdjson: `${SITE_URL}/api/v1/catalog.ndjson`,
+      advisories: `${SITE_URL}/api/v1/advisories/index.json`,
+      advisoriesOsv: `${SITE_URL}/api/v1/advisories/osv.json`,
+      driftRadar: `${SITE_URL}/api/v1/drift-radar.json`,
       llmsTxt: `${SITE_URL}/llms.txt`,
       llmsFullTxt: `${SITE_URL}/llms-full.txt`,
       openapi: `${SITE_URL}/api/v1/openapi.json`,
@@ -2131,7 +2185,7 @@ async function main() {
   fs.writeFileSync(path.join(PUBLIC_DIR, '.nojekyll'), '');
 
   console.log(
-    `[SkillTrust Global Sync] Indexed ${stats.total.toLocaleString()} artifacts across ${stats.activeSources} ecosystems (MCPs: ${stats.mcps.toLocaleString()} | Skills: ${stats.skills.toLocaleString()} | Plugins: ${stats.plugins.toLocaleString()} | MENA: ${stats.mena}) | Verified: ${stats.verified} | Quarantined: ${stats.quarantined} | Shards: ${shards.size}`
+    `[SkillTrust Global Sync] Indexed ${stats.total.toLocaleString()} artifacts across ${stats.activeSources} ecosystems (MCPs: ${stats.mcps.toLocaleString()} | Skills: ${stats.skills.toLocaleString()} | Plugins: ${stats.plugins.toLocaleString()} | MENA: ${stats.mena}) | Verified: ${stats.verified} | Quarantined: ${stats.quarantined} | STSA Advisories: ${advisoryRadar.advisoriesStats.total} | Drift Events: ${advisoryRadar.driftSummary.totalEvents} | Shards: ${shards.size}`
   );
 }
 

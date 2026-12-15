@@ -1,0 +1,2263 @@
+{
+  "schemaVersion": "3.1.0",
+  "generatedAt": "2026-12-15T15:18:56.280Z",
+  "siteUrl": "https://sjadalarshd-gif.github.io/skilltrust",
+  "cyclesTracked": 2,
+  "historyStartedAt": "2026-12-15T14:25:32.824Z",
+  "summary": {
+    "monitoredArtifacts": 27198,
+    "sha256Pinned": 17398,
+    "toolsHashPinned": 0,
+    "totalEvents": 60,
+    "liveDriftEvents": 0,
+    "baselineAlerts": 60,
+    "rugPulls": 0,
+    "quarantineAlerts": 60,
+    "gradeDowngrades": 0,
+    "capabilityEscalations": 0,
+    "hashMutations": 0,
+    "recoveries": 0
+  },
+  "watchMetrics": {
+    "highRiskCapabilities": {
+      "shellExec": 1101,
+      "secretAccess": 2372,
+      "networkAccess": 15403,
+      "lethalTrifecta": 1330
+    }
+  },
+  "events": [
+    {
+      "eventId": "dr-e7c013e14570cd",
+      "timestamp": "2026-12-15T14:25:29.367Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "skill-agent-evals",
+      "title": "agent-evals",
+      "kind": "skill",
+      "owner": "sickn33",
+      "repo": "antigravity-awesome-skills/agent-evals",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/agent-evals",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-agent-evals",
+      "stsaId": "STSA-2026-0296",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: PI-001, PI-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: PI-001, PI-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "bc03648fc0d4d70f",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "PI-001",
+          "PI-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-ff630f4210593a",
+      "timestamp": "2026-12-15T14:25:25.397Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "skill-composiohq-composio-skills-webex-automation",
+      "title": "Webex Automation",
+      "kind": "skill",
+      "owner": "ComposioHQ",
+      "repo": "awesome-claude-skills/composio-skills-webex-automation",
+      "repoUrl": "https://github.com/ComposioHQ/awesome-claude-skills/blob/master/composio-skills/webex-automation/SKILL.md",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-composiohq-composio-skills-webex-automation",
+      "stsaId": "STSA-2026-0299",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: CMP-001.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: CMP-001.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "df87320cb8013429",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "CMP-001"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-a19a8ce539d86b",
+      "timestamp": "2026-12-15T14:25:24.194Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "skill-anthropics-skills-claude-api",
+      "title": "claude-api",
+      "kind": "skill",
+      "owner": "anthropics",
+      "repo": "skills/skills-claude-api",
+      "repoUrl": "https://github.com/anthropics/skills/blob/main/skills/claude-api/SKILL.md",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=skill-anthropics-skills-claude-api",
+      "stsaId": "STSA-2026-0297",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: CMP-001.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: CMP-001.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "d5907e45353aa67e",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "CMP-001"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-a220cd548574e8",
+      "timestamp": "2026-12-15T09:17:58.385Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-currents-dev-currents-mcp",
+      "title": "currents-dev/currents-mcp",
+      "kind": "mcp",
+      "owner": "currents-dev",
+      "repo": "currents-mcp",
+      "repoUrl": "https://github.com/currents-dev/currents-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-currents-dev-currents-mcp",
+      "stsaId": "STSA-2026-0206",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "b6af2a57ce8fe8f0",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-b9201bf9ba08af",
+      "timestamp": "2026-12-15T09:17:57.950Z",
+      "eventType": "quarantine-detected",
+      "severity": "high",
+      "isBaseline": true,
+      "artifactId": "mcp-anzar-ahsan-commits-api-shakedown",
+      "title": "anzar-ahsan-commits/api-shakedown",
+      "kind": "mcp",
+      "owner": "anzar-ahsan-commits",
+      "repo": "api-shakedown",
+      "repoUrl": "https://github.com/anzar-ahsan-commits/api-shakedown",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-anzar-ahsan-commits-api-shakedown",
+      "stsaId": "STSA-2026-0338",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 41/100) — rules: CMD-002, SUP-001, SUP-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 41/100) — القواعد: CMD-002, SUP-001, SUP-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 41,
+        "previousSha256": null,
+        "currentSha256": "d8a0d4e9cfa057cd",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "CMD-002",
+          "SUP-001",
+          "SUP-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-c45028b5471778",
+      "timestamp": "2026-12-15T09:17:57.744Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-mikusnuz-cws-mcp",
+      "title": "mikusnuz/cws-mcp",
+      "kind": "mcp",
+      "owner": "mikusnuz",
+      "repo": "cws-mcp",
+      "repoUrl": "https://github.com/mikusnuz/cws-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-mikusnuz-cws-mcp",
+      "stsaId": "STSA-2026-0241",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: DF-001.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: DF-001.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "489056d5ec7b2362",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "DF-001"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-ea0ba3367ddd56",
+      "timestamp": "2026-12-15T09:17:57.577Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-rushirb2001-cohors",
+      "title": "rushirb2001/cohors",
+      "kind": "mcp",
+      "owner": "rushirb2001",
+      "repo": "cohors",
+      "repoUrl": "https://github.com/rushirb2001/cohors",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-rushirb2001-cohors",
+      "stsaId": "STSA-2026-0050",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 23/100) — rules: CMD-001, CMD-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 23/100) — القواعد: CMD-001, CMD-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 23,
+        "previousSha256": null,
+        "currentSha256": "50f3d86d1ede7eee",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "CMD-001",
+          "CMD-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-ab50f3b89d11a6",
+      "timestamp": "2026-12-15T09:17:57.483Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-21st-dev-magic-mcp",
+      "title": "21st-dev/Magic-MCP",
+      "kind": "mcp",
+      "owner": "21st-dev",
+      "repo": "magic-mcp",
+      "repoUrl": "https://github.com/21st-dev/magic-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-21st-dev-magic-mcp",
+      "stsaId": "STSA-2026-0052",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: DF-001, SUP-001.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: DF-001, SUP-001.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "921a0f2305313e7c",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "DF-001",
+          "SUP-001"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-ee0bc15af8b339",
+      "timestamp": "2026-12-15T09:17:57.329Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-tatavarthitarun-nowsecure-mcp-server",
+      "title": "tatavarthitarun/nowsecure-mcp-server",
+      "kind": "mcp",
+      "owner": "tatavarthitarun",
+      "repo": "nowsecure-mcp-server",
+      "repoUrl": "https://github.com/tatavarthitarun/nowsecure-mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-tatavarthitarun-nowsecure-mcp-server",
+      "stsaId": "STSA-2026-0259",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "9a2bf948b1dcd997",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-0af20cf07089f0",
+      "timestamp": "2026-12-15T09:17:57.316Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-dusheh-myclaw-toolkit",
+      "title": "Dusheh/myclaw-toolkit",
+      "kind": "mcp",
+      "owner": "Dusheh",
+      "repo": "myclaw-toolkit",
+      "repoUrl": "https://github.com/Dusheh/myclaw-toolkit",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-dusheh-myclaw-toolkit",
+      "stsaId": "STSA-2026-0208",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "e6a57a512fb329aa",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-39fbfafb4616b5",
+      "timestamp": "2026-12-15T09:17:57.296Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-stellify-software-ltd-stellify-mcp",
+      "title": "Stellify-Software-Ltd/stellify-mcp",
+      "kind": "mcp",
+      "owner": "Stellify-Software-Ltd",
+      "repo": "stellify-mcp",
+      "repoUrl": "https://github.com/Stellify-Software-Ltd/stellify-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-stellify-software-ltd-stellify-mcp",
+      "stsaId": "STSA-2026-0258",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "7de074cadd0257d8",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-d35a74e56f0b99",
+      "timestamp": "2026-12-15T09:17:56.930Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-hernaninverso-eleata-verify-mcp",
+      "title": "hernaninverso/eleata-verify-mcp",
+      "kind": "mcp",
+      "owner": "hernaninverso",
+      "repo": "eleata-verify-mcp",
+      "repoUrl": "https://github.com/hernaninverso/eleata-verify-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-hernaninverso-eleata-verify-mcp",
+      "stsaId": "STSA-2026-0224",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "5f0e0990f21bbc6a",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-69dd81e57252ef",
+      "timestamp": "2026-12-15T09:17:56.481Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-yashshingvi-databricks-genie-mcp",
+      "title": "yashshingvi/databricks-genie-MCP",
+      "kind": "mcp",
+      "owner": "yashshingvi",
+      "repo": "databricks-genie-MCP",
+      "repoUrl": "https://github.com/yashshingvi/databricks-genie-MCP",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-yashshingvi-databricks-genie-mcp",
+      "stsaId": "STSA-2026-0051",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 23/100) — rules: CMD-001, CMD-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 23/100) — القواعد: CMD-001, CMD-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 23,
+        "previousSha256": null,
+        "currentSha256": "636f157ec3e0016c",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "CMD-001",
+          "CMD-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-44b89e4d434c21",
+      "timestamp": "2026-12-15T09:17:56.152Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-castaldo-solutions-mcp-vtenext",
+      "title": "Castaldo-Solutions/mcp-vtenext",
+      "kind": "mcp",
+      "owner": "Castaldo-Solutions",
+      "repo": "mcp-vtenext",
+      "repoUrl": "https://github.com/Castaldo-Solutions/mcp-vtenext",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-castaldo-solutions-mcp-vtenext",
+      "stsaId": "STSA-2026-0148",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "cebf4002f0a87fec",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-243430ee94dd51",
+      "timestamp": "2026-12-15T09:17:56.131Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-vinvuk-apiverket-mcp",
+      "title": "vinvuk/apiverket-mcp",
+      "kind": "mcp",
+      "owner": "vinvuk",
+      "repo": "apiverket-mcp",
+      "repoUrl": "https://github.com/vinvuk/apiverket-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-vinvuk-apiverket-mcp",
+      "stsaId": "STSA-2026-0267",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "4b26fe87774dc5c4",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-2b20631a018101",
+      "timestamp": "2026-12-15T09:17:55.996Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-ai-picsha-picsha",
+      "title": "Picsha AI",
+      "kind": "mcp",
+      "owner": "picsha-ai",
+      "repo": "mcp-server",
+      "repoUrl": "https://github.com/picsha-ai/mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-ai-picsha-picsha",
+      "stsaId": "STSA-2026-0085",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "1b957678c7dba92d",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-1a7c2f9bdaaaf6",
+      "timestamp": "2026-12-15T09:00:51.196Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-xing5-mcp-google-sheets",
+      "title": "xing5/mcp-google-sheets",
+      "kind": "mcp",
+      "owner": "xing5",
+      "repo": "mcp-google-sheets",
+      "repoUrl": "https://github.com/xing5/mcp-google-sheets",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-xing5-mcp-google-sheets",
+      "stsaId": "STSA-2026-0271",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: CMD-001.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: CMD-001.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "2e105c79a5dd0f9b",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "networkAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "CMD-001"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-c3978b08825923",
+      "timestamp": "2026-12-15T09:00:51.061Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-getmystadmin-urdb-mcp",
+      "title": "GetMystAdmin/urdb-mcp",
+      "kind": "mcp",
+      "owner": "GetMystAdmin",
+      "repo": "urdb-mcp",
+      "repoUrl": "https://github.com/GetMystAdmin/urdb-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-getmystadmin-urdb-mcp",
+      "stsaId": "STSA-2026-0218",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "8fe09476d6250cf9",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-237e04d436a94b",
+      "timestamp": "2026-12-15T09:00:50.983Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-stand-out-of-my-sun-diogenes-database-intelligence-mcp",
+      "title": "stand-out-of-my-sun/diogenes-database-intelligence-mcp",
+      "kind": "mcp",
+      "owner": "stand-out-of-my-sun",
+      "repo": "diogenes-database-intelligence-mcp",
+      "repoUrl": "https://github.com/stand-out-of-my-sun/diogenes-database-intelligence-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-stand-out-of-my-sun-diogenes-database-intelligence-mcp",
+      "stsaId": "STSA-2026-0257",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: DF-001.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: DF-001.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "62f5a1799e07b4ab",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "DF-001"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-2fc30eb812892a",
+      "timestamp": "2026-12-15T09:00:50.840Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-seob717-redash-mcp",
+      "title": "seob717/redash-mcp",
+      "kind": "mcp",
+      "owner": "seob717",
+      "repo": "redash-mcp",
+      "repoUrl": "https://github.com/seob717/redash-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-seob717-redash-mcp",
+      "stsaId": "STSA-2026-0251",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "64b5f00aa0af1f3d",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-4d0affe86e647f",
+      "timestamp": "2026-12-15T09:00:50.538Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-pab1it0-adx-mcp-server",
+      "title": "pab1it0/adx-mcp-server",
+      "kind": "mcp",
+      "owner": "pab1it0",
+      "repo": "adx-mcp-server",
+      "repoUrl": "https://github.com/pab1it0/adx-mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-pab1it0-adx-mcp-server",
+      "stsaId": "STSA-2026-0046",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 23/100) — rules: CMD-001, CMD-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 23/100) — القواعد: CMD-001, CMD-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 23,
+        "previousSha256": null,
+        "currentSha256": "3481c447842d25d8",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "CMD-001",
+          "CMD-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-339391633b57a4",
+      "timestamp": "2026-12-15T09:00:49.820Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-googleapis-genai-toolbox",
+      "title": "googleapis/genai-toolbox",
+      "kind": "mcp",
+      "owner": "googleapis",
+      "repo": "genai-toolbox",
+      "repoUrl": "https://github.com/googleapis/genai-toolbox",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-googleapis-genai-toolbox",
+      "stsaId": "STSA-2026-0220",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-001, SUP-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-001, SUP-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "cdb358377a5b173b",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-001",
+          "SUP-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-9e3de2d30a6d8c",
+      "timestamp": "2026-12-15T09:00:49.686Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-michael2150-flamerobin-mcp-server",
+      "title": "Michael2150/flamerobin-mcp-server",
+      "kind": "mcp",
+      "owner": "Michael2150",
+      "repo": "flamerobin-mcp-server",
+      "repoUrl": "https://github.com/Michael2150/flamerobin-mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-michael2150-flamerobin-mcp-server",
+      "stsaId": "STSA-2026-0044",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 23/100) — rules: CMD-001, CMD-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 23/100) — القواعد: CMD-001, CMD-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 23,
+        "previousSha256": null,
+        "currentSha256": "92eef39ae5628d82",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemWrite",
+          "networkAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "CMD-001",
+          "CMD-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-65fdbb665a26b5",
+      "timestamp": "2026-12-15T09:00:49.177Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-appwrite-mcp",
+      "title": "appwrite/mcp",
+      "kind": "mcp",
+      "owner": "appwrite",
+      "repo": "mcp",
+      "repoUrl": "https://github.com/appwrite/mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-appwrite-mcp",
+      "stsaId": "STSA-2026-0033",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 23/100) — rules: EXF-002, CMD-002, SUP-001.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 23/100) — القواعد: EXF-002, CMD-002, SUP-001.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 23,
+        "previousSha256": null,
+        "currentSha256": "6d26b87e5b58770d",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002",
+          "CMD-002",
+          "SUP-001"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-41f9deadb0f5a3",
+      "timestamp": "2026-12-15T09:00:49.172Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-antonorlov-mcp-postgres-server",
+      "title": "antonorlov/mcp-postgres-server",
+      "kind": "mcp",
+      "owner": "antonorlov",
+      "repo": "mcp-postgres-server",
+      "repoUrl": "https://github.com/antonorlov/mcp-postgres-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-antonorlov-mcp-postgres-server",
+      "stsaId": "STSA-2026-0124",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-001.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-001.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "469394963bb46fe4",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-001"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-b8b6d7dfb62be2",
+      "timestamp": "2026-12-15T09:00:48.858Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-sergehuber-inoyu-mcp-unomi-server",
+      "title": "sergehuber/inoyu-mcp-unomi-server",
+      "kind": "mcp",
+      "owner": "sergehuber",
+      "repo": "inoyu-mcp-unomi-server",
+      "repoUrl": "https://github.com/sergehuber/inoyu-mcp-unomi-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-sergehuber-inoyu-mcp-unomi-server",
+      "stsaId": "STSA-2026-0253",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002, SUP-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002, SUP-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "b63796125d3627ac",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002",
+          "SUP-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-35e11760a145c6",
+      "timestamp": "2026-12-15T09:00:48.796Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-skippedaga-yanifend-mcp",
+      "title": "skippedaga/yanifend-mcp",
+      "kind": "mcp",
+      "owner": "skippedaga",
+      "repo": "yanifend-mcp",
+      "repoUrl": "https://github.com/skippedaga/yanifend-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-skippedaga-yanifend-mcp",
+      "stsaId": "STSA-2026-0022",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 23/100) — rules: DF-001, EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 23/100) — القواعد: DF-001, EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 23,
+        "previousSha256": null,
+        "currentSha256": "32dab26e8e41419b",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "DF-001",
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-1a59d32c5bfabd",
+      "timestamp": "2026-12-15T09:00:48.427Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-inkwell-finance-dagon-mcp",
+      "title": "inkwell-finance/dagon-mcp",
+      "kind": "mcp",
+      "owner": "inkwell-finance",
+      "repo": "dagon-mcp",
+      "repoUrl": "https://github.com/inkwell-finance/dagon-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-inkwell-finance-dagon-mcp",
+      "stsaId": "STSA-2026-0225",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002, SUP-001.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002, SUP-001.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "6f4a94be79f78b94",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002",
+          "SUP-001"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-cf2f83f5b3e63f",
+      "timestamp": "2026-12-15T09:00:48.353Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-bodyegypt-lobbyvoices-mcp",
+      "title": "bodyegypt/lobbyvoices-mcp",
+      "kind": "mcp",
+      "owner": "bodyegypt",
+      "repo": "lobbyvoices-mcp",
+      "repoUrl": "https://github.com/bodyegypt/lobbyvoices-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-bodyegypt-lobbyvoices-mcp",
+      "stsaId": "STSA-2026-0034",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 23/100) — rules: EXF-002, AST-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 23/100) — القواعد: EXF-002, AST-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 23,
+        "previousSha256": null,
+        "currentSha256": "c5ff2e6ef2f41a19",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002",
+          "AST-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-af21d49722bac9",
+      "timestamp": "2026-12-15T09:00:48.271Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-zerodrop-dev-zerodrop-mcp",
+      "title": "zerodrop-dev/zerodrop-mcp",
+      "kind": "mcp",
+      "owner": "zerodrop-dev",
+      "repo": "zerodrop-mcp",
+      "repoUrl": "https://github.com/zerodrop-dev/zerodrop-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-zerodrop-dev-zerodrop-mcp",
+      "stsaId": "STSA-2026-0273",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "3088c6feff1268f5",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-bd811f986e8701",
+      "timestamp": "2026-12-15T09:00:48.084Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-wazionapps-mcp-server",
+      "title": "wazionapps/mcp-server",
+      "kind": "mcp",
+      "owner": "wazionapps",
+      "repo": "mcp-server",
+      "repoUrl": "https://github.com/wazionapps/mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-wazionapps-mcp-server",
+      "stsaId": "STSA-2026-0269",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "c023c7e9b514f744",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-5f0cab09884d89",
+      "timestamp": "2026-12-15T09:00:47.831Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-softeria-ms-365-mcp-server",
+      "title": "softeria/ms-365-mcp-server",
+      "kind": "mcp",
+      "owner": "softeria",
+      "repo": "ms-365-mcp-server",
+      "repoUrl": "https://github.com/softeria/ms-365-mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-softeria-ms-365-mcp-server",
+      "stsaId": "STSA-2026-0256",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "29094937a8cde160",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-02f07cb4b6332b",
+      "timestamp": "2026-12-15T09:00:47.427Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-co-nuway-nuway",
+      "title": "NUWAY",
+      "kind": "mcp",
+      "owner": "nuwayco",
+      "repo": "nuway-mcp",
+      "repoUrl": "https://github.com/nuwayco/nuway-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-co-nuway-nuway",
+      "stsaId": "STSA-2026-0156",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "1816203cd2973c30",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-c5a8e7a0e9c66c",
+      "timestamp": "2026-12-15T09:00:29.277Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-koala73-worldmonitor",
+      "title": "worldmonitor",
+      "kind": "mcp",
+      "owner": "koala73",
+      "repo": "worldmonitor",
+      "repoUrl": "https://github.com/koala73/worldmonitor",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-koala73-worldmonitor",
+      "stsaId": "STSA-2026-0230",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "ed9086f965115cd1",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-2f4b2d408d0ae6",
+      "timestamp": "2026-12-14T11:54:09.199Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-pingfyr-mcp",
+      "title": "Pingfyr/mcp",
+      "kind": "mcp",
+      "owner": "Pingfyr",
+      "repo": "mcp",
+      "repoUrl": "https://github.com/Pingfyr/mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-pingfyr-mcp",
+      "stsaId": "STSA-2026-0247",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "56a2d2e613dec818",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-21ebddc3f07b82",
+      "timestamp": "2026-12-14T11:54:09.188Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-phononx-cv-mcp-server",
+      "title": "PhononX/cv-mcp-server",
+      "kind": "mcp",
+      "owner": "PhononX",
+      "repo": "cv-mcp-server",
+      "repoUrl": "https://github.com/PhononX/cv-mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-phononx-cv-mcp-server",
+      "stsaId": "STSA-2026-0246",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "b7408e86ac28b1ed",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-4a1f44ae5e1167",
+      "timestamp": "2026-12-14T11:54:09.089Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-aeoess-mingle-mcp",
+      "title": "aeoess/mingle-mcp",
+      "kind": "mcp",
+      "owner": "aeoess",
+      "repo": "mingle-mcp",
+      "repoUrl": "https://github.com/aeoess/mingle-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-aeoess-mingle-mcp",
+      "stsaId": "STSA-2026-0054",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "36c082df53dd5d1a",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-f7cf3389878159",
+      "timestamp": "2026-12-14T11:54:08.992Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-sequenzy-mcp",
+      "title": "Sequenzy/mcp",
+      "kind": "mcp",
+      "owner": "Sequenzy",
+      "repo": "mcp",
+      "repoUrl": "https://github.com/Sequenzy/mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-sequenzy-mcp",
+      "stsaId": "STSA-2026-0252",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "a65d17a541de2fb7",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-31e4768b25f67b",
+      "timestamp": "2026-12-14T11:54:08.961Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-multimail-dev-mcp-server",
+      "title": "multimail-dev/mcp-server",
+      "kind": "mcp",
+      "owner": "multimail-dev",
+      "repo": "mcp-server",
+      "repoUrl": "https://github.com/multimail-dev/mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-multimail-dev-mcp-server",
+      "stsaId": "STSA-2026-0242",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "408016cd1a976117",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-a5aed6bfb884b0",
+      "timestamp": "2026-12-14T11:54:08.753Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-lettio-eu-mcp",
+      "title": "lettio-eu/mcp",
+      "kind": "mcp",
+      "owner": "lettio-eu",
+      "repo": "mcp",
+      "repoUrl": "https://github.com/lettio-eu/mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-lettio-eu-mcp",
+      "stsaId": "STSA-2026-0234",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "74219d33347b7edc",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-3bb49371b83eb6",
+      "timestamp": "2026-12-14T11:54:08.422Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-virtualsms-io-mcp-server",
+      "title": "virtualsms-io/mcp-server",
+      "kind": "mcp",
+      "owner": "virtualsms-io",
+      "repo": "mcp-server",
+      "repoUrl": "https://github.com/virtualsms-io/mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-virtualsms-io-mcp-server",
+      "stsaId": "STSA-2026-0268",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "8120b7d9d28679b9",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-423aab8fe89441",
+      "timestamp": "2026-12-14T11:54:08.358Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-rchanllc-joltsms-mcp-server",
+      "title": "rchanllc/joltsms-mcp-server",
+      "kind": "mcp",
+      "owner": "rchanllc",
+      "repo": "joltsms-mcp-server",
+      "repoUrl": "https://github.com/rchanllc/joltsms-mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-rchanllc-joltsms-mcp-server",
+      "stsaId": "STSA-2026-0248",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "e4e574752c92f7de",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-24095b3ccac264",
+      "timestamp": "2026-12-14T11:54:08.331Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-thesameabramovych-qmailing-mcp-server",
+      "title": "TheSameAbramovych/qmailing-mcp-server",
+      "kind": "mcp",
+      "owner": "TheSameAbramovych",
+      "repo": "qmailing-mcp-server",
+      "repoUrl": "https://github.com/TheSameAbramovych/qmailing-mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-thesameabramovych-qmailing-mcp-server",
+      "stsaId": "STSA-2026-0262",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "b1a913b99acd01bd",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-aac883bb6ebdb7",
+      "timestamp": "2026-12-14T11:54:07.890Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-gotoolkits-mcp-wecombot-server",
+      "title": "gotoolkits/wecombot",
+      "kind": "mcp",
+      "owner": "gotoolkits",
+      "repo": "mcp-wecombot-server",
+      "repoUrl": "https://github.com/gotoolkits/mcp-wecombot-server.git",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-gotoolkits-mcp-wecombot-server",
+      "stsaId": "STSA-2026-0221",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "68cfc36183d5bac0",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "networkAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-108724d1c15743",
+      "timestamp": "2026-12-14T11:54:07.836Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-gitmotion-ntfy-me-mcp",
+      "title": "gitmotion/ntfy-me-mcp",
+      "kind": "mcp",
+      "owner": "gitmotion",
+      "repo": "ntfy-me-mcp",
+      "repoUrl": "https://github.com/gitmotion/ntfy-me-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-gitmotion-ntfy-me-mcp",
+      "stsaId": "STSA-2026-0219",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "04baca22f31bf8fd",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-c54a3f2d8a4357",
+      "timestamp": "2026-12-14T11:54:07.802Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-geiserx-telegram-archive-mcp",
+      "title": "GeiserX/telegram-archive-mcp",
+      "kind": "mcp",
+      "owner": "GeiserX",
+      "repo": "telegram-archive-mcp",
+      "repoUrl": "https://github.com/GeiserX/telegram-archive-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-geiserx-telegram-archive-mcp",
+      "stsaId": "STSA-2026-0216",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "32da0a88bf0d8d35",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-13723a08b37f8f",
+      "timestamp": "2026-12-14T11:54:07.708Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-expertvagabond-solmail-mcp",
+      "title": "ExpertVagabond/solmail-mcp",
+      "kind": "mcp",
+      "owner": "ExpertVagabond",
+      "repo": "solmail-mcp",
+      "repoUrl": "https://github.com/ExpertVagabond/solmail-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-expertvagabond-solmail-mcp",
+      "stsaId": "STSA-2026-0019",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 23/100) — rules: DF-001, EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 23/100) — القواعد: DF-001, EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 23,
+        "previousSha256": null,
+        "currentSha256": "c7dc1db6f8adfa43",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "DF-001",
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-dd8ff67b6e9fa4",
+      "timestamp": "2026-12-14T11:54:07.690Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-fastalertnow-mcp-server",
+      "title": "FastAlertNow/mcp-server",
+      "kind": "mcp",
+      "owner": "FastAlertNow",
+      "repo": "mcp-server",
+      "repoUrl": "https://github.com/FastAlertNow/mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-fastalertnow-mcp-server",
+      "stsaId": "STSA-2026-0210",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "b9a144558d21c677",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-2bd90f88934d03",
+      "timestamp": "2026-12-14T11:54:07.232Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-arpitbatra123-mcp-googletasks",
+      "title": "arpitbatra123/mcp-googletasks",
+      "kind": "mcp",
+      "owner": "arpitbatra123",
+      "repo": "mcp-googletasks",
+      "repoUrl": "https://github.com/arpitbatra123/mcp-googletasks",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-arpitbatra123-mcp-googletasks",
+      "stsaId": "STSA-2026-0140",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "fdf7861e4ce2a6bd",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-f5187b3a6e8a41",
+      "timestamp": "2026-12-14T11:54:06.977Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-easton-ou-rootpilot-mcp",
+      "title": "Easton-OU/rootpilot-mcp",
+      "kind": "mcp",
+      "owner": "Easton-OU",
+      "repo": "rootpilot-mcp",
+      "repoUrl": "https://github.com/Easton-OU/rootpilot-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-easton-ou-rootpilot-mcp",
+      "stsaId": "STSA-2026-0209",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "8b980eb0bbc2b953",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-97f49cb6388ad9",
+      "timestamp": "2026-12-14T11:54:06.851Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-hasanjahidul-terminal-history-mcp",
+      "title": "HasanJahidul/terminal-history-mcp",
+      "kind": "mcp",
+      "owner": "HasanJahidul",
+      "repo": "terminal-history-mcp",
+      "repoUrl": "https://github.com/HasanJahidul/terminal-history-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-hasanjahidul-terminal-history-mcp",
+      "stsaId": "STSA-2026-0223",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "0ea1148b8ec2eebe",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-7499bbcb1b60e4",
+      "timestamp": "2026-12-14T11:54:06.476Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-aicommander-dev-aicommander",
+      "title": "AICommander-dev/aicommander",
+      "kind": "mcp",
+      "owner": "AICommander-dev",
+      "repo": "aicommander",
+      "repoUrl": "https://github.com/AICommander-dev/aicommander",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-aicommander-dev-aicommander",
+      "stsaId": "STSA-2026-0119",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "92266af30667f4b6",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "networkAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-7aebc5d01984ff",
+      "timestamp": "2026-12-14T11:54:06.466Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-vibekit-bot-vibekit-mcp",
+      "title": "VibeKit-Bot/vibekit-mcp",
+      "kind": "mcp",
+      "owner": "VibeKit-Bot",
+      "repo": "vibekit-mcp",
+      "repoUrl": "https://github.com/VibeKit-Bot/vibekit-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-vibekit-bot-vibekit-mcp",
+      "stsaId": "STSA-2026-0265",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "488be56b8fe09526",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-4aea9b6329a898",
+      "timestamp": "2026-12-14T11:54:06.194Z",
+      "eventType": "quarantine-detected",
+      "severity": "high",
+      "isBaseline": true,
+      "artifactId": "mcp-sunflowerslwtech-mcp-creator-growth",
+      "title": "SunflowersLwtech/mcpcreatorgrowth",
+      "kind": "mcp",
+      "owner": "SunflowersLwtech",
+      "repo": "mcp_creator_growth",
+      "repoUrl": "https://github.com/SunflowersLwtech/mcp_creator_growth",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-sunflowerslwtech-mcp-creator-growth",
+      "stsaId": "STSA-2026-0337",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 39/100) — rules: CMD-002, CMD-005.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 39/100) — القواعد: CMD-002, CMD-005.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 39,
+        "previousSha256": null,
+        "currentSha256": "f63683d775743499",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "CMD-002",
+          "CMD-005"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-f8d6b043040b6c",
+      "timestamp": "2026-12-14T11:54:05.806Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-oraios-serena",
+      "title": "oraios/serena",
+      "kind": "mcp",
+      "owner": "oraios",
+      "repo": "serena",
+      "repoUrl": "https://github.com/oraios/serena",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-oraios-serena",
+      "stsaId": "STSA-2026-0045",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 23/100) — rules: CMD-001, CMD-002, SUP-001.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 23/100) — القواعد: CMD-001, CMD-002, SUP-001.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 23,
+        "previousSha256": null,
+        "currentSha256": "2d1aa7e6c68ebaea",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "CMD-001",
+          "CMD-002",
+          "SUP-001"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-3bab00ea37bc4d",
+      "timestamp": "2026-12-14T09:14:13.119Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-freema-openclaw-mcp",
+      "title": "freema/openclaw-mcp",
+      "kind": "mcp",
+      "owner": "freema",
+      "repo": "openclaw-mcp",
+      "repoUrl": "https://github.com/freema/openclaw-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-freema-openclaw-mcp",
+      "stsaId": "STSA-2026-0040",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 23/100) — rules: EXF-002, CMD-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 23/100) — القواعد: EXF-002, CMD-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 23,
+        "previousSha256": null,
+        "currentSha256": "db61dc1f004e4f55",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002",
+          "CMD-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-e9c739694448fe",
+      "timestamp": "2026-12-14T09:14:12.236Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-woobox-hatchable-mcp",
+      "title": "Woobox/hatchable-mcp",
+      "kind": "mcp",
+      "owner": "Woobox",
+      "repo": "hatchable-mcp",
+      "repoUrl": "https://github.com/Woobox/hatchable-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-woobox-hatchable-mcp",
+      "stsaId": "STSA-2026-0270",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "35b9afa965a109da",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "networkAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-2ca874684f9fd3",
+      "timestamp": "2026-12-14T09:14:12.077Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-stevysmith-stacktree-mcp",
+      "title": "stevysmith/stacktree-mcp",
+      "kind": "mcp",
+      "owner": "stevysmith",
+      "repo": "stacktree-mcp",
+      "repoUrl": "https://github.com/stevysmith/stacktree-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-stevysmith-stacktree-mcp",
+      "stsaId": "STSA-2026-0023",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 23/100) — rules: DF-001, EXF-002, SUP-001.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 23/100) — القواعد: DF-001, EXF-002, SUP-001.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 23,
+        "previousSha256": null,
+        "currentSha256": "5aacbf137f8f583c",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "DF-001",
+          "EXF-002",
+          "SUP-001"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-46fdd62140d71d",
+      "timestamp": "2026-12-14T09:14:12.026Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-trackerfitness729-jpg-sitelauncher-mcp-server",
+      "title": "trackerfitness729-jpg/sitelauncher-mcp-server",
+      "kind": "mcp",
+      "owner": "trackerfitness729-jpg",
+      "repo": "sitelauncher-mcp-server",
+      "repoUrl": "https://github.com/trackerfitness729-jpg/sitelauncher-mcp-server",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-trackerfitness729-jpg-sitelauncher-mcp-server",
+      "stsaId": "STSA-2026-0263",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "6e8068111e9e781f",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    },
+    {
+      "eventId": "dr-bf19123a3f87e6",
+      "timestamp": "2026-12-14T09:14:11.812Z",
+      "eventType": "quarantine-detected",
+      "severity": "critical",
+      "isBaseline": true,
+      "artifactId": "mcp-roybogs-portveil-mcp",
+      "title": "roybogs/portveil-mcp",
+      "kind": "mcp",
+      "owner": "roybogs",
+      "repo": "portveil-mcp",
+      "repoUrl": "https://github.com/roybogs/portveil-mcp",
+      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=mcp-roybogs-portveil-mcp",
+      "stsaId": "STSA-2026-0250",
+      "summary": "Baseline source audit quarantined artifact (Grade F · 25/100) — rules: EXF-002.",
+      "summaryAr": "عزل أمني عند فحص المصدر الأساسي (تقدير F · 25/100) — القواعد: EXF-002.",
+      "changes": {
+        "previousGrade": null,
+        "currentGrade": "F",
+        "previousScore": null,
+        "currentScore": 25,
+        "previousSha256": null,
+        "currentSha256": "098092eb7ca80a1b",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [
+          "shellExec",
+          "filesystemRead",
+          "filesystemWrite",
+          "networkAccess",
+          "secretAccess"
+        ],
+        "removedCapabilities": [],
+        "newRules": [
+          "EXF-002"
+        ]
+      }
+    }
+  ]
+}

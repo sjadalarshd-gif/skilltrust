@@ -14,11 +14,11 @@
     <title>SkillTrust — The Broadest &amp; Most Trusted Global AI Agent Skills, MCP Servers &amp; Plugins Security Registry</title>
     <meta
       name="description"
-      content="Discover and verify 26,000+ AI agent skills (SKILL.md), MCP servers, and AI plugins with deterministic zero-LLM security auditing, SHA-256 integrity pinning, 4-pillar trust scores (A–F), and Quarantine protection. Built for developers and autonomous agents in English &amp; Arabic."
+      content="Discover and verify 28,000+ AI agent skills (SKILL.md), MCP servers, and AI plugins with deterministic zero-LLM security auditing, STSA/OSV 1.6 security advisories, Rug-Pull &amp; Drift Radar, SHA-256 integrity pinning, and Quarantine protection in English &amp; Arabic."
     />
     <meta
       name="keywords"
-      content="SkillTrust, AI agent skills, SKILL.md registry, MCP servers directory, Model Context Protocol, AI plugins, Claude Code skills, Cursor rules, Antigravity skills, zero-LLM security scanner, SHA-256 verification, llms.txt, مهارات الذكاء الاصطناعي, خوادم MCP, فحص أمان الوكلاء"
+      content="SkillTrust, AI agent skills, SKILL.md registry, MCP servers directory, Model Context Protocol, AI plugins, STSA security advisories, OSV 1.6, rug-pull radar, SARIF 2.1.0, Claude Code skills, Cursor rules, Windsurf, Codex, OpenCode, Antigravity skills, zero-LLM security scanner, SHA-256 verification, skilltrust.lock, llms.txt, مهارات الذكاء الاصطناعي, خوادم MCP, فحص أمان الوكلاء"
     />
 
     <!-- Canonical & Bilingual Hreflang -->
@@ -39,7 +39,7 @@
     <meta property="og:title" content="SkillTrust — The Broadest &amp; Most Trusted AI Skills, MCP &amp; Plugins Security Registry" />
     <meta
       property="og:description"
-      content="26,000+ security-audited AI agent skills (SKILL.md), MCP servers &amp; plugins from 20+ open ecosystems. Deterministic 4-pillar Trust Score, SHA-256 pinning, CLI, MCP server &amp; live browser scanner."
+      content="28,000+ security-audited AI agent skills (SKILL.md), MCP servers &amp; plugins across 20+ open ecosystems. Live STSA/OSV 1.6 advisories, Rug-Pull Drift Radar, SHA-256 lockfiles, CLI, GitHub Action &amp; MCP server."
     />
     <meta property="og:image" content="https://sjadalarshd-gif.github.io/skilltrust/og-card.png" />
     <meta property="og:image:width" content="1200" />
@@ -53,7 +53,7 @@
     <meta name="twitter:title" content="SkillTrust — Global AI Agent Skills, MCP &amp; Plugins Security Registry" />
     <meta
       name="twitter:description"
-      content="The broadest zero-LLM security-audited directory of 26,000+ AI agent skills, MCP servers &amp; plugins with SHA-256 pinning and Quarantine protection."
+      content="The broadest zero-LLM security-audited directory of 28,000+ AI agent skills, MCP servers &amp; plugins with STSA/OSV 1.6 advisories, Rug-Pull Drift Radar, and SHA-256 pinning."
     />
     <meta name="twitter:image" content="https://sjadalarshd-gif.github.io/skilltrust/og-card.png" />
 
@@ -68,7 +68,7 @@
             "alternateName": "سكل ترست — SkillTrust Global Security Registry",
             "url": "https://sjadalarshd-gif.github.io/skilltrust/",
             "inLanguage": ["en", "ar"],
-            "description": "Global zero-LLM security-audited registry indexing 26,000+ AI agent skills (SKILL.md), MCP servers, and AI plugins with SHA-256 integrity pinning.",
+            "description": "Global zero-LLM security-audited registry indexing 28,000+ AI agent skills (SKILL.md), MCP servers, and AI plugins with STSA/OSV 1.6 advisories, Rug-Pull Drift Radar, and SHA-256 integrity pinning.",
             "potentialAction": {
               "@type": "SearchAction",
               "target": "https://sjadalarshd-gif.github.io/skilltrust/?q={search_term_string}",
@@ -79,16 +79,50 @@
             "@type": "DataCatalog",
             "name": "SkillTrust Global AI Agent Skills, MCP Servers & Plugins Catalog",
             "url": "https://sjadalarshd-gif.github.io/skilltrust/",
-            "description": "Continuously synchronized open catalog of SKILL.md agent skills, Model Context Protocol (MCP) servers, and AI agent plugins with deterministic 4-pillar trust scores.",
+            "description": "Continuously synchronized open catalog of 28,000+ SKILL.md agent skills, Model Context Protocol (MCP) servers, and AI agent plugins with deterministic trust scores, OSV 1.6 advisories, and longitudinal SHA-256 drift telemetry.",
             "dataset": [
               {
                 "@type": "Dataset",
                 "name": "SkillTrust JSON Registry Index",
-                "description": "Complete machine-readable JSON index of audited AI agent skills, MCP servers, and plugins.",
+                "description": "Complete machine-readable JSON index of 28,000+ audited AI agent skills, MCP servers, and plugins.",
+                "license": "https://opensource.org/licenses/MIT",
                 "distribution": {
                   "@type": "DataDownload",
+                  "name": "Registry Index JSON",
                   "encodingFormat": "application/json",
                   "contentUrl": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/index.json"
+                }
+              },
+              {
+                "@type": "Dataset",
+                "name": "SkillTrust Security Advisories (STSA & OSV 1.6 Feed)",
+                "description": "Deterministic security advisories (STSA-2026-XXXX) exported in Open Source Vulnerabilities (OSV 1.6.0) JSON format covering prompt injection, tainted dataflow, secret exfiltration, and command execution across AI skills and MCP servers.",
+                "license": "https://opensource.org/licenses/MIT",
+                "distribution": [
+                  {
+                    "@type": "DataDownload",
+                    "name": "STSA OSV 1.6.0 Vulnerability Feed",
+                    "encodingFormat": "application/json",
+                    "contentUrl": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/advisories/osv.json"
+                  },
+                  {
+                    "@type": "DataDownload",
+                    "name": "STSA Enriched Advisories Index",
+                    "encodingFormat": "application/json",
+                    "contentUrl": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/advisories/index.json"
+                  }
+                ]
+              },
+              {
+                "@type": "Dataset",
+                "name": "SkillTrust Rug-Pull & Capability Drift Radar",
+                "description": "Longitudinal SHA-256 hash mutation, capability escalation, lethal-trifecta posture, and grade-downgrade telemetry across 28,000+ monitored AI agent artifacts.",
+                "license": "https://opensource.org/licenses/MIT",
+                "distribution": {
+                  "@type": "DataDownload",
+                  "name": "Rug-Pull & Drift Radar JSON Feed",
+                  "encodingFormat": "application/json",
+                  "contentUrl": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/drift-radar.json"
                 }
               }
             ]

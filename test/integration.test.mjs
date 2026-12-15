@@ -39,7 +39,7 @@ function callMcpInspect(id) {
   });
 }
 
-test('Integration: all workspace package.json files are aligned at version 3.1.0', () => {
+test('Integration: all workspace package.json files and inter-workspace refs are aligned at version 3.2.0', () => {
   const files = [
     'package.json',
     'packages/scanner/package.json',
@@ -49,14 +49,30 @@ test('Integration: all workspace package.json files are aligned at version 3.1.0
   ];
   for (const rel of files) {
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
-    assert.equal(pkg.version, '3.1.0', `${rel} must be version 3.1.0`);
+    assert.equal(pkg.version, '3.2.0', `${rel} must be version 3.2.0`);
   }
+  for (const rel of ['packages/cli/package.json', 'packages/mcp/package.json', 'apps/web/package.json']) {
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+    assert.equal(
+      pkg.dependencies?.['@skilltrust/scanner'],
+      '3.2.0',
+      `${rel} must pin @skilltrust/scanner to 3.2.0`
+    );
+  }
+  const scannerPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/scanner/package.json'), 'utf8'));
+  assert.ok(
+    String(scannerPkg.scripts?.test || '').includes('test/v32-hardening.test.mjs'),
+    'packages/scanner/package.json test script must run test/v32-hardening.test.mjs'
+  );
 });
 
 test('Integration: transparency.json arithmetic reconciles 100% and SHA-256 build digests match disk', () => {
   const transparency = JSON.parse(fs.readFileSync(path.join(API_DIR, 'transparency.json'), 'utf8'));
   const indexBuf = fs.readFileSync(path.join(API_DIR, 'index.json'));
   const catalogBuf = fs.readFileSync(path.join(API_DIR, 'catalog.ndjson'));
+  const advIndexBuf = fs.readFileSync(path.join(API_DIR, 'advisories', 'index.json'));
+  const advOsvBuf = fs.readFileSync(path.join(API_DIR, 'advisories', 'osv.json'));
+  const driftBuf = fs.readFileSync(path.join(API_DIR, 'drift-radar.json'));
 
   const c = transparency.counts;
   const levelSum =
@@ -84,10 +100,13 @@ test('Integration: transparency.json arithmetic reconciles 100% and SHA-256 buil
   assert.equal(qSum, c.bySecurityStatus.quarantined, 'quarantinedByTier must sum exactly to quarantined');
   assert.equal(c.reconciliation.matchesUniqueArtifacts, true);
 
-  const actualIndexSha = crypto.createHash('sha256').update(indexBuf).digest('hex');
-  const actualCatalogSha = crypto.createHash('sha256').update(catalogBuf).digest('hex');
-  assert.equal(transparency.buildProvenance.artifactsSha256.indexJson, actualIndexSha);
-  assert.equal(transparency.buildProvenance.artifactsSha256.catalogNdjson, actualCatalogSha);
+  const sha256Of = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+  const digests = transparency.buildProvenance.artifactsSha256;
+  assert.equal(digests.indexJson, sha256Of(indexBuf));
+  assert.equal(digests.catalogNdjson, sha256Of(catalogBuf));
+  assert.equal(digests.advisoriesIndex, sha256Of(advIndexBuf));
+  assert.equal(digests.advisoriesOsv, sha256Of(advOsvBuf));
+  assert.equal(digests.driftRadar, sha256Of(driftBuf));
   assert.ok(transparency.buildProvenance.gitCommit.length >= 7);
 });
 
@@ -398,4 +417,181 @@ test('Integration: action.yml & publish-npm.yml pass GitHub Actions security har
   for (const pkg of ['scanner', 'cli', 'mcp']) {
     assert.ok(fs.existsSync(path.join(ROOT, 'packages', pkg, 'README.md')), `packages/${pkg}/README.md must exist`);
   }
+});
+
+test('Integration v3.2: STSA advisories/index.json and OSV 1.6.0 advisories/osv.json match schema & reconcile 1:1', () => {
+  const adv = JSON.parse(fs.readFileSync(path.join(API_DIR, 'advisories', 'index.json'), 'utf8'));
+  const osv = JSON.parse(fs.readFileSync(path.join(API_DIR, 'advisories', 'osv.json'), 'utf8'));
+
+  assert.equal(adv.spec, 'STSA-1.0');
+  assert.equal(adv.osvSchemaVersion, '1.6.0');
+  assert.ok(Array.isArray(adv.advisories) && adv.advisories.length >= 1);
+  assert.equal(adv.stats.total, adv.advisories.length);
+
+  const sevSum =
+    (adv.stats.bySeverity.critical || 0) +
+    (adv.stats.bySeverity.high || 0) +
+    (adv.stats.bySeverity.medium || 0) +
+    (adv.stats.bySeverity.low || 0);
+  assert.equal(sevSum, adv.stats.total, 'bySeverity must sum exactly to advisories total');
+
+  const kindSum =
+    (adv.stats.byKind.mcp || 0) + (adv.stats.byKind.skill || 0) + (adv.stats.byKind.plugin || 0);
+  assert.equal(kindSum, adv.stats.total, 'byKind must sum exactly to advisories total');
+  assert.ok(Array.isArray(adv.attackTypes) && adv.attackTypes.length >= 1);
+
+  const seenIds = new Set();
+  const secretLeakRe =
+    /\b(ghp|gho|ghu|ghs|ghr|github_pat)_[A-Za-z0-9_]{12,}\b|\b(sk-[A-Za-z0-9_-]{12,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{20,})\b/;
+
+  for (const entry of adv.advisories) {
+    assert.match(entry.id, /^STSA-\d{4}-\d{4,}$/, `Invalid STSA ID format: ${entry.id}`);
+    assert.equal(seenIds.has(entry.id), false, `Duplicate STSA ID: ${entry.id}`);
+    seenIds.add(entry.id);
+    assert.ok(['critical', 'high', 'medium', 'low'].includes(entry.severity));
+    assert.match(entry.cvssVector, /^CVSS:3\.1\//);
+    assert.match(entry.sha256, /^[a-f0-9]{64}$/);
+    assert.ok(entry.skillUrl.startsWith('https://'));
+    assert.ok(entry.repoUrl === null || entry.repoUrl.startsWith('https://'));
+    assert.ok(Array.isArray(entry.findings) && entry.findings.length >= 1);
+    for (const f of entry.findings) {
+      if (f.snippet) {
+        assert.equal(secretLeakRe.test(f.snippet), false, `Unredacted secret found in ${entry.id}`);
+      }
+    }
+  }
+  assert.ok(
+    adv.advisories.some((a) => /^STSA-2026-\d{4,}$/.test(a.id)),
+    'Advisories must include canonical STSA-2026-XXXX identifiers'
+  );
+
+  // Verify OSV 1.6.0 feed parity
+  assert.equal(osv.schema_version, '1.6.0');
+  assert.equal(osv.count, adv.advisories.length);
+  assert.equal(osv.vulnerabilities.length, adv.advisories.length);
+
+  for (let i = 0; i < osv.vulnerabilities.length; i++) {
+    const v = osv.vulnerabilities[i];
+    const a = adv.advisories[i];
+    assert.equal(v.schema_version, '1.6.0');
+    assert.equal(v.id, a.id);
+    assert.equal(Number.isNaN(Date.parse(v.published)), false);
+    assert.equal(Number.isNaN(Date.parse(v.modified)), false);
+    assert.equal(v.severity?.[0]?.type, 'CVSS_V3');
+    assert.equal(v.affected?.[0]?.package?.ecosystem, 'SkillTrust');
+    assert.ok(Array.isArray(v.references) && v.references.length >= 1);
+  }
+});
+
+test('Integration v3.2: drift-radar.json longitudinal structure and telemetry reconcile accurately', () => {
+  const adv = JSON.parse(fs.readFileSync(path.join(API_DIR, 'advisories', 'index.json'), 'utf8'));
+  const drift = JSON.parse(fs.readFileSync(path.join(API_DIR, 'drift-radar.json'), 'utf8'));
+  const advIds = new Set(adv.advisories.map((a) => a.id));
+
+  assert.ok(drift.cyclesTracked >= 1);
+  assert.equal(Number.isNaN(Date.parse(drift.generatedAt)), false);
+  assert.equal(Number.isNaN(Date.parse(drift.historyStartedAt)), false);
+
+  const s = drift.summary;
+  assert.ok(s.monitoredArtifacts > 0);
+  assert.ok(s.sha256Pinned >= 0 && s.sha256Pinned <= s.monitoredArtifacts);
+  assert.equal(s.totalEvents, drift.events.length);
+  assert.equal(s.liveDriftEvents + s.baselineAlerts, s.totalEvents);
+  assert.ok(s.rugPulls >= 0 && s.quarantineAlerts >= 0);
+
+  const caps = drift.watchMetrics?.highRiskCapabilities;
+  assert.ok(caps && typeof caps.shellExec === 'number' && typeof caps.secretAccess === 'number');
+  assert.ok(typeof caps.networkAccess === 'number' && typeof caps.lethalTrifecta === 'number');
+  assert.ok(caps.lethalTrifecta <= caps.secretAccess);
+  assert.ok(caps.lethalTrifecta <= caps.networkAccess);
+
+  for (const ev of drift.events) {
+    assert.ok(ev.eventId && ev.eventType && ev.artifactId);
+    assert.equal(Number.isNaN(Date.parse(ev.timestamp)), false);
+    assert.ok(ev.repoUrl === null || ev.repoUrl.startsWith('https://'));
+    assert.ok(ev.changes && typeof ev.changes.currentGrade === 'string');
+    assert.ok(Array.isArray(ev.changes.addedCapabilities));
+    assert.ok(Array.isArray(ev.changes.removedCapabilities));
+    assert.ok(Array.isArray(ev.changes.newRules));
+    if (ev.stsaId) {
+      assert.match(ev.stsaId, /^STSA-\d{4}-\d{4,}$/);
+      assert.ok(advIds.has(ev.stsaId), `Drift event stsaId ${ev.stsaId} must resolve in advisories/index.json`);
+    }
+  }
+});
+
+test('Integration v3.2: action.yml meets GitHub Marketplace metadata & composite contract', () => {
+  const actionYml = fs.readFileSync(path.join(ROOT, 'action.yml'), 'utf8');
+  assert.match(actionYml, /^name:\s*['"]SkillTrust Security Gate['"]/m);
+  assert.match(actionYml, /^description:\s*['"].{20,}['"]/m);
+  assert.match(actionYml, /^branding:\s*\n\s+icon:\s*['"]shield['"]\s*\n\s+color:\s*['"]green['"]/m);
+  assert.match(actionYml, /using:\s*['"]composite['"]/);
+
+  for (const inputName of ['target:', 'min-score:', 'sarif-file:', 'fail-on-block:']) {
+    assert.ok(actionYml.includes(inputName), `action.yml must declare input ${inputName}`);
+  }
+  for (const outputName of ['decision:', 'grade:', 'security-score:', 'quarantined:', 'sarif-file:']) {
+    assert.ok(actionYml.includes(outputName), `action.yml must declare output ${outputName}`);
+  }
+});
+
+test('Integration v3.2: GitHub workflows enforce race-free concurrency, staggered crons, and publish dry-run fallback', () => {
+  const wfDir = path.join(ROOT, '.github', 'workflows');
+  const wfFiles = fs.readdirSync(wfDir).filter((f) => f.endsWith('.yml')).sort();
+  assert.ok(wfFiles.length >= 6);
+
+  const readWf = (name) => fs.readFileSync(path.join(wfDir, name), 'utf8');
+  const publishYml = readWf('publish-npm.yml');
+  const deployYml = readWf('deploy-pages.yml');
+  const guardianYml = readWf('guardian-agent-24x7.yml');
+  const crawlYml = readWf('crawl-sources.yml');
+  const syncYml = readWf('sync-registry.yml');
+
+  // 1. No pull_request_target in any workflow
+  for (const file of wfFiles) {
+    assert.equal(/pull_request_target/.test(readWf(file)), false, `${file} must not use pull_request_target`);
+  }
+
+  // 2. publish-npm.yml release fallback vs manual dry_run=false safety
+  assert.match(publishYml, /concurrency:\s*\n\s+group:\s*publish-npm\s*\n\s+cancel-in-progress:\s*false/);
+  assert.ok(publishYml.includes('::warning::NPM_TOKEN secret is not configured'));
+  assert.ok(publishYml.includes('FALLBACK_DRY_RUN="true"'));
+  assert.ok(publishYml.includes('if [ "${EVENT_NAME:-}" = "release" ]; then'));
+  assert.ok(publishYml.includes('exit 1'));
+
+  // 3. Staggered cron minutes across all scheduled workflows (no collision on :00)
+  const scheduled = [
+    ['guardian-agent-24x7.yml', guardianYml],
+    ['crawl-sources.yml', crawlYml],
+    ['sync-registry.yml', syncYml],
+    ['deploy-pages.yml', deployYml],
+  ];
+  const cronMinutes = new Map();
+  for (const [name, yml] of scheduled) {
+    const m = yml.match(/cron:\s*['"]([0-9*/,-]+)\s+[^'"]+['"]/);
+    assert.ok(m, `${name} must declare a valid cron schedule`);
+    const minute = m[1];
+    assert.equal(cronMinutes.has(minute), false, `Cron minute "${minute}" collides between ${cronMinutes.get(minute)} and ${name}`);
+    cronMinutes.set(minute, name);
+  }
+
+  // 4. Shared git-main concurrency & rebase-before-push guards for every contents:write workflow
+  for (const [name, yml] of [
+    ['guardian-agent-24x7.yml', guardianYml],
+    ['crawl-sources.yml', crawlYml],
+    ['sync-registry.yml', syncYml],
+  ]) {
+    assert.match(yml, /concurrency:\s*\n\s+group:\s*git-main\s*\n\s+cancel-in-progress:\s*false/, `${name} must guard git-main concurrency`);
+    assert.ok(yml.includes('fetch-depth: 20'), `${name} must fetch sufficient history for rebase`);
+    assert.ok(yml.includes('git pull --rebase --autostash'), `${name} must rebase before pushing to main`);
+    assert.ok(yml.includes('data/trust-history.json'), `${name} must stage data/trust-history.json`);
+    assert.ok(yml.includes('data/tools-hashes.json'), `${name} must stage data/tools-hashes.json`);
+  }
+
+  // 5. Pages deployment modern upload-pages-artifact@v4 & title check
+  assert.match(deployYml, /^name:\s*Deploy SkillTrust to GitHub Pages/m);
+  assert.match(deployYml, /concurrency:\s*\n\s+group:\s*pages\s*\n\s+cancel-in-progress:\s*false/);
+  assert.ok(deployYml.includes('actions/upload-pages-artifact@v4'));
+  assert.ok(guardianYml.includes('actions/upload-pages-artifact@v4'));
+  assert.equal(guardianYml.includes('actions/upload-pages-artifact@v3'), false);
 });

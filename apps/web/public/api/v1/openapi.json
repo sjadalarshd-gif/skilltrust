@@ -3,7 +3,7 @@
   "info": {
     "title": "SkillTrust Global AI Agent Skills, MCP & Plugins Security Registry API",
     "version": "1.1.0",
-    "description": "Zero-auth, CORS-enabled static registry indexing 28,134 audited AI agent skills (SKILL.md), MCP servers, and plugins with deterministic zero-LLM security scoring and SHA-256 pinning.",
+    "description": "Zero-auth, CORS-enabled static registry indexing 27,186 audited AI agent skills (SKILL.md), MCP servers, and plugins with deterministic zero-LLM security scoring and SHA-256 pinning.",
     "contact": {
       "email": "sjadalarshd@gmail.com",
       "url": "https://sjadalarshd-gif.github.io/skilltrust"
@@ -22,6 +22,82 @@
         "responses": {
           "200": {
             "description": "Registry index JSON with stats and all audited artifacts"
+          }
+        }
+      }
+    },
+    "/api/v1/categories/index.json": {
+      "get": {
+        "operationId": "getCategoriesIndex",
+        "summary": "Fetch canonical 16-category taxonomy index with counts and shard URLs",
+        "responses": {
+          "200": {
+            "description": "Canonical categories manifest"
+          }
+        }
+      }
+    },
+    "/api/v1/categories/{slug}.json": {
+      "get": {
+        "operationId": "getCategoryShard",
+        "summary": "Fetch compact artifacts filtered to a single canonical category",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Category shard JSON"
+          }
+        }
+      }
+    },
+    "/api/v1/archived-unreachable.json": {
+      "get": {
+        "operationId": "getArchivedUnreachable",
+        "summary": "Fetch isolated archive of unreachable (404/410) upstream repositories",
+        "responses": {
+          "200": {
+            "description": "Archived unreachable repositories list"
+          }
+        }
+      }
+    },
+    "/api/v1/advisories/index.json": {
+      "get": {
+        "operationId": "getSecurityAdvisories",
+        "summary": "Fetch SkillTrust Security Advisories (STSA) catalog with severity, CWE & attack-type filters",
+        "responses": {
+          "200": {
+            "description": "Bilingual STSA advisories catalog JSON"
+          }
+        }
+      }
+    },
+    "/api/v1/advisories/osv.json": {
+      "get": {
+        "operationId": "getSecurityAdvisoriesOsv",
+        "summary": "Fetch OSV 1.6.0 compatible SkillTrust Security Advisories vulnerability feed",
+        "responses": {
+          "200": {
+            "description": "OSV 1.6.0 vulnerability bundle JSON"
+          }
+        }
+      }
+    },
+    "/api/v1/drift-radar.json": {
+      "get": {
+        "operationId": "getDriftRadar",
+        "summary": "Fetch longitudinal Rug-Pull & Trust Drift Radar timeline tracking grade, SHA-256, toolsHash & capability changes",
+        "responses": {
+          "200": {
+            "description": "Drift radar telemetry & events JSON"
           }
         }
       }

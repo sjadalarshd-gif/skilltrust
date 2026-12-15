@@ -2,7 +2,7 @@ name: Rolling Source Audit Crawler (Every 6h)
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '25 */6 * * *'
   workflow_dispatch:
     inputs:
       batch_size:
@@ -13,11 +13,17 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: git-main
+  cancel-in-progress: false
+
 jobs:
   crawl:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -29,12 +35,37 @@ jobs:
           CRAWL_BATCH_SIZE: ${{ github.event.inputs.batch_size || '500' }}
           CRAWL_CONCURRENCY: '20'
         run: node scripts/crawl-sources.mjs
-      - name: Rebuild registry with updated source-scanned cache
+      - name: Rebuild registry, advisories & drift radar with updated source-scanned cache
         run: npm run sync
-      - name: Commit updated scan cache and transparency report
+      - name: Commit updated scan cache, trust history and transparency report
         run: |
+          set -euo pipefail
           git config user.name "skilltrust-bot"
           git config user.email "bot@skilltrust.dev"
-          git add data/scan-cache.json apps/web/public/api apps/web/public/llms.txt apps/web/public/llms-full.txt apps/web/public/sitemap.xml apps/web/public/feed.xml apps/web/public/.well-known
-          git diff --cached --quiet || git commit -m "chore(crawler): rolling upstream source security scan batch"
-          git push
+          for target in \
+            data/scan-cache.json \
+            data/trust-history.json \
+            data/tools-hashes.json \
+            apps/web/public/api \
+            apps/web/public/llms.txt \
+            apps/web/public/llms-full.txt \
+            apps/web/public/sitemap.xml \
+            apps/web/public/feed.xml \
+            apps/web/public/.well-known; do
+            if [ -e "$target" ]; then
+              git add "$target"
+            fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(crawler): rolling upstream source security scan batch"
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash -X theirs origin main && git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::Failed to rebase and push crawler batch after 3 attempts." >&2
+                exit 1
+              fi
+              sleep $((attempt * 5))
+            done
+          fi

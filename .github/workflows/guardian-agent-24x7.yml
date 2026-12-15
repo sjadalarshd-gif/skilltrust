@@ -15,15 +15,16 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   guardian-cycle:
     runs-on: ubuntu-latest
+    concurrency:
+      group: git-main
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -39,20 +40,46 @@ jobs:
           CRAWL_BATCH_SIZE: ${{ github.event.inputs.crawl_batch_size || '500' }}
           CRAWL_CONCURRENCY: '20'
         run: node scripts/crawl-sources.mjs
-      - name: 3. Rebuild full registry, bootstrap & web bundle
+      - name: 3. Rebuild full registry, advisories, drift radar & web bundle
         env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
         run: npm run build
       - name: 4. Run full security & integration test suite
         run: npm test
-      - name: 5. Persist 24/7 discovery & scan cache to main
+      - name: 5. Persist 24/7 discovery, scan cache & trust history to main
         run: |
+          set -euo pipefail
           git config user.name "skilltrust-guardian[bot]"
           git config user.email "guardian@skilltrust.dev"
-          git add data/discovered-24x7.json data/scan-cache.json apps/web/public/api apps/web/public/llms.txt apps/web/public/llms-full.txt apps/web/public/sitemap.xml apps/web/public/feed.xml apps/web/public/.well-known
-          git diff --cached --quiet || git commit -m "chore(guardian-24x7): automated discovery & source audit cycle"
-          git push
-      - uses: actions/upload-pages-artifact@v3
+          for target in \
+            data/discovered-24x7.json \
+            data/scan-cache.json \
+            data/trust-history.json \
+            data/tools-hashes.json \
+            apps/web/public/api \
+            apps/web/public/llms.txt \
+            apps/web/public/llms-full.txt \
+            apps/web/public/sitemap.xml \
+            apps/web/public/feed.xml \
+            apps/web/public/.well-known; do
+            if [ -e "$target" ]; then
+              git add "$target"
+            fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(guardian-24x7): automated discovery & source audit cycle"
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash -X theirs origin main && git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::Failed to rebase and push guardian-24x7 cycle after 3 attempts." >&2
+                exit 1
+              fi
+              sleep $((attempt * 5))
+            done
+          fi
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: apps/web/dist
 
@@ -62,6 +89,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: guardian-cycle
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     steps:
       - name: Deploy 24/7 Guardian build to GitHub Pages
         id: deployment

@@ -26,7 +26,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LOCAL_API_DIR = path.resolve(__dirname, '../../../apps/web/public/api/v1');
 const DEFAULT_REMOTE_REGISTRY = 'https://sjadalarshd-gif.github.io/skilltrust/api/v1';
-const CLI_VERSION = '3.1.0';
+const CLI_VERSION = '3.2.0';
 
 function getAuthFilePath() {
   const base = process.env.SKILLTRUST_CONFIG_DIR
@@ -626,6 +626,10 @@ async function cmdInstall(args, flags) {
     )
   );
 
+  const clientSnippet = typeof flags.client === 'string'
+    ? buildClientSnippet(flags.client, detail, destFile)
+    : null;
+
   if (flags.json) {
     console.log(
       JSON.stringify(
@@ -637,6 +641,7 @@ async function cmdInstall(args, flags) {
           verificationLevel: level,
           securityScore: liveReport.securityScore,
           grade: liveReport.grade,
+          ...(clientSnippet ? { client: clientSnippet } : {}),
         },
         null,
         2
@@ -646,6 +651,216 @@ async function cmdInstall(args, flags) {
     console.log(`[OK] Installed ${id} (Grade ${liveReport.grade} · Security ${liveReport.securityScore}/100 · ${level})`);
     console.log(`     File   : ${destFile}`);
     console.log(`     Pinned : SHA-256 ${actualHash}`);
+    if (clientSnippet) {
+      console.log(`\nClient Config (${clientSnippet.client} → ${clientSnippet.configPath}):`);
+      console.log(clientSnippet.snippet);
+    }
+  }
+}
+
+const SUPPORTED_CLIENTS = {
+  claude: { label: 'Claude Code', configPath: '~/.claude/settings.json (or .mcp.json)', skillsDir: '.claude/skills' },
+  cursor: { label: 'Cursor', configPath: '.cursor/mcp.json', skillsDir: '.cursor/rules' },
+  windsurf: { label: 'Windsurf', configPath: '~/.codeium/windsurf/mcp_config.json', skillsDir: '.windsurf/rules' },
+  codex: { label: 'OpenAI Codex', configPath: '~/.codex/config.toml', skillsDir: '.agents/skills' },
+  opencode: { label: 'OpenCode', configPath: '~/.config/opencode/opencode.json', skillsDir: '.config/opencode/skills' },
+  agy: { label: 'Antigravity (AGY)', configPath: '~/.gemini/antigravity-cli/mcp_config.json', skillsDir: '.gemini/config/skills' },
+  vscode: { label: 'VS Code', configPath: '.vscode/mcp.json', skillsDir: '.github/copilot-instructions.md' },
+};
+
+function buildClientSnippet(rawClient, detail = null, destFile = null) {
+  const key = String(rawClient || '').trim().toLowerCase();
+  const meta = SUPPORTED_CLIENTS[key];
+  if (!meta) {
+    throw new Error(`Unsupported --client "${rawClient}". Supported: ${Object.keys(SUPPORTED_CLIENTS).join(', ')}`);
+  }
+  const serverName = detail ? detail.id : 'skilltrust';
+  const mcpServerEntry = detail && detail.kind === 'mcp'
+    ? { command: 'npx', args: ['-y', '@skilltrust/cli', 'gate', detail.id] }
+    : { command: 'npx', args: ['-y', '@skilltrust/mcp'] };
+
+  let snippet;
+  if (key === 'codex') {
+    snippet = [
+      `[mcp_servers.${serverName.replace(/[^a-zA-Z0-9_-]/g, '_')}]`,
+      `command = "${mcpServerEntry.command}"`,
+      `args = ${JSON.stringify(mcpServerEntry.args)}`,
+    ].join('\n');
+  } else if (key === 'vscode') {
+    snippet = JSON.stringify({ servers: { [serverName]: { type: 'stdio', ...mcpServerEntry } } }, null, 2);
+  } else if (key === 'opencode') {
+    snippet = JSON.stringify({ mcp: { [serverName]: { type: 'local', command: [mcpServerEntry.command, ...mcpServerEntry.args] } } }, null, 2);
+  } else {
+    snippet = JSON.stringify({ mcpServers: { [serverName]: mcpServerEntry } }, null, 2);
+  }
+
+  return {
+    client: key,
+    label: meta.label,
+    configPath: meta.configPath,
+    skillsDir: meta.skillsDir,
+    ...(destFile ? { installedPath: destFile } : {}),
+    snippet,
+  };
+}
+
+function defaultLocalAuditDirs() {
+  const home = os.homedir();
+  const candidates = [
+    path.join(home, '.claude'),
+    path.join(home, '.cursor'),
+    path.join(home, '.config', 'opencode'),
+    path.join(home, '.gemini'),
+    path.join(home, '.agents'),
+    path.join(process.cwd(), '.claude'),
+    path.join(process.cwd(), '.cursor'),
+    path.join(process.cwd(), '.agents'),
+  ];
+  return [...new Set(candidates.filter((d) => fs.existsSync(d)))];
+}
+
+async function cmdAuditDirectory(dirs, flags) {
+  const targets = [];
+  const seen = new Set();
+  for (const dir of dirs) {
+    for (const item of collectTargetFiles(dir)) {
+      if (!seen.has(item.target)) {
+        seen.add(item.target);
+        targets.push(item);
+      }
+    }
+  }
+
+  const failBelow = flags['fail-below'] ? Number(flags['fail-below']) : 0;
+  const scannedEntries = [];
+  for (const t of targets) {
+    const { content, source } = await readTargetContent(t.target);
+    const report = scanArtifact({ content, source });
+    scannedEntries.push({ uri: t.uri, path: t.target, report });
+  }
+
+  const quarantinedCount = scannedEntries.filter((e) => e.report.quarantined).length;
+  const criticalCount = scannedEntries.reduce((s, e) => s + e.report.summary.critical, 0);
+  const highCount = scannedEntries.reduce((s, e) => s + e.report.summary.high, 0);
+  const minScore = scannedEntries.length
+    ? Math.min(...scannedEntries.map((e) => e.report.securityScore ?? e.report.score))
+    : 100;
+
+  const { sarifLog, sarifOutPath, printSarifToStdout } =
+    flags.sarif || flags['sarif-out']
+      ? writeSarifIfRequested(scannedEntries, flags)
+      : { sarifLog: null, sarifOutPath: null, printSarifToStdout: false };
+
+  const payload = {
+    mode: 'directory-audit',
+    scannedDirectories: dirs,
+    scannedFiles: scannedEntries.length,
+    minSecurityScore: minScore,
+    quarantinedCount,
+    summary: { critical: criticalCount, high: highCount },
+    ...(sarifOutPath ? { sarifFile: sarifOutPath } : {}),
+    files: scannedEntries.map((e) => ({
+      uri: e.uri,
+      sha256: e.report.sha256,
+      grade: e.report.grade,
+      securityScore: e.report.securityScore,
+      quarantined: e.report.quarantined,
+      findingsCount: e.report.findings.length,
+    })),
+  };
+
+  if (printSarifToStdout && sarifLog) {
+    console.log(JSON.stringify(sarifLog, null, 2));
+  } else if (flags.json) {
+    console.log(JSON.stringify(payload, null, 2));
+  } else {
+    console.log(`\nSkillTrust Local Workspace Audit — ${scannedEntries.length} artifact(s) scanned`);
+    console.log(`Min Security Score: ${minScore}/100 | Quarantined: ${quarantinedCount} | Critical: ${criticalCount}, High: ${highCount}`);
+    for (const f of payload.files) {
+      console.log(`  [${f.grade}] ${f.securityScore ?? 'N/A'}/100  ${f.uri}${f.quarantined ? ' [QUARANTINED]' : ''}`);
+    }
+    if (sarifOutPath) console.log(`SARIF 2.1.0 written to: ${sarifOutPath}`);
+    console.log('');
+  }
+
+  if (quarantinedCount > 0 || (failBelow > 0 && minScore < failBelow)) {
+    process.exitCode = 2;
+  }
+}
+
+async function cmdLock(args, flags) {
+  const dir = path.resolve(args[0] || '.');
+  const lockFile = path.resolve(typeof flags.file === 'string' ? flags.file : path.join(dir, 'skilltrust.lock'));
+
+  if (flags.verify) {
+    if (!fs.existsSync(lockFile)) {
+      throw new Error(`Lockfile not found: ${lockFile}`);
+    }
+    const lock = JSON.parse(fs.readFileSync(lockFile, 'utf8'));
+    const entries = Array.isArray(lock.entries) ? lock.entries : [];
+    const drift = [];
+    for (const entry of entries) {
+      const abs = path.resolve(dir, entry.path);
+      if (!fs.existsSync(abs)) {
+        drift.push({ path: entry.path, status: 'missing', expectedSha256: entry.sha256 });
+        continue;
+      }
+      const actualSha = sha256Hex(fs.readFileSync(abs, 'utf8'));
+      if (actualSha !== entry.sha256) {
+        drift.push({ path: entry.path, status: 'modified', expectedSha256: entry.sha256, actualSha256: actualSha });
+      }
+    }
+    const result = { verified: drift.length === 0, lockFile, totalEntries: entries.length, drift };
+    if (flags.json) console.log(JSON.stringify(result, null, 2));
+    else if (result.verified) console.log(`[OK] Verified ${entries.length} pinned artifact(s) in ${lockFile} — zero drift.`);
+    else {
+      console.log(`[DRIFT DETECTED] ${drift.length} artifact(s) failed SHA-256 verification:`);
+      for (const d of drift) console.log(`  - ${d.path}: ${d.status}`);
+    }
+    if (!result.verified) process.exitCode = 2;
+    return;
+  }
+
+  const targets = collectTargetFiles(dir);
+  const entries = [];
+  for (const t of targets) {
+    const raw = fs.readFileSync(t.target, 'utf8');
+    const report = scanArtifact({ content: raw, source: { verificationLevel: 'source-scanned' } });
+    entries.push({
+      path: path.relative(dir, t.target).replace(/\\/g, '/'),
+      sha256: report.sha256,
+      grade: report.grade,
+      securityScore: report.securityScore,
+      quarantined: report.quarantined,
+      findingsCount: report.findings.length,
+    });
+  }
+  entries.sort((a, b) => a.path.localeCompare(b.path));
+  const lockDoc = {
+    schemaVersion: '1.0',
+    tool: `@skilltrust/cli@${CLI_VERSION}`,
+    generatedAt: new Date().toISOString(),
+    root: '.',
+    entries,
+  };
+  fs.writeFileSync(lockFile, JSON.stringify(lockDoc, null, 2) + '\n', 'utf8');
+  if (flags.json) console.log(JSON.stringify({ locked: true, lockFile, count: entries.length, entries }, null, 2));
+  else console.log(`[OK] Wrote ${lockFile} pinning ${entries.length} artifact(s) with SHA-256 digests.`);
+}
+
+async function cmdConfig(args, flags) {
+  const client = flags.client || args[0];
+  const id = flags.client ? args[0] : args[1];
+  if (!client) {
+    console.error(`Usage: skilltrust config <${Object.keys(SUPPORTED_CLIENTS).join('|')}> [artifact-id] [--json]`);
+    process.exit(1);
+  }
+  const detail = id ? await loadDetail(id, flags.registry) : null;
+  const out = buildClientSnippet(client, detail);
+  if (flags.json) console.log(JSON.stringify(out, null, 2));
+  else {
+    console.log(`# ${out.label} (${out.configPath})`);
+    console.log(out.snippet);
   }
 }
 
@@ -751,8 +966,11 @@ function cmdLogout(flags) {
 async function cmdAudit(args, flags) {
   const target = args[0];
   if (!target) {
-    console.error('Usage: skilltrust audit <id|file|https-url> [--flagged-only] [--json]');
-    process.exit(1);
+    const dirs = defaultLocalAuditDirs();
+    return cmdAuditDirectory(dirs, flags);
+  }
+  if (!/^https?:\/\//i.test(target) && fs.existsSync(path.resolve(target)) && fs.statSync(path.resolve(target)).isDirectory()) {
+    return cmdAuditDirectory([path.resolve(target)], flags);
   }
 
   let content = '';
@@ -838,15 +1056,17 @@ function cmdBadge(args, flags) {
 }
 
 function showHelp() {
-  console.log(`SkillTrust CLI v${CLI_VERSION} — 24/7 Guardian Agent, SARIF 2.1.0 Gate & Security Registry
+  console.log(`SkillTrust CLI v${CLI_VERSION} — 24/7 Guardian Agent, SARIF 2.1.0 Gate, STSA Advisories & Lockfile
 
 Usage:
   skilltrust search [query] [--kind skill|mcp|plugin] [--level source-scanned|manifest-scanned|metadata-only] [--source-only] [--verified] [--min-score N] [--limit N] [--json]
   skilltrust inspect <id> [--json]
-  skilltrust audit <id|file|https-url> [--flagged-only] [--json]
+  skilltrust audit [id|file|dir|https-url] [--flagged-only] [--fail-below N] [--sarif [file]] [--sarif-out <file>] [--json]
   skilltrust scan <file|dir|https-url> [--fail-below N] [--sarif [file]] [--sarif-out <file>] [--json]
   skilltrust gate <file|dir|https-url> [--min-score 78] [--sarif [file]] [--sarif-out <file>] [--json]
-  skilltrust install <id> [--target <dir>] [--allow-risk] [--json]
+  skilltrust install <id> [--target <dir>] [--client claude|cursor|windsurf|codex|opencode|agy|vscode] [--allow-risk] [--json]
+  skilltrust lock [dir] [--file skilltrust.lock] [--verify] [--json]
+  skilltrust config <claude|cursor|windsurf|codex|opencode|agy|vscode> [id] [--json]
   skilltrust login [--from-gh | --token <github-pat> | --name <name> --email <email>] [--json]
   skilltrust whoami [--json]
   skilltrust logout [--json]
@@ -854,6 +1074,7 @@ Usage:
 
 Options:
   --registry <url|dir>  Override registry API base URL or local directory
+  --client <name>       Generate ready-to-paste client config (claude|cursor|windsurf|codex|opencode|agy|vscode)
   --sarif [file]        Emit OASIS SARIF 2.1.0 (to stdout or specified file path)
   --sarif-out <file>    Write OASIS SARIF 2.1.0 to file while keeping CLI/JSON stdout
   --json                Emit machine-readable JSON output for AI agents
@@ -880,6 +1101,12 @@ async function main() {
       break;
     case 'install':
       await cmdInstall(args, flags);
+      break;
+    case 'lock':
+      await cmdLock(args, flags);
+      break;
+    case 'config':
+      await cmdConfig(args, flags);
       break;
     case 'login':
       await cmdLogin(args, flags);

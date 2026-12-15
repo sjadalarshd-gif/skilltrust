@@ -1,6 +1,6 @@
 {
   "name": "@skilltrust/scanner",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "type": "module",
   "license": "MIT",
   "description": "Zero-LLM deterministic security scanner, SARIF 2.1.0 exporter, and trust-score engine for SKILL.md, MCP servers, and AI agent plugins",
@@ -27,7 +27,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test test/scanner.test.mjs test/benchmark.test.mjs test/v31-security.test.mjs"
+    "test": "npm run build && node --test test/scanner.test.mjs test/benchmark.test.mjs test/v31-security.test.mjs test/v32-hardening.test.mjs"
   },
   "devDependencies": {
     "typescript": "^5.8.2"

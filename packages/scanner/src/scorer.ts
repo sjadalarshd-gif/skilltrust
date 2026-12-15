@@ -76,11 +76,34 @@ function dedupeFindings(findings: SecurityFinding[]): SecurityFinding[] {
   return out;
 }
 
+export const MAX_SCAN_CHARS = 250_000;
+
+function makeOversizedFinding(totalLength: number): SecurityFinding {
+  const skipped = totalLength - MAX_SCAN_CHARS;
+  return {
+    id: 'SPEC-002',
+    title: 'Oversized Artifact Truncated During Static Scan',
+    titleAr: 'تم اقتطاع ملف يتجاوز الحد الأقصى أثناء الفحص الساكن',
+    severity: 'high',
+    category: 'obfuscation',
+    message: `Artifact length (${totalLength.toLocaleString()} chars) exceeds the ${MAX_SCAN_CHARS.toLocaleString()}-character static scan limit; trailing ${skipped.toLocaleString()} characters were not analyzed and could conceal hidden payloads (SHA-256 still hashes full content).`,
+    messageAr: `حجم الملف (${totalLength.toLocaleString()} حرفاً) يتجاوز حد الفحص الساكن (${MAX_SCAN_CHARS.toLocaleString()} حرفاً)؛ لم يُفحص الجزء المتبقي (${skipped.toLocaleString()} حرفاً) وقد يُخفي حمولات خبيثة (بصمة SHA-256 تشمل الملف بالكامل).`,
+    line: 1,
+    snippet: `length=${totalLength} > max=${MAX_SCAN_CHARS}`,
+    penalty: 25,
+    cwe: 'CWE-400',
+    helpUri: ruleHelpUri('SPEC-002'),
+  };
+}
+
 export function scanArtifact(input: ScanInput): TrustReport {
-  const content = (input.content ?? '').slice(0, 250_000);
+  const rawContent = input.content ?? '';
+  const isTruncated = rawContent.length > MAX_SCAN_CHARS;
+  const content = isTruncated ? rawContent.slice(0, MAX_SCAN_CHARS) : rawContent;
   const source = input.source ?? {};
   const kind = detectArtifactKind(content, input.kind);
-  const sha256 = sha256Hex(content);
+  // Always hash complete un-truncated input so trailing payload mutations cannot evade integrity pinning
+  const sha256 = sha256Hex(rawContent);
   const verificationLevel = resolveVerificationLevel(source);
 
   let parsed: ParsedFrontmatter = {};
@@ -131,6 +154,9 @@ export function scanArtifact(input: ScanInput): TrustReport {
   // --- Metadata-Only Gate: NEVER award a full security grade to unscanned metadata ---
   if (verificationLevel === 'metadata-only') {
     const metaFindings = runStaticRules(content);
+    if (isTruncated) {
+      metaFindings.push(makeOversizedFinding(rawContent.length));
+    }
     const hasCriticalMeta = metaFindings.some((f) => f.severity === 'critical');
     const emptyCaps: ArtifactCapabilities = {
       shellExec: false,
@@ -228,6 +254,7 @@ export function scanArtifact(input: ScanInput): TrustReport {
     ...dataflowFindings,
     ...obfuscationFindings,
     ...mcpFindings,
+    ...(isTruncated ? [makeOversizedFinding(rawContent.length)] : []),
   ]);
 
   // --- Compound Rule CMP-001: Lethal Trifecta ---
@@ -263,7 +290,12 @@ export function scanArtifact(input: ScanInput): TrustReport {
 
   // --- Technical Pillar 1: Spec & SHA-256 Integrity (max 25) ---
   let integrityScore = 10;
-  const integrityNotes: string[] = [`SHA-256 pinned (${sha256.slice(0, 12)}…)`];
+  const integrityNotes: string[] = [
+    `SHA-256 pinned (${sha256.slice(0, 12)}…)`,
+    ...(isTruncated
+      ? [`Oversized artifact (${rawContent.length.toLocaleString()} chars > ${MAX_SCAN_CHARS.toLocaleString()} limit) — trailing bytes unanalyzed`]
+      : []),
+  ];
 
   if (kind === 'skill') {
     if (hasFrontmatter) {

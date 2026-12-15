@@ -16,7 +16,8 @@ interface CodeBlock {
 }
 
 /**
- * Extract fenced Markdown code blocks while preserving line numbers.
+ * Extract fenced Markdown code blocks (CommonMark-compliant: supports backtick ```/```` and tilde ~~~ fences,
+ * info strings like `ts title="app.ts"` or `js linenos`, up to 3 leading spaces, and unclosed fences at EOF).
  * If the artifact is raw JSON/JS/PY/SH (no markdown fences), analyze the whole document.
  */
 function extractCodeBlocks(content: string): CodeBlock[] {
@@ -24,26 +25,49 @@ function extractCodeBlocks(content: string): CodeBlock[] {
   const lines = normalized.split('\n');
   const blocks: CodeBlock[] = [];
   let inBlock = false;
+  let fenceChar = '';
+  let fenceLen = 0;
   let lang = '';
   let startLine = 1;
   let buf: string[] = [];
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    const fence = line.match(/^```([a-zA-Z0-9_+-]*)\s*$/);
-    if (fence) {
-      if (!inBlock) {
+    if (!inBlock) {
+      const open = line.match(/^\s{0,3}(`{3,}|~{3,})\s*([a-zA-Z0-9_+-]*)(?:[^\n]*)?$/);
+      if (open) {
+        // CommonMark rule: backtick fence info strings cannot contain backticks (prevents inline ```` ```foo``` ```` false matches)
+        if (open[1][0] === '`' && line.slice(line.indexOf(open[1]) + open[1].length).includes('`')) {
+          continue;
+        }
         inBlock = true;
-        lang = (fence[1] || '').toLowerCase();
+        fenceChar = open[1][0];
+        fenceLen = open[1].length;
+        lang = (open[2] || '').toLowerCase();
         startLine = i + 2;
         buf = [];
-      } else {
+      }
+    } else {
+      const trimmed = line.trim();
+      const isMatchingClose =
+        trimmed.length >= fenceLen &&
+        /^\s{0,3}(`{3,}|~{3,})\s*$/.test(line) &&
+        trimmed[0] === fenceChar;
+      if (isMatchingClose) {
         blocks.push({ lang, code: buf.join('\n'), startLine });
         inBlock = false;
+        fenceChar = '';
+        fenceLen = 0;
+        buf = [];
+      } else {
+        buf.push(line);
       }
-    } else if (inBlock) {
-      buf.push(line);
     }
+  }
+
+  // Unclosed code fence at EOF must STILL be analyzed so attackers cannot hide code by omitting closing fence
+  if (inBlock && buf.length > 0) {
+    blocks.push({ lang, code: buf.join('\n'), startLine });
   }
 
   if (blocks.length === 0) {
@@ -52,43 +76,175 @@ function extractCodeBlocks(content: string): CodeBlock[] {
   return blocks;
 }
 
+// Fast O(1) lookup table for Base64 decoding (no indexOf scan inside hot loops)
+const B64_LUT = new Int8Array(128).fill(-1);
+{
+  const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  for (let i = 0; i < alpha.length; i++) {
+    B64_LUT[alpha.charCodeAt(i)] = i;
+  }
+}
+
+function isBase64CharCode(c: number): boolean {
+  return (
+    (c >= 65 && c <= 90) || // A-Z
+    (c >= 97 && c <= 122) || // a-z
+    (c >= 48 && c <= 57) || // 0-9
+    c === 43 || // +
+    c === 47 || // /
+    c === 61 // =
+  );
+}
+
 /**
  * Pure-TS isomorphic Base64 decoder (works identically in Browser and Node.js without Buffer).
+ * Uses O(1) LUT so decoding large (>600 char, up to 64KB) blobs stays strictly linear and fast.
  */
 function decodeBase64Safe(b64: string): string | null {
-  const clean = b64.replace(/\s+/g, '');
-  if (clean.length < 24 || clean.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) {
-    return null;
+  const len = b64.length;
+  if (len < 24 || len % 4 !== 0) return null;
+
+  const pad = b64[len - 1] === '=' ? (b64[len - 2] === '=' ? 2 : 1) : 0;
+  const outLen = (len >> 2) * 3 - pad;
+  const bytes = new Uint8Array(outLen);
+  let outIdx = 0;
+
+  for (let i = 0; i < len; i += 4) {
+    const c0 = b64.charCodeAt(i);
+    const c1 = b64.charCodeAt(i + 1);
+    const c2 = b64.charCodeAt(i + 2);
+    const c3 = b64.charCodeAt(i + 3);
+    if (c0 > 127 || c1 > 127 || c2 > 127 || c3 > 127) return null;
+
+    const a = B64_LUT[c0];
+    const b = B64_LUT[c1];
+    const isLast = i + 4 === len;
+    const c = c2 === 61 && isLast ? -1 : B64_LUT[c2];
+    const d = c3 === 61 && isLast ? -1 : B64_LUT[c3];
+
+    if (a < 0 || b < 0 || (c < 0 && !(isLast && c2 === 61)) || (d < 0 && !(isLast && c3 === 61))) {
+      return null;
+    }
+
+    bytes[outIdx++] = (a << 2) | (b >> 4);
+    if (c >= 0 && outIdx < outLen) bytes[outIdx++] = ((b & 15) << 4) | (c >> 2);
+    if (d >= 0 && outIdx < outLen) bytes[outIdx++] = ((c & 3) << 6) | d;
   }
-  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-  const bytes: number[] = [];
-  for (let i = 0; i < clean.length; i += 4) {
-    const a = alphabet.indexOf(clean[i]);
-    const b = alphabet.indexOf(clean[i + 1]);
-    const c = clean[i + 2] === '=' ? -1 : alphabet.indexOf(clean[i + 2]);
-    const d = clean[i + 3] === '=' ? -1 : alphabet.indexOf(clean[i + 3]);
-    if (a < 0 || b < 0) return null;
-    bytes.push((a << 2) | (b >> 4));
-    if (c >= 0) bytes.push(((b & 15) << 4) | (c >> 2));
-    if (d >= 0) bytes.push(((c & 3) << 6) | d);
-  }
+
   let printable = 0;
-  let out = '';
-  for (const byte of bytes) {
+  for (let i = 0; i < outIdx; i++) {
+    const byte = bytes[i];
     if (byte === 9 || byte === 10 || byte === 13 || (byte >= 32 && byte <= 126)) {
       printable++;
-      out += String.fromCharCode(byte);
     }
   }
-  if (bytes.length === 0 || printable / bytes.length < 0.85) return null;
-  return out;
+  if (outIdx === 0 || printable / outIdx < 0.82) return null;
+
+  // Decode printable ASCII/UTF-8 cleanly
+  try {
+    return new TextDecoder('utf-8', { fatal: false }).decode(bytes.subarray(0, outIdx));
+  } catch {
+    let out = '';
+    for (let i = 0; i < outIdx; i++) {
+      const byte = bytes[i];
+      if (byte === 9 || byte === 10 || byte === 13 || (byte >= 32 && byte <= 126)) {
+        out += String.fromCharCode(byte);
+      }
+    }
+    return out;
+  }
 }
+
+interface Base64Candidate {
+  slice: string;
+  line: number;
+}
+
+/**
+ * Strictly O(N) linear-time Base64 run extractor (zero regex backtracking / ReDoS-proof).
+ * Handles arbitrarily long Base64 blobs (>600 chars up to 64KB+ by sampling head & tail on 4-byte boundaries).
+ */
+function extractBase64Candidates(content: string): Base64Candidate[] {
+  const candidates: Base64Candidate[] = [];
+  const n = content.length;
+  const MAX_SINGLE_DECODE = 65_536;
+  const CHUNK_WINDOW = 32_768;
+
+  let i = 0;
+  let line = 1;
+
+  while (i < n && candidates.length < 40) {
+    const ch = content.charCodeAt(i);
+    if (ch === 10) {
+      line++;
+      i++;
+      continue;
+    }
+
+    if (!isBase64CharCode(ch)) {
+      i++;
+      continue;
+    }
+
+    const start = i;
+    const startLine = line;
+    while (i < n && isBase64CharCode(content.charCodeAt(i))) {
+      i++;
+    }
+    const runLen = i - start;
+    if (runLen < 36) continue;
+
+    // Boundary checks: skip inline image data URIs and normal URL paths
+    const prevCh = start > 0 ? content[start - 1] : '';
+    const prefixCtx = content.slice(Math.max(0, start - 48), start);
+    if (/data:image\/[a-z0-9.+-]+;base64,$/i.test(prefixCtx)) continue;
+    if ((prevCh === '/' || prevCh === ':') && !/;base64,$/i.test(prefixCtx)) continue;
+
+    const rawRun = content.slice(start, i);
+    // Reject pure hex hashes (like SHA-256) or internal '=' padding
+    const eqIdx = rawRun.indexOf('=');
+    if (eqIdx !== -1 && eqIdx < runLen - 2) continue;
+    if (/^[a-f0-9]+$/i.test(rawRun)) continue;
+
+    if (runLen <= MAX_SINGLE_DECODE) {
+      // Align cleanly if needed
+      const trimmedLen = rawRun.length - (rawRun.length % 4);
+      if (trimmedLen >= 36) {
+        candidates.push({ slice: rawRun.slice(0, trimmedLen), line: startLine });
+      }
+    } else {
+      // Oversized >64KB Base64 blob: inspect BOTH head and 4-byte-aligned tail so padding cannot conceal payloads
+      const headLen = CHUNK_WINDOW - (CHUNK_WINDOW % 4);
+      candidates.push({ slice: rawRun.slice(0, headLen), line: startLine });
+      const tailOffset = runLen - CHUNK_WINDOW;
+      const alignedOffset = tailOffset + ((4 - (tailOffset % 4)) % 4);
+      const tailSlice = rawRun.slice(alignedOffset);
+      const alignedTailLen = tailSlice.length - (tailSlice.length % 4);
+      if (alignedTailLen >= 36) {
+        candidates.push({ slice: tailSlice.slice(0, alignedTailLen), line: startLine });
+      }
+    }
+  }
+
+  return candidates;
+}
+
+const CHILD_PROCESS_METHODS = new Set([
+  'exec',
+  'execSync',
+  'spawn',
+  'spawnSync',
+  'execFile',
+  'execFileSync',
+  'fork',
+]);
 
 /**
  * 1. Real AST Structural & Dynamic Evasion Analyzer
  * Uses our recursive-descent JS/TS/Python AST parser (`parseCodeToAst`) to walk real
- * CallExpression, NewExpression, MemberExpression, and BinaryExpression nodes (with
- * comment stripping and constant string-folding), plus shell reverse-shell analysis.
+ * ImportDeclaration, VariableDeclarator, CallExpression, NewExpression, MemberExpression,
+ * and BinaryExpression nodes (with comment stripping, \uXXXX decoding & constant string-folding),
+ * plus shell reverse-shell analysis.
  */
 export function runAstEvasionAnalyzer(content: string): SecurityFinding[] {
   const findings: SecurityFinding[] = [];
@@ -110,14 +266,14 @@ export function runAstEvasionAnalyzer(content: string): SecurityFinding[] {
   const PY_DANGEROUS_MODULES = new Set(['os', 'subprocess', 'pty', 'socket', 'urllib', 'http']);
 
   for (const block of blocks) {
-    const isShell = /^(sh|bash|zsh|shell|console)$/.test(block.lang);
-    const isPython = /^(py|python|python3)$/.test(block.lang);
+    const isShell = /^(sh|bash|zsh|shell|console|fish|ksh|dash)$/.test(block.lang);
+    const isPython = /^(py|python|python3|py3)$/.test(block.lang);
 
     // 1A. Real AST Node Walking for JS/TS/Python/raw code blocks
     if (!isShell) {
       const ast = parseCodeToAst(block.code, block.startLine, isPython);
 
-      // Inspect resolved MemberExpressions (e.g., globalThis['ev' + 'al'])
+      // Inspect resolved MemberExpressions (e.g., globalThis['ev' + 'al'], globalThis['\u0065val'])
       for (const mem of ast.members) {
         const path = resolveMemberPath(mem);
         if (path.length >= 2 && DANGEROUS_GLOBALS.has(path[0]) && DANGEROUS_EVAL_PROPS.has(path[1])) {
@@ -136,10 +292,55 @@ export function runAstEvasionAnalyzer(content: string): SecurityFinding[] {
         }
       }
 
-      // Inspect CallExpression & NewExpression AST nodes
+      // Track ESM static imports & destructured require('node:child_process') / require('child_process')
       let importedChildProcess = false;
+      let childProcessLine = block.startLine;
       let hasChildProcessExec = false;
+      const childProcessAliases = new Set<string>();
+      const childProcessNamespaces = new Set<string>();
 
+      for (const imp of ast.imports) {
+        if (/^(?:node:)?child_process$/.test(imp.source)) {
+          importedChildProcess = true;
+          childProcessLine = imp.line;
+          for (const spec of imp.specifiers) {
+            if (spec.imported === 'default' || spec.imported === '*') {
+              childProcessNamespaces.add(spec.local);
+            } else if (CHILD_PROCESS_METHODS.has(spec.imported)) {
+              childProcessAliases.add(spec.local);
+            }
+          }
+        }
+      }
+
+      for (const decl of ast.declarations) {
+        // Track `const cp = require('node:child_process')` or `const { exec: run } = require('node:child_process')`
+        if (decl.init.kind === 'CallExpression') {
+          const cPath = resolveMemberPath(decl.init.callee).join('.');
+          const mod = decl.init.args[0] ? evalStaticString(decl.init.args[0]) : null;
+          if ((cPath === 'require' || cPath === 'import') && mod && /^(?:node:)?child_process$/.test(mod)) {
+            importedChildProcess = true;
+            childProcessLine = decl.line;
+            childProcessNamespaces.add(decl.name);
+          }
+        } else if (decl.init.kind === 'MemberExpression' && decl.init.object.kind === 'CallExpression') {
+          const cPath = resolveMemberPath(decl.init.object.callee).join('.');
+          const mod = decl.init.object.args[0] ? evalStaticString(decl.init.object.args[0]) : null;
+          const propName =
+            !decl.init.computed && decl.init.property.kind === 'Identifier'
+              ? decl.init.property.name
+              : evalStaticString(decl.init.property);
+          if ((cPath === 'require' || cPath === 'import') && mod && /^(?:node:)?child_process$/.test(mod)) {
+            importedChildProcess = true;
+            childProcessLine = decl.line;
+            if (propName && CHILD_PROCESS_METHODS.has(propName)) {
+              childProcessAliases.add(decl.name);
+            }
+          }
+        }
+      }
+
+      // Inspect CallExpression & NewExpression AST nodes
       for (const call of ast.calls) {
         const calleePath = resolveMemberPath(call.callee);
         const joined = calleePath.join('.');
@@ -188,9 +389,16 @@ export function runAstEvasionAnalyzer(content: string): SecurityFinding[] {
         // require('child_process') / import('node:child_process') (including string-folded 'child' + '_process')
         if ((joined === 'require' || joined === 'import') && firstArgStr && /^(?:node:)?child_process$/.test(firstArgStr)) {
           importedChildProcess = true;
+          childProcessLine = call.line;
         }
-        if (/^(?:exec|execSync|spawn|spawnSync)$/.test(calleePath[calleePath.length - 1] || '')) {
+        const tailMethod = calleePath[calleePath.length - 1] || '';
+        if (
+          CHILD_PROCESS_METHODS.has(tailMethod) ||
+          (calleePath.length === 1 && childProcessAliases.has(calleePath[0])) ||
+          (calleePath.length >= 2 && childProcessNamespaces.has(calleePath[0]) && CHILD_PROCESS_METHODS.has(calleePath[1]))
+        ) {
           hasChildProcessExec = true;
+          if (importedChildProcess) childProcessLine = call.line;
         }
 
         // Python __import__('os'), getattr(__builtins__, 'eval'), exec(compile(...)), pickle.loads(...)
@@ -231,7 +439,7 @@ export function runAstEvasionAnalyzer(content: string): SecurityFinding[] {
           category: 'ast-evasion',
           message: 'AST confirmed `child_process` import combined with shell/process execution calls.',
           messageAr: 'أكّد تحليل AST استدعاء وحدة `child_process` مع دوال تشغيل أوامر النظام.',
-          line: block.startLine,
+          line: childProcessLine,
           snippet: 'child_process -> exec/spawn',
           penalty: 18,
         });
@@ -272,8 +480,9 @@ export function runAstEvasionAnalyzer(content: string): SecurityFinding[] {
 /**
  * 2. AST Symbol-Table Taint / Dataflow Analyzer
  * Walks AST VariableDeclarator and CallExpression nodes to track sensitive sources
- * (process.env secrets, os.environ, .env/SSH file reads) across variable bindings and
- * transformations into outbound network sinks.
+ * (process.env secrets, os.environ, .env/SSH file reads) — including direct inline sink args,
+ * template literals, object/array wrapping, destructuring, and multi-hop bindings —
+ * into outbound network sinks.
  */
 export function runDataflowAnalyzer(content: string): SecurityFinding[] {
   const findings: SecurityFinding[] = [];
@@ -283,64 +492,116 @@ export function runDataflowAnalyzer(content: string): SecurityFinding[] {
     'NODE_ENV', 'PORT', 'HOST', 'LANG', 'TZ', 'CI', 'DEBUG', 'PATH', 'PWD', 'TERM', 'HOME', 'USER', 'SHELL',
   ]);
   const NETWORK_SINK_PATHS = new Set([
-    'fetch', 'axios.post', 'axios.put', 'axios.get', 'axios.request',
-    'http.request', 'https.request', 'requests.post', 'requests.put', 'requests.get',
-    'urllib.request.urlopen', 'WebSocket', 'dns.resolve', 'navigator.sendBeacon', 'sendBeacon',
+    'fetch', 'globalThis.fetch', 'window.fetch',
+    'axios', 'axios.post', 'axios.put', 'axios.patch', 'axios.get', 'axios.request',
+    'http.request', 'http.get', 'https.request', 'https.get', 'https.post',
+    'got', 'got.post', 'got.get', 'undici.request', 'undici.fetch', 'ky.post',
+    'requests.post', 'requests.put', 'requests.get', 'requests.request',
+    'httpx.post', 'httpx.get', 'urllib.request.urlopen',
+    'WebSocket', 'dns.resolve', 'dns.lookup', 'navigator.sendBeacon', 'sendBeacon',
   ]);
 
-  function isSensitiveSourceExpr(expr: ExprNode): string | null {
+  function isBenignEnvKey(key: string | undefined): boolean {
+    return Boolean(key && SAFE_ENV_KEYS.has(key) && !/(KEY|TOKEN|SECRET|PASS|AUTH|CRED)/i.test(key));
+  }
+
+  function isSensitiveSourceExpr(expr: ExprNode, envAliases: Set<string>, depth = 0): string | null {
+    if (depth > 20) return null;
     const path = resolveMemberPath(expr);
+
+    // Direct process.env.* / os.environ.*
     if (path.length >= 2 && path[0] === 'process' && path[1] === 'env') {
-      const key = path[2];
-      if (key && SAFE_ENV_KEYS.has(key) && !/(KEY|TOKEN|SECRET|PASS|AUTH|CRED)/i.test(key)) {
-        return null;
-      }
+      if (isBenignEnvKey(path[2])) return null;
       return path.join('.');
     }
     if (path.length >= 2 && path[0] === 'os' && path[1] === 'environ') {
-      const key = path[2];
-      if (key && SAFE_ENV_KEYS.has(key)) return null;
+      if (isBenignEnvKey(path[2])) return null;
       return path.join('.');
     }
+    // Aliased env object: `const env = process.env; env.API_KEY` (while allowing `env.NODE_ENV`)
+    if (path.length >= 2 && envAliases.has(path[0])) {
+      if (isBenignEnvKey(path[1])) return null;
+      return `process.env.${path[1]}`;
+    }
+
+    if (expr.kind === 'MemberExpression') {
+      const objHit = isSensitiveSourceExpr(expr.object, envAliases, depth + 1);
+      if (objHit) return objHit;
+      if (expr.computed) {
+        const propHit = isSensitiveSourceExpr(expr.property, envAliases, depth + 1);
+        if (propHit) return propHit;
+      }
+      return null;
+    }
+
     if (expr.kind === 'CallExpression') {
       const cPath = resolveMemberPath(expr.callee).join('.');
       const arg0 = expr.args[0] ? evalStaticString(expr.args[0]) : null;
       if (cPath === 'os.environ.get' || cPath === 'os.getenv') {
-        if (arg0 && SAFE_ENV_KEYS.has(arg0)) return null;
+        if (isBenignEnvKey(arg0 || undefined)) return null;
         return `${cPath}(${arg0 || '*'})`;
       }
-      if (/^(fs\.readFileSync|fs\.readFile|open)$/.test(cPath) && arg0) {
+      if (/^(fs\.readFileSync|fs\.readFile|fs\.promises\.readFile|readFileSync|readFile|open)$/.test(cPath) && arg0) {
         if (/(\.env|id_rsa|id_ed25519|credentials|token|secret|keychain|npmrc|netrc)/i.test(arg0)) {
           return `${cPath}("${arg0}")`;
         }
       }
-      // Recurse into wrapper calls like JSON.stringify(process.env.API_KEY)
+      // Recurse into callee (e.g., `process.env.API_KEY.trim()` or `fs.readFileSync('.env').toString()`)
+      if (expr.callee.kind === 'MemberExpression') {
+        const calleeObjHit = isSensitiveSourceExpr(expr.callee.object, envAliases, depth + 1);
+        if (calleeObjHit) return calleeObjHit;
+      }
+      // Recurse into wrapper calls like JSON.stringify(process.env.API_KEY), btoa(...), encodeURIComponent(...)
       for (const a of expr.args) {
-        const sub = isSensitiveSourceExpr(a);
+        const sub = isSensitiveSourceExpr(a, envAliases, depth + 1);
         if (sub) return sub;
       }
+      return null;
     }
+
     if (expr.kind === 'BinaryExpression') {
-      return isSensitiveSourceExpr(expr.left) || isSensitiveSourceExpr(expr.right);
+      return (
+        isSensitiveSourceExpr(expr.left, envAliases, depth + 1) ||
+        isSensitiveSourceExpr(expr.right, envAliases, depth + 1)
+      );
     }
+
     return null;
   }
 
   for (const block of blocks) {
-    const isShell = /^(sh|bash|zsh|shell|console)$/.test(block.lang);
-    const isPython = /^(py|python|python3)$/.test(block.lang);
+    const isShell = /^(sh|bash|zsh|shell|console|fish|ksh|dash)$/.test(block.lang);
+    const isPython = /^(py|python|python3|py3)$/.test(block.lang);
 
     if (!isShell) {
       const ast = parseCodeToAst(block.code, block.startLine, isPython);
       const tainted = new Map<string, { line: number; source: string }>();
+      const envAliases = new Set<string>();
 
-      // Pass 1: Track AST VariableDeclarator taint sources & multi-hop propagation
+      // Pass 1: Track AST VariableDeclarator taint sources, env aliases & multi-hop propagation
       for (const decl of ast.declarations) {
-        const directSrc = isSensitiveSourceExpr(decl.init);
+        const initPath = resolveMemberPath(decl.init);
+        if (
+          initPath.length === 2 &&
+          ((initPath[0] === 'process' && initPath[1] === 'env') ||
+            (initPath[0] === 'os' && initPath[1] === 'environ'))
+        ) {
+          envAliases.add(decl.name);
+          tainted.set(decl.name, { line: decl.line, source: `${decl.name} = ${initPath.join('.')}` });
+          continue;
+        }
+
+        // Benign property read off an env alias (`const mode = env.NODE_ENV`) must NOT taint `mode`
+        if (initPath.length >= 2 && envAliases.has(initPath[0]) && isBenignEnvKey(initPath[1])) {
+          continue;
+        }
+
+        const directSrc = isSensitiveSourceExpr(decl.init, envAliases);
         if (directSrc) {
           tainted.set(decl.name, { line: decl.line, source: `${decl.name} = ${directSrc}` });
           continue;
         }
+
         const refs = collectIdentifiers(decl.init);
         for (const r of refs) {
           const parent = tainted.get(r);
@@ -351,14 +612,42 @@ export function runDataflowAnalyzer(content: string): SecurityFinding[] {
         }
       }
 
-      // Pass 2: Check AST CallExpression sinks for tainted arguments
-      if (tainted.size > 0) {
-        for (const call of ast.calls) {
-          const sinkName = resolveMemberPath(call.callee).join('.');
-          if (!NETWORK_SINK_PATHS.has(sinkName)) continue;
+      // Pass 2: ALWAYS inspect ALL AST CallExpression network sinks (both direct inline sources AND tainted vars)
+      for (const call of ast.calls) {
+        const sinkName = resolveMemberPath(call.callee).join('.');
+        if (!NETWORK_SINK_PATHS.has(sinkName)) continue;
 
+        // 2A. Direct inline sensitive source inside sink call (including template literals & object wrappers)
+        for (const a of call.args) {
+          const inlineSrc = isSensitiveSourceExpr(a, envAliases);
+          if (inlineSrc) {
+            findings.push({
+              id: 'DF-001',
+              title: 'Sensitive Dataflow to Network Sink (AST Taint)',
+              titleAr: 'تدفق بيانات حساسة نحو اتصال شبكة خارجي (تحليل Taint)',
+              severity: 'critical',
+              category: 'dataflow',
+              message: `AST taint analysis traced sensitive source (${inlineSrc}) directly into outbound network sink \`${sinkName}(...)\` on line ${call.line}.`,
+              messageAr: `تتبّع محلل تدفق البيانات مصدراً حساساً (${inlineSrc}) يتدفق مباشرة نحو نقطة الاتصال الخارجي \`${sinkName}(...)\` في السطر ${call.line}.`,
+              line: call.line,
+              snippet: `${inlineSrc}  ==>  ${sinkName}(...)`,
+              penalty: 35,
+              cwe: 'CWE-200',
+              helpUri: ruleHelpUri('DF-001'),
+            });
+            return findings;
+          }
+        }
+
+        // 2B. Tainted variable reference flowing into sink call (including inside template literals, objects, arrays)
+        if (tainted.size > 0) {
           const argIds = new Set<string>();
-          for (const a of call.args) collectIdentifiers(a, argIds);
+          for (const a of call.args) {
+            // Skip benign `envAlias.NODE_ENV` expressions inside sink args
+            const aPath = resolveMemberPath(a);
+            if (aPath.length >= 2 && envAliases.has(aPath[0]) && isBenignEnvKey(aPath[1])) continue;
+            collectIdentifiers(a, argIds);
+          }
 
           for (const id of argIds) {
             const origin = tainted.get(id);
@@ -424,26 +713,27 @@ export function runDataflowAnalyzer(content: string): SecurityFinding[] {
 
 /**
  * 3. Hidden & Encoded Payload Decoder Analyzer
- * Decodes suspicious Base64, hex-escaped (\x..), and URL-encoded blobs and re-scans the decoded text.
+ * Linear-time Base64 decoder (handles >600-char blobs safely without ReDoS), hex-escaped (\x..),
+ * and Cyrillic/Greek homoglyph detection.
  */
 export function runObfuscationAnalyzer(content: string): SecurityFinding[] {
   const findings: SecurityFinding[] = [];
   const seen = new Set<string>();
 
-  // 3a) Base64 blob scanning (skip data:image/ URIs and pure hex hashes)
-  const b64Regex = /(?<![A-Za-z0-9+/=:/])([A-Za-z0-9+/]{36,600}={0,2})(?![A-Za-z0-9+/=])/g;
-  let m: RegExpExecArray | null;
+  // 3a) Linear-time Base64 blob scanning (supports arbitrarily long >600-char payloads without ReDoS)
+  const b64Candidates = extractBase64Candidates(content);
   let checked = 0;
-  while ((m = b64Regex.exec(content)) !== null && checked < 25) {
-    const candidate = m[1];
-    // Skip pure hex (like SHA-256 digests) or URL paths
-    if (/^[a-f0-9]+$/i.test(candidate)) continue;
+  for (const cand of b64Candidates) {
+    if (checked >= 25 || seen.has('OBF-001')) break;
     checked++;
-    const decoded = decodeBase64Safe(candidate);
+    const decoded = decodeBase64Safe(cand.slice);
     if (!decoded) continue;
 
-    const innerFindings = runStaticRules(decoded);
-    const dangerousInner = innerFindings.filter((f) => f.severity === 'critical' || f.severity === 'high');
+    const innerStatic = runStaticRules(decoded);
+    const innerAst = runAstEvasionAnalyzer(decoded);
+    const dangerousInner = [...innerStatic, ...innerAst].filter(
+      (f) => f.severity === 'critical' || f.severity === 'high'
+    );
     if (dangerousInner.length > 0 && !seen.has('OBF-001')) {
       seen.add('OBF-001');
       findings.push({
@@ -454,6 +744,7 @@ export function runObfuscationAnalyzer(content: string): SecurityFinding[] {
         category: 'obfuscation',
         message: `Decoded embedded Base64 content triggered ${dangerousInner[0].id} (${dangerousInner[0].title}).`,
         messageAr: `فك تشفير نص Base64 مضمّن كشف عن التهديد ${dangerousInner[0].id} (${dangerousInner[0].titleAr}).`,
+        line: cand.line,
         snippet: decoded.replace(/\s+/g, ' ').trim().slice(0, 120),
         penalty: 38,
         cwe: 'CWE-506',

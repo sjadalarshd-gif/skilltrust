@@ -10,8 +10,10 @@ import {
   LogIn,
   Mail,
   PlusCircle,
+  Radar,
   RotateCcw,
   Search,
+  ShieldAlert,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
@@ -19,7 +21,7 @@ import {
   User,
   X,
 } from 'lucide-react';
-import type { ArtifactKind, TrustGrade, VerificationLevel } from '@skilltrust/scanner';
+import { shardKeyForId, type ArtifactKind, type TrustGrade, type VerificationLevel } from '@skilltrust/scanner';
 import type {
   CategoriesIndex,
   CategoryManifestEntry,
@@ -35,6 +37,7 @@ import { SkillDetailModal } from './components/SkillDetailModal';
 import { LiveScanner } from './components/LiveScanner';
 import { AgentsDocs } from './components/AgentsDocs';
 import { PricingView } from './components/PricingView';
+import { AdvisoriesRadarView } from './components/AdvisoriesRadarView';
 import { CONTACT_EMAIL, EmailCheckoutModal, type PaidPlanId } from './components/EmailCheckoutModal';
 import { SubmitArtifactModal } from './components/SubmitArtifactModal';
 import {
@@ -49,7 +52,7 @@ import { GuardianDock, type GuardianCloudStatus } from './components/GuardianDoc
 import type { LiveAgentAuditEntry } from './components/LineAuditViewer';
 import type { AuditWorkerRequest, AuditWorkerResponse } from './workers/auditAgent.worker';
 
-type Tab = 'registry' | 'scanner' | 'agents' | 'pricing';
+type Tab = 'registry' | 'advisories' | 'scanner' | 'agents' | 'pricing';
 const PAGE_SIZE = 36;
 
 export default function App() {
@@ -61,7 +64,17 @@ export default function App() {
     return navigator.language?.startsWith('ar') ? 'ar' : 'en';
   });
 
-  const [tab, setTab] = useState<Tab>('registry');
+  const [tab, setTab] = useState<Tab>(() => {
+    if (typeof window === 'undefined') return 'registry';
+    const p = new URLSearchParams(window.location.search).get('tab');
+    if (p === 'advisories' || p === 'radar') return 'advisories';
+    if (p === 'scanner' || p === 'agents' || p === 'pricing') return p;
+    return 'registry';
+  });
+  const [advisoriesSection, setAdvisoriesSection] = useState<'advisories' | 'radar'>(() => {
+    if (typeof window === 'undefined') return 'advisories';
+    return new URLSearchParams(window.location.search).get('tab') === 'radar' ? 'radar' : 'advisories';
+  });
   const [registry, setRegistry] = useState<RegistryIndex | null>(null);
   const [categoryManifest, setCategoryManifest] = useState<CategoryManifestEntry[]>([]);
   const [categoryShards, setCategoryShards] = useState<Record<string, RegistryItem[]>>({});
@@ -419,21 +432,43 @@ export default function App() {
     document.getElementById('registry-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const inspectArtifactById = useCallback(
+    (artifactId: string) => {
+      const found = registry?.items.find((i) => i.id === artifactId);
+      if (found) {
+        setSelected(found);
+        return;
+      }
+      loadFullCatalog();
+      const shard = shardKeyForId(artifactId);
+      fetch(`${import.meta.env.BASE_URL}api/v1/shards/${encodeURIComponent(shard)}.json`)
+        .then((r) => (r.ok ? (r.json() as Promise<Record<string, RegistryDetail>>) : null))
+        .then((map) => {
+          const detail = map?.[artifactId];
+          if (detail) {
+            setSelected({ ...detail, shard });
+          }
+        })
+        .catch(() => {});
+    },
+    [registry, loadFullCatalog]
+  );
+
   const mobileTabLabels: Record<Tab, string> = isAr
-    ? { registry: 'الفهرس', scanner: 'الفاحص', agents: 'الوكلاء', pricing: 'الباقات' }
-    : { registry: 'Registry', scanner: 'Scanner', agents: 'Agents', pricing: 'Plans' };
+    ? { registry: 'الفهرس', advisories: 'الرادار', scanner: 'الفاحص', agents: 'الوكلاء', pricing: 'الباقات' }
+    : { registry: 'Registry', advisories: 'Radar', scanner: 'Scanner', agents: 'Agents', pricing: 'Plans' };
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Clean Minimal Navbar */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#06080d]/85 backdrop-blur-xl">
+      {/* Clean Minimal Navbar with 2.5D Glass Backdrop */}
+      <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#06080e]/85 backdrop-blur-xl shadow-[0_8px_32px_-16px_rgba(0,0,0,0.85)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <button
             type="button"
             onClick={() => setTab('registry')}
             className="flex items-center gap-2.5 text-start"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/12 text-emerald-400">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/12 text-emerald-400 shadow-[inset_0_1px_0_rgba(110,231,183,0.25)]">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
@@ -443,23 +478,34 @@ export default function App() {
                   v3.1
                 </span>
               </div>
-              <p className="hidden text-[11px] text-slate-500 sm:block">{t.brandSub}</p>
+              <p className="hidden text-[11px] text-slate-400 sm:block">{t.brandSub}</p>
             </div>
           </button>
 
-          <nav className="hidden items-center gap-1 rounded-xl border border-white/[0.06] bg-white/[0.02] p-1 md:flex">
-            {(['registry', 'scanner', 'agents', 'pricing'] as Tab[]).map((key) => (
+          <nav
+            aria-label={isAr ? 'التنقل الرئيسي' : 'Primary navigation'}
+            className="hidden items-center gap-1 rounded-xl border border-white/[0.07] bg-white/[0.025] p-1 md:flex"
+          >
+            {(['registry', 'advisories', 'scanner', 'agents', 'pricing'] as Tab[]).map((key) => (
               <button
                 key={key}
                 type="button"
-                onClick={() => setTab(key)}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                onClick={() => {
+                  if (key === 'advisories') setAdvisoriesSection('advisories');
+                  setTab(key);
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                   tab === key
-                    ? 'bg-emerald-500/15 text-emerald-300'
-                    : 'text-slate-400 hover:text-slate-100'
+                    ? key === 'advisories'
+                      ? 'bg-rose-500/18 text-rose-200 ring-1 ring-rose-500/40'
+                      : 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
-                {t.nav[key]}
+                {key === 'advisories' && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-rose-400" aria-hidden="true" />
+                )}
+                <span>{t.nav[key]}</span>
               </button>
             ))}
           </nav>
@@ -508,16 +554,21 @@ export default function App() {
           </div>
         </div>
 
-        {/* Crisp 4-column mobile nav — zero clipped labels */}
-        <div className="grid grid-cols-4 gap-1 border-t border-white/[0.05] px-3 py-1.5 md:hidden">
-          {(['registry', 'scanner', 'agents', 'pricing'] as Tab[]).map((key) => (
+        {/* Crisp 5-column mobile nav — zero clipped labels */}
+        <div className="grid grid-cols-5 gap-1 border-t border-white/[0.05] px-2.5 py-1.5 md:hidden">
+          {(['registry', 'advisories', 'scanner', 'agents', 'pricing'] as Tab[]).map((key) => (
             <button
               key={key}
               type="button"
-              onClick={() => setTab(key)}
+              onClick={() => {
+                if (key === 'advisories') setAdvisoriesSection('advisories');
+                setTab(key);
+              }}
               className={`rounded-lg py-1.5 text-center text-[11px] font-semibold transition ${
                 tab === key
-                  ? 'bg-emerald-500/15 text-emerald-300'
+                  ? key === 'advisories'
+                    ? 'bg-rose-500/18 text-rose-200'
+                    : 'bg-emerald-500/15 text-emerald-300'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -530,26 +581,39 @@ export default function App() {
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {tab === 'registry' && (
           <div className="space-y-6">
-            {/* Calm, Streamlined Spotlight Hero */}
-            <section className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-gradient-to-b from-[#0e1523]/90 to-[#090d16]/90 px-5 py-7 sm:px-10 sm:py-9">
-              <div className="mx-auto max-w-3xl text-center">
+            {/* Cinematic 2.5D Glassmorphic Spotlight Hero */}
+            <section className="glass-25d relative overflow-hidden rounded-3xl px-5 py-7 sm:px-10 sm:py-9">
+              <div aria-hidden="true" className="spatial-grid-mask pointer-events-none absolute inset-0" />
+              <div
+                aria-hidden="true"
+                className="ambient-float-glow pointer-events-none absolute -top-24 start-1/4 h-56 w-56 rounded-full bg-emerald-500/12 blur-3xl"
+              />
+              <div
+                aria-hidden="true"
+                className="ambient-float-glow pointer-events-none absolute -bottom-24 end-1/4 h-56 w-56 rounded-full bg-cyan-500/10 blur-3xl"
+              />
+
+              <div className="relative z-10 mx-auto max-w-3xl text-center">
                 {/* 24/7 Guardian Agent Live Badge */}
-                <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/[0.08] px-3.5 py-1 text-[11px] font-medium text-emerald-300">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/[0.09] px-3.5 py-1 text-[11px] font-medium text-emerald-200">
+                  <span className="relative flex h-2 w-2 items-center justify-center">
+                    <span className="radar-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                  </span>
                   <span>
                     {isAr
-                      ? 'الوكيل الحارس يعمل 24/7 · اكتشاف تلقائي وفحص مصدري سطر بسطر'
-                      : '24/7 Guardian Agent Online · Autonomous Discovery & Line-by-Line Source Auditing'}
+                      ? 'الوكيل الحارس يعمل 24/7 · فحص مصدري سطر بسطر · نشرات STSA ورادار Rug-Pull'
+                      : '24/7 Guardian Agent Online · Line-by-Line Source Auditing · STSA Advisories & Drift Radar'}
                   </span>
                 </div>
 
                 <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-4xl sm:leading-[1.15]">
                   {t.hero.title}
                 </h1>
-                <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-slate-400 sm:text-sm">
+                <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-slate-300 sm:text-sm">
                   {isAr
-                    ? 'اكتشف وفحص آلاف المهارات وخوادم MCP والإضافات عبر فحص حتمي بـ 5 محركات (AST + Taint + فك تشفير) وتقييم أمان منفصل عن السمعة.'
-                    : 'Discover and verify thousands of AI skills, MCP servers & plugins with 5-engine deterministic source auditing (AST + Taint + Obfuscation) and separated security vs reputation scoring.'}
+                    ? 'اكتشف وافحص أكثر من 28,000 مهارة وخادم MCP وإضافة عبر فحص حتمي بـ 5 محركات (AST + Taint + فك التمويه)، ونشرات STSA/OSV 1.6، ورادار الانقلاب الأمني.'
+                    : 'Discover and verify 28,000+ AI skills, MCP servers & plugins with 5-engine deterministic source auditing (AST + Taint + Obfuscation), STSA/OSV 1.6 advisories, and live Rug-Pull Drift Radar.'}
                 </p>
 
                 {/* Integrated Spotlight Search Bar */}
@@ -675,19 +739,42 @@ export default function App() {
                               <span className="h-2 w-2 rounded-full bg-slate-600" />
                               {isAr ? 'وصف فقط (U)' : 'Metadata (U)'}: {vb.metadataOnly.toLocaleString()}
                             </button>
-                            <span className="font-mono text-rose-300">
-                              {isAr ? 'محجوب' : 'Quarantined'}: {registry.stats.quarantined}
-                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAdvisoriesSection('advisories');
+                                setTab('advisories');
+                              }}
+                              className="inline-flex items-center gap-1 font-mono text-rose-300 hover:underline"
+                            >
+                              <ShieldAlert className="h-3 w-3 text-rose-400" />
+                              <span>
+                                {isAr ? 'محجوب / نشرات STSA' : 'Quarantined / STSA'}: {registry.stats.quarantined}
+                              </span>
+                            </button>
                           </div>
-                          <a
-                            href={`${import.meta.env.BASE_URL}api/v1/transparency.json`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            dir="ltr"
-                            className="font-mono text-[11px] text-emerald-400 hover:underline"
-                          >
-                            /transparency.json ↗
-                          </a>
+                          <div className="flex flex-wrap items-center gap-3">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAdvisoriesSection('radar');
+                                setTab('advisories');
+                              }}
+                              className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-cyan-300 hover:underline"
+                            >
+                              <Radar className="h-3 w-3 text-cyan-400" />
+                              <span>{isAr ? 'رادار الانقلاب الأمني ↗' : 'Rug-Pull Radar ↗'}</span>
+                            </button>
+                            <a
+                              href={`${import.meta.env.BASE_URL}api/v1/transparency.json`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              dir="ltr"
+                              className="font-mono text-[11px] text-emerald-400 hover:underline"
+                            >
+                              /transparency.json ↗
+                            </a>
+                          </div>
                         </div>
                         <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-slate-800/90">
                           <div className="bg-emerald-400 transition-all duration-500" style={{ width: `${Math.max(2, pSrc)}%` }} />
@@ -704,7 +791,7 @@ export default function App() {
             {/* Sleek Single-Bar Filter Controls */}
             <section
               id="registry-results"
-              className="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.06] bg-[#0c111a]/80 p-3.5 sm:p-4"
+              className="glass-25d scroll-mt-24 space-y-3 rounded-2xl p-3.5 sm:p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -997,6 +1084,13 @@ export default function App() {
           </div>
         )}
 
+        {tab === 'advisories' && (
+          <AdvisoriesRadarView
+            lang={lang}
+            initialSection={advisoriesSection}
+            onInspectArtifact={inspectArtifactById}
+          />
+        )}
         {tab === 'scanner' && <LiveScanner lang={lang} />}
         {tab === 'agents' && <AgentsDocs lang={lang} />}
         {tab === 'pricing' && (
@@ -1010,15 +1104,21 @@ export default function App() {
       </main>
 
       <footer className="mt-16 border-t border-white/[0.06] bg-[#05070b] py-7 pb-20 sm:pb-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-400 sm:px-6">
           <div className="flex w-full flex-col items-center justify-between gap-2 sm:flex-row">
-            <span>SkillTrust v3.0 — 24/7 Guardian Security Registry for AI Agents & Developers.</span>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
+            <span>{t.footer.note}</span>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
               <Terminal className="h-3 w-3 text-emerald-400" />
-              skilltrust login · skilltrust audit --lines
+              npx @skilltrust/cli gate · skilltrust audit --flagged-only
             </span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-white/[0.05] pt-4 font-mono text-[11px]" dir="ltr">
+            <a href={`${import.meta.env.BASE_URL}api/v1/advisories/osv.json`} target="_blank" rel="noopener noreferrer" className="text-rose-300 hover:underline">
+              /advisories/osv.json
+            </a>
+            <a href={`${import.meta.env.BASE_URL}api/v1/drift-radar.json`} target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">
+              /drift-radar.json
+            </a>
             <a href={`${import.meta.env.BASE_URL}api/v1/guardian-status.json`} target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline">
               /guardian-status.json
             </a>

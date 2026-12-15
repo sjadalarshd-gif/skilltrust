@@ -1,6 +1,6 @@
 {
   "name": "@skilltrust/cli",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "type": "module",
   "license": "MIT",
   "description": "SkillTrust CLI — Search, inspect, security-scan (SARIF 2.1.0), gate, and safely install AI agent skills & MCP servers",
@@ -24,6 +24,6 @@
     "test": "node --test test/cli.test.mjs"
   },
   "dependencies": {
-    "@skilltrust/scanner": "3.1.0"
+    "@skilltrust/scanner": "3.2.0"
   }
 }

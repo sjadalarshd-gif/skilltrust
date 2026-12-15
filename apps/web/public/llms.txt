@@ -1,15 +1,15 @@
 # SkillTrust — Global AI Agent Skills, MCP Servers & Plugins Security Registry
 
 > Live Portal: https://sjadalarshd-gif.github.io/skilltrust/
-> Indexing 28,134 real AI agent skills (SKILL.md), MCP servers, and plugins across 23 authoritative open ecosystems with zero-LLM deterministic security auditing, SHA-256 integrity pinning, and transparent Quarantine enforcement.
+> Indexing 27,186 real AI agent skills (SKILL.md), MCP servers, and plugins across 23 authoritative open ecosystems with zero-LLM deterministic security auditing, SHA-256 integrity pinning, and transparent Quarantine enforcement.
 
 ## Coverage Summary (Updated Daily)
-- Total Audited Artifacts: 28,134
-- MCP Servers: 19,542
-- Agent Skills (SKILL.md): 7,744
-- AI Agent Plugins & Extensions: 848
-- MENA & Arabic Native Tools: 138 | Categories: 2833
-- Verified Publishers: 72 | Grade A: 6250 | Grade B: 3418 | Quarantined: 358
+- Total Audited Artifacts: 27,186
+- MCP Servers: 18,615
+- Agent Skills (SKILL.md): 7,731
+- AI Agent Plugins & Extensions: 840
+- MENA & Arabic Native Tools: 126 | Categories: 16
+- Verified Publishers: 71 | Grade A: 2632 | Grade B: 3269 | Quarantined: 339
 
 ## Machine-Readable Endpoints (Zero Auth · CORS Enabled)
 - Portal (EN): https://sjadalarshd-gif.github.io/skilltrust/
@@ -17,6 +17,9 @@
 - Complete JSON Index: https://sjadalarshd-gif.github.io/skilltrust/api/v1/index.json
 - Sharded Full Audit Details: https://sjadalarshd-gif.github.io/skilltrust/api/v1/shards/{0-9|a-z|_}.json
 - Streaming NDJSON Catalog: https://sjadalarshd-gif.github.io/skilltrust/api/v1/catalog.ndjson
+- STSA Security Advisories (JSON): https://sjadalarshd-gif.github.io/skilltrust/api/v1/advisories/index.json
+- STSA Advisories (OSV 1.6.0): https://sjadalarshd-gif.github.io/skilltrust/api/v1/advisories/osv.json
+- Rug-Pull & Drift Radar: https://sjadalarshd-gif.github.io/skilltrust/api/v1/drift-radar.json
 - OpenAPI 3.1 Spec: https://sjadalarshd-gif.github.io/skilltrust/api/v1/openapi.json
 - Extended Agent Catalog: https://sjadalarshd-gif.github.io/skilltrust/llms-full.txt
 - RSS Feed: https://sjadalarshd-gif.github.io/skilltrust/feed.xml

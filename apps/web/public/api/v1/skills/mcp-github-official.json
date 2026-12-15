@@ -10,14 +10,15 @@
     "mcp",
     "github",
     "git",
-    "pr"
+    "pr",
+    "official"
   ],
   "owner": "github",
   "repo": "github-mcp-server",
   "repoUrl": "https://github.com/github/github-mcp-server",
   "license": "MIT",
   "githubStars": 29400,
-  "installCmd": "npx skilltrust install mcp-github-official",
+  "installCmd": "npx @skilltrust/cli install mcp-github-official",
   "auditDepth": "deep-source",
   "verificationLevel": "source-scanned",
   "featured": true,
@@ -109,5 +110,5 @@
   "contentTruncated": false,
   "contentFull": "{\n  \"name\": \"github-mcp-server\",\n  \"description\": \"Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
   "contentPreview": "{\n  \"name\": \"github-mcp-server\",\n  \"description\": \"Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection.\",\n  \"license\": \"MIT\",\n  \"transport\": \"stdio\"\n}",
-  "scannedAt": "2026-12-15T09:18:30.347Z"
+  "scannedAt": "2026-12-15T15:18:47.651Z"
 }

@@ -6,7 +6,7 @@ import {
 } from './analyzers.js';
 import { sha256Hex } from './hash.js';
 import { runStaticRules } from './rules.js';
-import { scanArtifact } from './scorer.js';
+import { MAX_SCAN_CHARS, scanArtifact } from './scorer.js';
 import type {
   ArtifactKind,
   SecurityFinding,
@@ -40,6 +40,7 @@ export interface LineAuditReport {
   sha256: string;
   expectedSha256?: string;
   driftDetected: boolean;
+  truncated?: boolean;
   lines: LineAnnotation[];
 }
 
@@ -88,11 +89,14 @@ export function auditSourceLineByLine(input: {
   source?: SourceMetadata;
   expectedSha256?: string;
 }): LineAuditReport {
-  const normalized = (input.content ?? '').slice(0, 250_000).replace(/\r\n/g, '\n');
+  const fullNormalized = (input.content ?? '').replace(/\r\n/g, '\n');
+  const isTruncated = fullNormalized.length > MAX_SCAN_CHARS;
+  const normalized = isTruncated ? fullNormalized.slice(0, MAX_SCAN_CHARS) : fullNormalized;
   const rawLines = normalized.split('\n');
 
+  // Pass full content to scanArtifact so it hashes complete un-truncated bytes and emits SPEC-002 when oversized
   const report = scanArtifact({
-    content: normalized,
+    content: fullNormalized,
     kind: input.kind,
     source: { ...input.source, verificationLevel: 'source-scanned' },
   });
@@ -166,7 +170,7 @@ export function auditSourceLineByLine(input: {
         inFrontmatter = false;
         frontmatterClosed = true;
       }
-    } else if (/^```/.test(trimmed)) {
+    } else if (/^(?:`{3,}|~{3,})/.test(trimmed)) {
       inCodeFence = !inCodeFence;
       kind = 'code';
     } else if (inCodeFence || isRawCode) {
@@ -230,7 +234,7 @@ export function auditSourceLineByLine(input: {
     });
   }
 
-  const sha256 = sha256Hex(normalized);
+  const sha256 = sha256Hex(fullNormalized);
   const expected = input.expectedSha256?.trim().toLowerCase();
   const driftDetected = Boolean(expected && expected.length === 64 && expected !== sha256);
 
@@ -252,6 +256,7 @@ export function auditSourceLineByLine(input: {
     sha256,
     expectedSha256: expected || undefined,
     driftDetected,
+    ...(isTruncated ? { truncated: true } : {}),
     lines,
   };
 }

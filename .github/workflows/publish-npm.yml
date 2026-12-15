@@ -13,6 +13,10 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
 jobs:
   publish:
     name: Build, Verify & Publish @skilltrust/*
@@ -44,17 +48,34 @@ jobs:
       - name: Publish packages in dependency order (@skilltrust/scanner -> cli -> mcp)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
+          DRY_RUN="false"
+          if [ "${EVENT_NAME:-}" = "workflow_dispatch" ] && [ "${INPUT_DRY_RUN:-}" = "true" ]; then
+            DRY_RUN="true"
+          fi
+
+          FALLBACK_DRY_RUN="false"
           if [ "$DRY_RUN" != "true" ] && [ -z "${NODE_AUTH_TOKEN:-}" ]; then
-            echo "Error: NPM_TOKEN secret is required for non-dry-run publishing." >&2
-            exit 1
+            if [ "${EVENT_NAME:-}" = "release" ]; then
+              echo "::warning::NPM_TOKEN secret is not configured; falling back to --dry-run verification on release event. Add NPM_TOKEN in Repository Secrets (or configure npm OIDC Trusted Publishing) to publish live to npm."
+              DRY_RUN="true"
+              FALLBACK_DRY_RUN="true"
+            else
+              echo "::error::NPM_TOKEN secret is required for non-dry-run publishing." >&2
+              echo "Error: NPM_TOKEN secret is required for non-dry-run publishing." >&2
+              exit 1
+            fi
           fi
 
           PUBLISH_FLAGS="--access public"
           if [ "$DRY_RUN" = "true" ]; then
             PUBLISH_FLAGS="$PUBLISH_FLAGS --dry-run"
+            if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+              export NODE_AUTH_TOKEN="dry-run-placeholder"
+            fi
             echo "[SkillTrust Publish] Running in DRY-RUN mode (no packages will be uploaded)."
           else
             PUBLISH_FLAGS="$PUBLISH_FLAGS --provenance"
@@ -71,3 +92,14 @@ jobs:
             echo "[SkillTrust Publish] Publishing ${PKG_NAME}@${PKG_VER}..."
             npm publish --workspace="$PKG_NAME" $PUBLISH_FLAGS
           done
+
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            if [ "$FALLBACK_DRY_RUN" = "true" ]; then
+              echo "### SkillTrust npm Publish — Dry-Run Fallback" >> "$GITHUB_STEP_SUMMARY"
+              echo "No \`NPM_TOKEN\` secret was configured on this release event, so all 3 workspace tarballs (\`@skilltrust/scanner\`, \`@skilltrust/cli\`, \`@skilltrust/mcp\`) were verified with \`--dry-run\`." >> "$GITHUB_STEP_SUMMARY"
+            elif [ "$DRY_RUN" = "true" ]; then
+              echo "### SkillTrust npm Publish — Dry-Run Verified" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "### SkillTrust npm Publish — Published with Provenance" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi

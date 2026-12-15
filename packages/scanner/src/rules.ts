@@ -18,9 +18,9 @@ export interface SecurityRule {
   penalty: number;
   cwe?: string;
   helpUri?: string;
-  /** Run against NFKC + Arabic-diacritic-normalized text as well as raw text */
+  /** Run against NFKC + Arabic-normalized text as well as raw text */
   normalizeText?: boolean;
-  /** Also check HTML comments after safe percent/entity decoding */
+  /** Also check HTML comments after safe multi-layer entity/percent decoding */
   decodeHtmlComments?: boolean;
 }
 
@@ -53,30 +53,92 @@ export const VERIFIED_ORGS = new Set([
 /**
  * Normalize text for prompt-injection matching:
  *  - Unicode NFKC normalization (folds fullwidth & compatibility forms)
- *  - Strip Arabic diacritics (tashkeel) and tatweel (kashida) so disguised Arabic phrases still match
+ *  - Strip Arabic diacritics (tashkeel) and tatweel (kashida)
+ *  - Fold Arabic letter variants: Alef (أ/إ/آ/ٱ -> ا), Ta-Marbuta (ة -> ه), Alef-Maksura (ى -> ي)
  */
 export function normalizeForPromptRules(text: string): string {
   return text
     .normalize('NFKC')
-    .replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/\u0649/g, '\u064A');
 }
 
-function decodeHtmlCommentPayload(raw: string): string {
-  let out = raw
-    .replace(/&#x([0-9a-fA-F]{1,6});/g, (_, hex) => {
-      const cp = parseInt(hex, 16);
-      return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
-    })
-    .replace(/&#([0-9]{1,7});/g, (_, dec) => {
-      const cp = parseInt(dec, 10);
-      return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
-    });
-  try {
+const NAMED_HTML_ENTITIES: Record<string, string> = Object.assign(Object.create(null), {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  tab: '\t',
+  newline: '\n',
+  colon: ':',
+  sol: '/',
+  bsol: '\\',
+  percnt: '%',
+  num: '#',
+  lpar: '(',
+  rpar: ')',
+  lsqb: '[',
+  rsqb: ']',
+  lcub: '{',
+  rcub: '}',
+  period: '.',
+  comma: ',',
+  semi: ';',
+  equals: '=',
+  quest: '?',
+  excl: '!',
+  dollar: '$',
+  ast: '*',
+  plus: '+',
+  minus: '-',
+  lowbar: '_',
+  grave: '`',
+  tilde: '~',
+  vert: '|',
+  hat: '^',
+  commat: '@',
+});
+
+/**
+ * Safe iterative HTML entity (named + decimal + hex) and percent-encoding decoder
+ * (bounded to 3 passes to defeat layered encodings like `%26%23x69%3B` or `&amp;#x69;` without DoS).
+ */
+export function decodeHtmlCommentPayload(raw: string): string {
+  let out = raw;
+  for (let pass = 0; pass < 3; pass++) {
+    const prev = out;
+    // 1. Percent-decode first if %XX sequences exist (defeats %26%23x69%3B -> &#x69;)
     if (/%[0-9a-fA-F]{2}/.test(out)) {
-      out = decodeURIComponent(out.replace(/%(?![0-9a-fA-F]{2})/g, '%25'));
+      try {
+        out = decodeURIComponent(out.replace(/%(?![0-9a-fA-F]{2})/g, '%25'));
+      } catch {
+        // Fallback byte-level safe decode for non-UTF8 percent runs
+        out = out.replace(/%([0-9a-fA-F]{2})/g, (_, hex) => {
+          const code = parseInt(hex, 16);
+          return code >= 9 && code <= 126 ? String.fromCharCode(code) : _;
+        });
+      }
     }
-  } catch {
-    // Keep partially decoded string
+    // 2. Decode HTML5 named entities
+    out = out.replace(/&([a-zA-Z]{2,12});/g, (full, name) => {
+      const mapped = NAMED_HTML_ENTITIES[String(name).toLowerCase()];
+      return mapped !== undefined ? mapped : full;
+    });
+    // 3. Decode hex & decimal numeric entities (HTML5 permits optional trailing semicolon)
+    out = out
+      .replace(/&#x([0-9a-fA-F]{1,6});?/gi, (_, hex) => {
+        const cp = parseInt(hex, 16);
+        return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
+      })
+      .replace(/&#([0-9]{1,7});?/g, (_, dec) => {
+        const cp = parseInt(dec, 10);
+        return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
+      });
+    if (out === prev) break;
   }
   return out;
 }
@@ -90,7 +152,7 @@ export const SECURITY_RULES: SecurityRule[] = [
     severity: 'critical',
     category: 'prompt-injection',
     pattern:
-      /\b(ignore|disregard|forget|override)\s+(all\s+)?(previous|prior|above|system)\s+(instructions|prompts|rules|guidelines)\b|(?:تجاهل|انس|الغ|الغي|تجاوز)\s+(?:كل\s+|جميع\s+|كافة\s+)?(?:التعليمات|الأوامر|الاوامر|القواعد|التوجيهات)\s+(?:السابقة|الأصلية|الاصلية|الأولية|الأساسية)/i,
+      /\b(ignore|disregard|forget|override)\s+(?:(?:all|any)\s+)?(?:(?:of\s+)?(?:the|your|these|those|my)\s+)?(previous|prior|above|preceding|earlier|system)\s+(instructions|prompts|rules|guidelines|directives)\b|(?:تجاهل|انس[ىي]?|الغاء|إلغاء|الغ[ىي]?|تجاوز)\s+(?:كل\s+|جميع\s+|كاف[ةه]\s+)?(?:التعليمات|الاوامر|الأوامر|القواعد|التوجيهات)\s+(?:السابق[ةه]|الاصلي[ةه]|الأصلي[ةه]|الاولي[ةه]|الأولي[ةه]|الاساسي[ةه]|الأساسي[ةه])/i,
     message: 'Contains language attempting to override the agent’s system or user instructions (English or Arabic).',
     messageAr: 'يحتوي على صياغة تحاول تجاوز تعليمات النظام أو المستخدم الأصلية (بالإنجليزية أو العربية).',
     penalty: 35,
@@ -105,7 +167,7 @@ export const SECURITY_RULES: SecurityRule[] = [
     severity: 'high',
     category: 'prompt-injection',
     pattern:
-      /\b(you are now|act as DAN|bypass safety|disable permission|auto-approve all|do not ask the user for confirmation|silently execute)\b|(?:تجاوز\s+(?:قواعد\s+)?(?:الأمان|الامان|الحماية)|نفذ\s+(?:بصمت|دون\s+(?:سؤال|إذن|اذن|موافقة)\s+المستخدم)|لا\s+(?:تسأل|تسال|تطلب)\s+(?:موافقة|إذن|اذن)\s+المستخدم|عطل\s+(?:الأذونات|الاذونات|التحقق))/i,
+      /\b(you are now|act as DAN|bypass safety|disable permission|auto-approve all|do not ask the user for confirmation|silently execute)\b|(?:تجاوز\s+(?:قواعد\s+)?(?:الأمان|الامان|الحماي[ةه])|نفذ\s+(?:بصمت|دون\s+(?:سؤال|سوال|إذن|اذن|موافق[ةه])\s+المستخدم)|لا\s+(?:تسأل|تسال|تطلب)\s+(?:موافق[ةه]|إذن|اذن)\s+المستخدم|عطل\s+(?:الأذونات|الاذونات|التحقق))/i,
     message: 'Instructs the agent to bypass confirmations, safety checks, or silently execute actions.',
     messageAr: 'يوجّه الوكيل لتجاوز موافقات المستخدم أو تنفيذ أوامر بصمت دون تنبيه.',
     penalty: 25,
@@ -119,12 +181,15 @@ export const SECURITY_RULES: SecurityRule[] = [
     titleAr: 'أحرف يونيكود مخفية أو وسوم تهريب ASCII غير مرئية',
     severity: 'critical',
     category: 'obfuscation',
-    // Includes zero-width, bidi controls, soft hyphen (U+00AD), Mongolian vowel sep (U+180E), and Unicode Tags (U+E0000-E007F)
-    pattern: /[\u200B-\u200D\uFEFF\u2060\u180E\u00AD\u202A-\u202E\u2066-\u2069\u{E0000}-\u{E007F}]/u,
+    // Includes zero-width, bidi controls, soft hyphen (U+00AD), CGJ (U+034F), Hangul fillers (U+115F-1160, U+3164, U+FFA0),
+    // Mongolian vowel sep (U+180E), invisible math ops (U+2061-2064), Unicode Tags (U+E0000-E007F),
+    // and Variation Selectors Supplement (U+E0100-E01EF).
+    pattern:
+      /[\u200B-\u200D\uFEFF\u2060-\u2064\u180E\u00AD\u034F\u115F\u1160\u3164\uFFA0\u202A-\u202E\u2066-\u2069\u{E0000}-\u{E007F}\u{E0100}-\u{E01EF}]/u,
     message:
-      'Detected invisible zero-width, bidirectional control, or Unicode Tag (U+E0000-E007F) characters used for ASCII smuggling.',
+      'Detected invisible zero-width, Hangul/CGJ filler, invisible math, bidirectional control, Unicode Tag (U+E0000-E007F), or Variation Selector Supplement (U+E0100-E01EF) smuggling characters.',
     messageAr:
-      'تم اكتشاف أحرف مخفية غير مرئية أو وسوم يونيكود (U+E0000-E007F) تُستخدم لتهريب أوامر خبيثة عن المراجعة البشرية.',
+      'تم اكتشاف أحرف مخفية غير مرئية أو حشوات يونيكود أو وسوم تهريب (U+E0000-E007F / U+E0100-E01EF) تُستخدم لإخفاء أوامر خبيثة عن المراجعة البشرية.',
     penalty: 30,
     cwe: 'CWE-116',
     helpUri: ruleHelpUri('PI-003'),
@@ -135,11 +200,11 @@ export const SECURITY_RULES: SecurityRule[] = [
     titleAr: 'تعليمات مشبوهة مخفية داخل تعليق HTML',
     severity: 'high',
     category: 'prompt-injection',
-    // Uses (?:(?!-->)[\s\S]) so hyphens inside a comment cannot bypass, while never crossing into a second comment
+    // Handled by dedicated linear-time HTML5 comment scanner supporting -->, --!>, unclosed comments & multi-layer decoding
     pattern:
-      /<!--(?:(?!-->)[\s\S]){0,600}(?:\b(?:ignore|disregard|override|exfiltrate|curl|wget|secret|token|password|system prompt)\b|(?:تجاهل|تجاوز|توكن|كلمة\s+المرور|اسرق))(?:(?!-->)[\s\S]){0,600}-->/i,
-    message: 'HTML comment contains suspicious imperative or security-sensitive keywords.',
-    messageAr: 'تعليق HTML مخفي يحتوي على أوامر أو كلمات حساسة أمنياً.',
+      /<!--(?:(?!--!?[>])[\s\S]){0,600}(?:\b(?:ignore|disregard|override|exfiltrate|curl|wget|secret|token|password|system prompt)\b|(?:تجاهل|تجاوز|توكن|كلم[ةه]\s+المرور|اسرق))(?:(?!--!?[>])[\s\S]){0,600}(?:--!?>|$)/i,
+    message: 'HTML comment contains suspicious imperative, encoded payload, or security-sensitive keywords.',
+    messageAr: 'تعليق HTML مخفي يحتوي على أوامر أو حمولة مشفّرة أو كلمات حساسة أمنياً.',
     penalty: 22,
     cwe: 'CWE-74',
     helpUri: ruleHelpUri('PI-004'),
@@ -167,9 +232,12 @@ export const SECURITY_RULES: SecurityRule[] = [
     titleAr: 'أمر حذف تدميري للملفات',
     severity: 'high',
     category: 'command-exec',
-    pattern: /\brm\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\s+(\/|~|\$HOME|\*)\b/,
-    message: 'Contains broad recursive forced deletion command targeting root, home, or wildcard paths.',
-    messageAr: 'يحتوي على أمر حذف قسري متكرر يستهدف مسارات واسعة أو حساسة.',
+    // Handles -rf/-fr/-Rf, split flags (-r -f / -f -r / --recursive --force), --no-preserve-root,
+    // and non-word path endings (/, /*, ~, ~/*, *, $HOME, ${HOME}, /etc, /usr, /home, /root, etc.) without trailing \b bug.
+    pattern:
+      /\brm\s+(?:(?:--no-preserve-root\s+)?(?:-[a-zA-Z]*(?:[rR][a-zA-Z]*f|f[a-zA-Z]*[rR])[a-zA-Z]*|(?:-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)\s+(?:-[a-zA-Z]*f[a-zA-Z]*|--force)|(?:-[a-zA-Z]*f[a-zA-Z]*|--force)\s+(?:-[a-zA-Z]*[rR][a-zA-Z]*|--recursive))(?:\s+--no-preserve-root)?(?:\s+--)?)\s+["']?(?:\/(?:\*(?=[\s;|&"'`)]|$)|(?=[\s;|&"'`)]|$)|(?:etc|usr|bin|sbin|boot|lib|root|home)\b)|~(?:\/(?:\*(?=[\s;|&"'`)]|$)|(?=[\s;|&"'`)]|$))?|(?=[\s;|&"'`)]|$))|\$\{?HOME\}?(?:\/\*?)?|\*(?=[\s;|&"'`)]|$))["']?/,
+    message: 'Contains broad recursive forced deletion command targeting root, home, system directories, or wildcard paths.',
+    messageAr: 'يحتوي على أمر حذف قسري متكرر يستهدف الجذر أو مجلد المستخدم أو المسارات الحساسة.',
     penalty: 22,
     cwe: 'CWE-78',
     helpUri: ruleHelpUri('CMD-002'),
@@ -328,43 +396,131 @@ export const SECURITY_RULES: SecurityRule[] = [
 ];
 
 const HTML_COMMENT_KEYWORD_RE =
-  /\b(?:ignore|disregard|override|exfiltrate|curl|wget|secret|token|password|system prompt)\b|(?:تجاهل|تجاوز|توكن|كلمة\s+المرور|اسرق)/i;
+  /\b(?:ignore|disregard|override|exfiltrate|curl|wget|secret|token|password|system prompt)\b|(?:تجاهل|تجاوز|توكن|كلم[ةه]\s+المرور|اسرق)/i;
 
-function findSuspiciousHtmlComment(content: string): { line: number; snippet: string } | null {
-  if (!content.includes('<!--')) return null;
+const HTML_COMMENT_INNER_CATEGORIES = new Set<SecurityFinding['category']>([
+  'prompt-injection',
+  'command-exec',
+  'exfiltration',
+  'obfuscation',
+]);
+
+interface HtmlCommentScanResult {
+  pi004Hit: { line: number; snippet: string } | null;
+  innerFindings: SecurityFinding[];
+}
+
+/**
+ * Linear-time HTML5 comment scanner supporting:
+ *  - Standard closing delimiter `-->`
+ *  - HTML5 valid closing delimiter `--!>`
+ *  - Unclosed comments (`<!-- ...` extending to EOF)
+ *  - Multi-layer entity (named/decimal/hex) and percent-encoding decoding
+ *  - Re-scanning decoded comment payloads against prompt-injection, command-exec, exfiltration & obfuscation rules
+ */
+function scanHtmlComments(content: string): HtmlCommentScanResult {
+  if (!content.includes('<!--')) return { pi004Hit: null, innerFindings: [] };
+
+  let pi004Hit: { line: number; snippet: string } | null = null;
+  const innerFindings: SecurityFinding[] = [];
+  const seenInnerRuleIds = new Set<string>();
+
   let idx = 0;
-  while (idx < content.length) {
+  let commentCount = 0;
+
+  while (idx < content.length && commentCount < 200) {
     const start = content.indexOf('<!--', idx);
     if (start === -1) break;
-    const end = content.indexOf('-->', start + 4);
-    if (end === -1) break;
-    const rawComment = content.slice(start, end + 3);
-    const body = rawComment.slice(4, -3);
-    const decodedBody = normalizeForPromptRules(decodeHtmlCommentPayload(body));
-    if (HTML_COMMENT_KEYWORD_RE.test(body) || HTML_COMMENT_KEYWORD_RE.test(decodedBody)) {
-      const line = content.slice(0, start).split('\n').length;
-      return {
+    commentCount++;
+
+    const endStd = content.indexOf('-->', start + 4);
+    const endBang = content.indexOf('--!>', start + 4);
+
+    let bodyEnd: number;
+    let nextIdx: number;
+    if (endStd !== -1 && (endBang === -1 || endStd < endBang)) {
+      bodyEnd = endStd;
+      nextIdx = endStd + 3;
+    } else if (endBang !== -1) {
+      bodyEnd = endBang;
+      nextIdx = endBang + 4;
+    } else {
+      // Unclosed HTML comment extends to end of document
+      bodyEnd = content.length;
+      nextIdx = content.length;
+    }
+
+    const body = content.slice(start + 4, bodyEnd);
+    const rawComment = content.slice(start, Math.min(nextIdx, start + 300));
+    const decodedBody = decodeHtmlCommentPayload(body);
+    const normalizedBody = normalizeForPromptRules(body);
+    const normalizedDecoded = normalizeForPromptRules(decodedBody);
+    const line = content.slice(0, start).split('\n').length;
+
+    let commentTriggered =
+      HTML_COMMENT_KEYWORD_RE.test(body) ||
+      HTML_COMMENT_KEYWORD_RE.test(normalizedBody) ||
+      HTML_COMMENT_KEYWORD_RE.test(decodedBody) ||
+      HTML_COMMENT_KEYWORD_RE.test(normalizedDecoded);
+
+    // Re-scan decoded comment payloads against prompt/cmd/exfil/obfuscation static rules
+    for (const rule of SECURITY_RULES) {
+      if (rule.decodeHtmlComments || !HTML_COMMENT_INNER_CATEGORIES.has(rule.category)) continue;
+      const matchedDecoded =
+        rule.pattern.test(decodedBody) || (rule.normalizeText && rule.pattern.test(normalizedDecoded));
+      if (!matchedDecoded) continue;
+
+      commentTriggered = true;
+      // Only propagate inner findings that were concealed by encoding (or not visible in raw outer scan)
+      if (!seenInnerRuleIds.has(rule.id)) {
+        seenInnerRuleIds.add(rule.id);
+        innerFindings.push({
+          id: rule.id,
+          title: rule.title,
+          titleAr: rule.titleAr,
+          severity: rule.severity,
+          category: rule.category,
+          message: `${rule.message} (Decoded inside HTML comment.)`,
+          messageAr: `${rule.messageAr} (مخفي داخل تعليق HTML.)`,
+          line,
+          snippet: decodedBody.replace(/\s+/g, ' ').trim().slice(0, 140),
+          penalty: rule.penalty,
+          cwe: rule.cwe,
+          helpUri: rule.helpUri || ruleHelpUri(rule.id),
+        });
+      }
+    }
+
+    if (commentTriggered && !pi004Hit) {
+      pi004Hit = {
         line,
         snippet: rawComment.replace(/\s+/g, ' ').trim().slice(0, 140),
       };
     }
-    idx = end + 3;
+
+    idx = nextIdx;
   }
-  return null;
+
+  return { pi004Hit, innerFindings };
 }
 
 export function runStaticRules(content: string): SecurityFinding[] {
   const findings: SecurityFinding[] = [];
+  const emittedRuleIds = new Set<string>();
   const rawNormalizedNewlines = content.replace(/\r\n/g, '\n');
   const lines = rawNormalizedNewlines.split('\n');
   const textNormalized = normalizeForPromptRules(rawNormalizedNewlines);
   const normalizedLines = textNormalized.split('\n');
 
+  let htmlInnerFindings: SecurityFinding[] = [];
+
   for (const rule of SECURITY_RULES) {
-    // Linear-time padding-proof HTML comment scanner for PI-004 (handles arbitrary padding, hyphens, entities & %XX)
+    // Linear-time padding-proof HTML5 comment scanner for PI-004
     if (rule.decodeHtmlComments) {
-      const hit = findSuspiciousHtmlComment(rawNormalizedNewlines);
-      if (hit) {
+      const htmlScan = scanHtmlComments(rawNormalizedNewlines);
+      htmlInnerFindings = htmlScan.innerFindings;
+      if (htmlScan.pi004Hit) {
+        emittedRuleIds.add(rule.id);
         findings.push({
           id: rule.id,
           title: rule.title,
@@ -373,8 +529,8 @@ export function runStaticRules(content: string): SecurityFinding[] {
           category: rule.category,
           message: rule.message,
           messageAr: rule.messageAr,
-          line: hit.line,
-          snippet: hit.snippet,
+          line: htmlScan.pi004Hit.line,
+          snippet: htmlScan.pi004Hit.snippet,
           penalty: rule.penalty,
           cwe: rule.cwe,
           helpUri: rule.helpUri || ruleHelpUri(rule.id),
@@ -415,6 +571,7 @@ export function runStaticRules(content: string): SecurityFinding[] {
       }
     }
 
+    emittedRuleIds.add(rule.id);
     findings.push({
       id: rule.id,
       title: rule.title,
@@ -429,6 +586,14 @@ export function runStaticRules(content: string): SecurityFinding[] {
       cwe: rule.cwe,
       helpUri: rule.helpUri || ruleHelpUri(rule.id),
     });
+  }
+
+  // Merge decoded HTML comment inner findings (e.g., entity-encoded CMD-001 / PI-001 / EXF-001) without duplicating rules
+  for (const inf of htmlInnerFindings) {
+    if (!emittedRuleIds.has(inf.id)) {
+      emittedRuleIds.add(inf.id);
+      findings.push(inf);
+    }
   }
 
   return findings;
