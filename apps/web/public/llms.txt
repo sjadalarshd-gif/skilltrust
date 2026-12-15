@@ -9,7 +9,7 @@
 - Agent Skills (SKILL.md): 7,744
 - AI Agent Plugins & Extensions: 848
 - MENA & Arabic Native Tools: 138 | Categories: 2833
-- Verified Publishers: 72 | Grade A: 6227 | Grade B: 3247 | Quarantined: 345
+- Verified Publishers: 72 | Grade A: 6250 | Grade B: 3418 | Quarantined: 358
 
 ## Machine-Readable Endpoints (Zero Auth · CORS Enabled)
 - Portal (EN): https://sjadalarshd-gif.github.io/skilltrust/
