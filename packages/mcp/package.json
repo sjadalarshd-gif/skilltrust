@@ -1,8 +1,22 @@
 {
   "name": "@skilltrust/mcp",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "type": "module",
+  "license": "MIT",
   "description": "SkillTrust MCP Server — Expose verified AI skill discovery, trust inspection, and security scanning directly to agents over stdio MCP",
+  "homepage": "https://sjadalarshd-gif.github.io/skilltrust/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sjadalarshd-gif/skilltrust.git",
+    "directory": "packages/mcp"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
   "bin": {
     "skilltrust-mcp": "./bin/skilltrust-mcp.mjs"
   },
@@ -10,6 +24,6 @@
     "test": "node --test test/mcp.test.mjs"
   },
   "dependencies": {
-    "@skilltrust/scanner": "3.0.0"
+    "@skilltrust/scanner": "3.1.0"
   }
 }

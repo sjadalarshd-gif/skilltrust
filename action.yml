@@ -1,0 +1,144 @@
+name: 'SkillTrust Security Gate'
+description: 'Zero-LLM deterministic security gate & SARIF 2.1.0 scanner for SKILL.md, MCP servers, and AI agent plugins'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  target:
+    description: 'File path or directory to scan (SKILL.md, mcp.json, server.json, plugin.json, .cursorrules)'
+    required: false
+    default: '.'
+  min-score:
+    description: 'Minimum required technical security score (0-100) to ALLOW'
+    required: false
+    default: '78'
+  sarif-file:
+    description: 'Output path for OASIS SARIF 2.1.0 report (for GitHub Code Scanning upload)'
+    required: false
+    default: 'skilltrust.sarif'
+  fail-on-block:
+    description: 'Fail the workflow step with exit code 2 when decision is BLOCK or artifact is quarantined'
+    required: false
+    default: 'true'
+
+outputs:
+  decision:
+    description: 'Security gate decision: ALLOW or BLOCK'
+    value: ${{ steps.gate.outputs.decision }}
+  grade:
+    description: 'Worst security grade across scanned artifacts (A, B, C, D, F, or U)'
+    value: ${{ steps.gate.outputs.grade }}
+  security-score:
+    description: 'Worst technical security score (0-100) across scanned artifacts'
+    value: ${{ steps.gate.outputs.security-score }}
+  quarantined:
+    description: 'Whether any scanned artifact triggered Quarantine (true or false)'
+    value: ${{ steps.gate.outputs.quarantined }}
+  sarif-file:
+    description: 'Path to the generated SARIF 2.1.0 file'
+    value: ${{ steps.gate.outputs.sarif-file }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js 22
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      with:
+        node-version: '22'
+
+    - name: Prepare SkillTrust Scanner
+      shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        if [ ! -f "$ACTION_DIR/packages/scanner/dist/index.js" ] || [ ! -d "$ACTION_DIR/node_modules/@skilltrust/scanner" ]; then
+          npm --prefix "$ACTION_DIR" ci --ignore-scripts
+          npm --prefix "$ACTION_DIR" run build:scanner
+        fi
+
+    - name: Run SkillTrust Security Gate & Generate SARIF 2.1.0
+      id: gate
+      shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+        SKILLTRUST_TARGET: ${{ inputs.target }}
+        SKILLTRUST_MIN_SCORE: ${{ inputs.min-score }}
+        SKILLTRUST_SARIF_FILE: ${{ inputs.sarif-file }}
+        SKILLTRUST_FAIL_ON_BLOCK: ${{ inputs.fail-on-block }}
+      run: |
+        set -euo pipefail
+        node --input-type=module - <<'NODE'
+        import { execFileSync } from 'node:child_process';
+        import fs from 'node:fs';
+        import path from 'node:path';
+
+        const actionDir = process.env.ACTION_DIR;
+        const target = process.env.SKILLTRUST_TARGET || '.';
+        const minScore = String(Number(process.env.SKILLTRUST_MIN_SCORE || '78'));
+        const sarifFile = process.env.SKILLTRUST_SARIF_FILE || 'skilltrust.sarif';
+        const failOnBlock = process.env.SKILLTRUST_FAIL_ON_BLOCK !== 'false';
+        const cliPath = path.join(actionDir, 'packages', 'cli', 'bin', 'skilltrust.mjs');
+
+        let stdout = '';
+        let exitCode = 0;
+        try {
+          stdout = execFileSync(
+            process.execPath,
+            [cliPath, 'gate', target, '--min-score', minScore, '--sarif-out', sarifFile, '--json'],
+            { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
+          );
+        } catch (err) {
+          exitCode = typeof err.status === 'number' ? err.status : 1;
+          stdout = err.stdout || '';
+          if (err.stderr) process.stderr.write(err.stderr);
+        }
+
+        let result;
+        try {
+          result = JSON.parse(stdout);
+        } catch {
+          console.error('[SkillTrust Action] Failed to parse CLI JSON output.');
+          process.exit(exitCode || 1);
+        }
+
+        const outFile = process.env.GITHUB_OUTPUT;
+        if (outFile) {
+          const lines = [
+            `decision=${result.decision || 'BLOCK'}`,
+            `grade=${result.grade || 'F'}`,
+            `security-score=${result.securityScore ?? 0}`,
+            `quarantined=${Boolean(result.quarantined)}`,
+            `sarif-file=${sarifFile}`,
+          ];
+          fs.appendFileSync(outFile, `${lines.join('\n')}\n`, 'utf8');
+        }
+
+        const summaryFile = process.env.GITHUB_STEP_SUMMARY;
+        if (summaryFile) {
+          const icon = result.decision === 'ALLOW' ? '✅' : '🛑';
+          const md = [
+            `### ${icon} SkillTrust Security Gate — ${result.decision}`,
+            '',
+            `| Metric | Value |`,
+            `| --- | --- |`,
+            `| Target | \`${target}\` (${result.scannedFiles || 1} file(s)) |`,
+            `| Security Score | **${result.securityScore ?? 'N/A'}/100** (Min: ${minScore}) |`,
+            `| Grade | **${result.grade}** |`,
+            `| Quarantined | ${result.quarantined ? 'YES' : 'No'} |`,
+            `| Findings | ${result.summary?.critical ?? 0} critical · ${result.summary?.high ?? 0} high · ${result.summary?.medium ?? 0} medium · ${result.summary?.low ?? 0} low |`,
+            `| SARIF 2.1.0 | \`${sarifFile}\` |`,
+            '',
+          ].join('\n');
+          fs.appendFileSync(summaryFile, md, 'utf8');
+        }
+
+        console.log(
+          `[SkillTrust Action] ${result.decision} | Grade ${result.grade} | Security ${result.securityScore ?? 'N/A'}/100 | SARIF: ${sarifFile}`
+        );
+
+        if (result.decision !== 'ALLOW' && failOnBlock) {
+          process.exit(exitCode || 2);
+        }
+        NODE

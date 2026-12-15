@@ -21,6 +21,8 @@ const CACHE_FILE = path.join(DATA_DIR, 'scan-cache.json');
 const BATCH_SIZE = Math.max(10, Number(process.env.CRAWL_BATCH_SIZE || 500));
 const CONCURRENCY = Math.max(4, Math.min(24, Number(process.env.CRAWL_CONCURRENCY || 16)));
 const STALE_MS = 14 * 24 * 60 * 60 * 1000; // Re-crawl cached repos after 14 days
+const SCANNER_VERSION = '3.1.0';
+const RESCAN_OUTDATED = process.env.CRAWL_RESCAN_OUTDATED !== '0';
 
 async function tryFetchRaw(url, timeoutMs = 4000) {
   const controller = new AbortController();
@@ -54,10 +56,12 @@ async function fetchRepoSourceFiles(owner, repo, kind) {
       : [
           'package.json',
           'pyproject.toml',
+          'mcp.json',
+          'server.json',
+          'plugin.json',
+          'smithery.yaml',
           'go.mod',
           'Cargo.toml',
-          'server.json',
-          'smithery.yaml',
           'Dockerfile',
           'src/index.ts',
           'src/server.ts',
@@ -121,15 +125,17 @@ async function main() {
   const now = Date.now();
   const entries = cache.entries || {};
 
-  // Pick unscanned or stale GitHub items (prioritize MCPs & Plugins so all categories reach deep source coverage!)
+  // Pick unscanned, stale, or older-scanner-version GitHub items so v3.1.0 rules re-audit existing repos!
   const queue = [];
   for (const item of idx.items || []) {
-    if (item.verificationLevel === 'source-scanned') continue;
     const gh = parseGithubRepo(item.repoUrl);
     if (!gh) continue;
     const prev = entries[item.id];
-    if (prev && prev.crawledAt && now - new Date(prev.crawledAt).getTime() < STALE_MS) continue;
-    queue.push({ item, gh });
+    const needsUpgradeRescan =
+      RESCAN_OUTDATED && prev?.status === 'source-scanned' && prev.scannerVersion !== SCANNER_VERSION;
+    if (item.verificationLevel === 'source-scanned' && !needsUpgradeRescan) continue;
+    if (!needsUpgradeRescan && prev && prev.crawledAt && now - new Date(prev.crawledAt).getTime() < STALE_MS) continue;
+    queue.push({ item, gh, prev });
   }
 
   // Balance batch across MCPs, Plugins, and remaining Skills
@@ -155,7 +161,7 @@ async function main() {
   async function worker() {
     while (cursor < batch.length) {
       const idxPos = cursor++;
-      const { item, gh } = batch[idxPos];
+      const { item, gh, prev } = batch[idxPos];
       const res = await fetchRepoSourceFiles(gh.owner, gh.repo, item.kind);
       const crawledAt = new Date().toISOString();
 
@@ -176,16 +182,21 @@ async function main() {
             license: item.license !== 'Unspecified' ? item.license : undefined,
             stars: item.githubStars,
             verificationLevel: 'source-scanned',
+            previousToolsHash: prev?.toolsHash,
+            previousVersion: prev?.version,
           },
         });
 
         // Store lean verified report (no bulky raw source text in cache!)
         entries[item.id] = {
           status: 'source-scanned',
+          scannerVersion: SCANNER_VERSION,
           crawledAt,
           branch: res.branch,
           rawUrl: res.files[0].url,
           filesScanned: res.files.map((f) => f.rel),
+          ...(report.toolsHash ? { toolsHash: report.toolsHash } : {}),
+          ...(typeof report.parsed?.raw?.version === 'string' ? { version: report.parsed.raw.version } : {}),
           report: {
             score: report.score,
             securityScore: report.securityScore,
@@ -197,6 +208,7 @@ async function main() {
             quarantined: report.quarantined,
             kind: report.kind,
             sha256: report.sha256,
+            ...(report.toolsHash ? { toolsHash: report.toolsHash } : {}),
             pillars: report.pillars,
             capabilities: report.capabilities,
             analyzersRun: report.analyzersRun,

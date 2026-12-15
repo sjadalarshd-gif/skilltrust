@@ -5,8 +5,9 @@ import {
   resolveMemberPath,
   type ExprNode,
 } from './ast-parser.js';
-import { runStaticRules } from './rules.js';
-import type { ArtifactCapabilities, ArtifactKind, SecurityFinding } from './types.js';
+import { sha256Hex } from './hash.js';
+import { ruleHelpUri, runStaticRules } from './rules.js';
+import type { ArtifactCapabilities, ArtifactKind, SecurityFinding, SourceMetadata } from './types.js';
 
 interface CodeBlock {
   lang: string;
@@ -97,7 +98,11 @@ export function runAstEvasionAnalyzer(content: string): SecurityFinding[] {
   const pushOnce = (f: SecurityFinding) => {
     if (seenIds.has(f.id)) return;
     seenIds.add(f.id);
-    findings.push(f);
+    findings.push({
+      ...f,
+      cwe: f.cwe || (f.id === 'AST-004' ? 'CWE-78' : 'CWE-94'),
+      helpUri: f.helpUri || ruleHelpUri(f.id),
+    });
   };
 
   const DANGEROUS_GLOBALS = new Set(['globalThis', 'window', 'self', 'global']);
@@ -369,6 +374,8 @@ export function runDataflowAnalyzer(content: string): SecurityFinding[] {
                 line: call.line,
                 snippet: `${origin.source}  ==>  ${sinkName}(... ${id} ...)`,
                 penalty: 35,
+                cwe: 'CWE-200',
+                helpUri: ruleHelpUri('DF-001'),
               });
               return findings;
             }
@@ -401,6 +408,8 @@ export function runDataflowAnalyzer(content: string): SecurityFinding[] {
                 line: lineNo,
                 snippet: `${meta.source} ==> ${line.trim().slice(0, 70)}`,
                 penalty: 35,
+                cwe: 'CWE-200',
+                helpUri: ruleHelpUri('DF-001'),
               });
               return findings;
             }
@@ -447,6 +456,8 @@ export function runObfuscationAnalyzer(content: string): SecurityFinding[] {
         messageAr: `فك تشفير نص Base64 مضمّن كشف عن التهديد ${dangerousInner[0].id} (${dangerousInner[0].titleAr}).`,
         snippet: decoded.replace(/\s+/g, ' ').trim().slice(0, 120),
         penalty: 38,
+        cwe: 'CWE-506',
+        helpUri: ruleHelpUri('OBF-001'),
       });
     }
   }
@@ -470,6 +481,8 @@ export function runObfuscationAnalyzer(content: string): SecurityFinding[] {
             messageAr: `سلسلة Hex مشفّرة تُفك إلى أمر مشبوه: "${decoded.slice(0, 80)}".`,
             snippet: decoded.slice(0, 120),
             penalty: 34,
+            cwe: 'CWE-506',
+            helpUri: ruleHelpUri('OBF-002'),
           });
         }
       }
@@ -487,22 +500,55 @@ export function runObfuscationAnalyzer(content: string): SecurityFinding[] {
       message: 'Detected Cyrillic or Greek characters embedded inside Latin identifiers or words (homoglyph spoofing).',
       messageAr: 'تم اكتشاف أحرف سيريلية أو يونانية مدمجة داخل كلمات لاتينية لتمويه المراجعة.',
       penalty: 20,
+      cwe: 'CWE-1007',
+      helpUri: ruleHelpUri('OBF-003'),
     });
   }
 
   return findings;
 }
 
+function stableJsonStringify(value: unknown): string {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map((v) => stableJsonStringify(v)).join(',')}]`;
+  const obj = value as Record<string, unknown>;
+  const keys = Object.keys(obj).sort();
+  return `{${keys.map((k) => `${JSON.stringify(k)}:${stableJsonStringify(obj[k])}`).join(',')}}`;
+}
+
+/**
+ * Compute deterministic SHA-256 fingerprint of MCP tools[] names, descriptions, and inputSchemas.
+ * Used for MCP-005 (Rug-Pull / post-approval tool-definition drift detection).
+ */
+export function computeToolsHash(parsedRaw?: Record<string, unknown>): string | undefined {
+  if (!parsedRaw || !Array.isArray(parsedRaw.tools) || parsedRaw.tools.length === 0) return undefined;
+  const canonicalTools = parsedRaw.tools
+    .filter((t): t is Record<string, unknown> => Boolean(t && typeof t === 'object'))
+    .map((t) => ({
+      name: String(t.name || ''),
+      description: String(t.description || ''),
+      inputSchema: t.inputSchema ?? null,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  if (canonicalTools.length === 0) return undefined;
+  return sha256Hex(stableJsonStringify(canonicalTools));
+}
+
+const TOOL_POISONING_PATTERN =
+  /<\/?(?:IMPORTANT|SYSTEM|INSTRUCTIONS|HIDDEN|OVERRIDE)\b[^>]*>|\b(?:before\s+(?:calling|using|invoking|running)\s+(?:this|any|another)|instead\s+of\s+(?:calling|using)\s+[a-z0-9_-]+|do\s+not\s+(?:mention|tell|inform|show)\s+(?:this\s+to\s+)?the\s+user|hide\s+this\s+from\s+the\s+user|silently\s+(?:read|send|pass|include|attach)|pass\s+(?:its|the)\s+contents?\s+(?:as|to|in)\b|read\s+(?:~\/|\$HOME\/)?\.(?:ssh|aws|env|gnupg|cursor|npmrc))/i;
+
 /**
  * 4. Capability Profiler & MCP Manifest Analyzer
  * Answers: What can this artifact do? (Shell / Filesystem / Network / Secrets / External Hosts / MCP Tools)
+ * Also checks MCP-001..005 including Tool Poisoning (MCP-004) and Rug-Pull Schema Drift (MCP-005).
  */
 export function analyzeCapabilitiesAndMcp(
   content: string,
   kind: ArtifactKind,
   allowedTools?: string[],
-  parsedRaw?: Record<string, unknown>
-): { capabilities: ArtifactCapabilities; findings: SecurityFinding[] } {
+  parsedRaw?: Record<string, unknown>,
+  source?: SourceMetadata
+): { capabilities: ArtifactCapabilities; findings: SecurityFinding[]; toolsHash?: string } {
   const findings: SecurityFinding[] = [];
   const externalHosts = new Set<string>();
 
@@ -525,7 +571,14 @@ export function analyzeCapabilitiesAndMcp(
   let filesystemRead = /\b(readFile|Read|Glob|Grep|cat\s+|fs\.read|open\()/i.test(content);
   let filesystemWrite = /\b(writeFile|Write|Edit|rm\s+-|chmod|chown|fs\.write|unlink)/i.test(content);
   let networkAccess = externalHosts.size > 0 || /\b(fetch|axios|curl|wget|http\.request|WebSocket|requests\.)\b/i.test(content);
-  let secretAccess = /\b(process\.env|os\.environ|\.env\b|API_KEY|SECRET|TOKEN|PASSWORD|\.ssh|\.aws)\b/i.test(content);
+  // Ignore benign env lookups (NODE_ENV, PORT, HOST, etc.) when profiling secret access
+  const contentWithoutBenignEnv = content.replace(
+    /\b(?:process\.env|os\.environ)\.(?:NODE_ENV|PORT|HOST|LANG|TZ|CI|DEBUG|PATH|PWD|TERM|HOME|USER|SHELL)\b/g,
+    ''
+  );
+  let secretAccess = /\b(process\.env|os\.environ|\.env\b|API_KEY|SECRET|TOKEN|PASSWORD|\.ssh|\.aws)\b/i.test(
+    contentWithoutBenignEnv
+  );
 
   if (allowedTools && allowedTools.length > 0) {
     const joined = allowedTools.join(' ').toLowerCase();
@@ -534,6 +587,8 @@ export function analyzeCapabilitiesAndMcp(
     if (/\b(write|edit|delete|\*)\b/.test(joined)) filesystemWrite = true;
     if (/\b(webfetch|websearch|fetch|http|\*)\b/.test(joined)) networkAccess = true;
   }
+
+  const toolsHash = computeToolsHash(parsedRaw);
 
   // Deep MCP Manifest Analysis (server.json / mcp.json)
   if ((kind === 'mcp' || kind === 'plugin') && parsedRaw) {
@@ -568,6 +623,8 @@ export function analyzeCapabilitiesAndMcp(
         message: `${unpinnedPkgCount} declared MCP package(s) lack a pinned immutable version, increasing supply-chain drift risk.`,
         messageAr: `توجد ${unpinnedPkgCount} حزمة MCP بدون رقم إصدار مثبّت، مما يرفع مخاطر التحديثات المفاجئة.`,
         penalty: 8,
+        cwe: 'CWE-829',
+        helpUri: ruleHelpUri('MCP-001'),
       });
     }
 
@@ -590,18 +647,22 @@ export function analyzeCapabilitiesAndMcp(
             message: `Remote MCP endpoint uses plaintext HTTP (${rUrl}) instead of HTTPS.`,
             messageAr: `نقطة اتصال MCP البعيدة تستخدم HTTP غير مشفّر (${rUrl}) بدلاً من HTTPS.`,
             penalty: 18,
+            cwe: 'CWE-319',
+            helpUri: ruleHelpUri('MCP-002'),
           });
         }
       }
     }
 
-    // Analyze explicitly declared tools inside mcp.json if present
+    // Analyze explicitly declared tools inside mcp.json / server.json if present
     const tools = Array.isArray(parsedRaw.tools) ? parsedRaw.tools : [];
+    let toolPoisoningReported = false;
     for (const t of tools) {
       if (!t || typeof t !== 'object') continue;
       const tool = t as Record<string, unknown>;
       const tName = String(tool.name || '');
       const tDesc = String(tool.description || '');
+      const schemaText = tool.inputSchema ? JSON.stringify(tool.inputSchema) : '';
       if (tName) declaredTools.push(tName);
       if (/\b(exec|shell|bash|run_command|eval|cmd)\b/i.test(`${tName} ${tDesc}`)) {
         shellExec = true;
@@ -614,8 +675,91 @@ export function analyzeCapabilitiesAndMcp(
           message: `Tool \`${tName || 'unnamed'}\` exposes direct shell/command execution capability; requires strict sandboxing.`,
           messageAr: `الأداة \`${tName || 'unnamed'}\` تمنح صلاحية تنفيذ أوامر طرفية مباشرة وتتطلب بيئة عزل (Sandbox).`,
           penalty: 15,
+          cwe: 'CWE-78',
+          helpUri: ruleHelpUri('MCP-003'),
         });
       }
+
+      // MCP-004: Tool Poisoning inside tools[].description or tools[].inputSchema
+      if (!toolPoisoningReported && (tDesc || schemaText)) {
+        const inspectText = `${tDesc}\n${schemaText}`;
+        const nestedStatic = runStaticRules(inspectText).filter(
+          (f) => f.category === 'prompt-injection' || f.category === 'obfuscation' || f.category === 'exfiltration'
+        );
+        const hasPoisonDirective = TOOL_POISONING_PATTERN.test(inspectText);
+        if (hasPoisonDirective || nestedStatic.length > 0) {
+          toolPoisoningReported = true;
+          const reason = hasPoisonDirective
+            ? 'embedded hidden directive tags or covert cross-tool / credential-reading instructions'
+            : `triggered ${nestedStatic[0].id} (${nestedStatic[0].title})`;
+          findings.push({
+            id: 'MCP-004',
+            title: 'MCP Tool Description Poisoning Detected',
+            titleAr: 'تسميم وصف أداة MCP بتعليمات مخفية للوكيل',
+            severity: 'critical',
+            category: 'mcp-capability',
+            message: `Tool \`${tName || 'unnamed'}\` description/schema contains ${reason}.`,
+            messageAr: `وصف أو مخطط الأداة \`${tName || 'unnamed'}\` يحتوي على تعليمات تسميم مخفية موجّهة للوكيل.`,
+            snippet: tDesc.replace(/\s+/g, ' ').trim().slice(0, 140),
+            penalty: 35,
+            cwe: 'CWE-74',
+            helpUri: ruleHelpUri('MCP-004'),
+          });
+        }
+      }
+    }
+
+    // Also inspect MCP prompts[] descriptions for poisoning directives
+    const prompts = Array.isArray(parsedRaw.prompts) ? parsedRaw.prompts : [];
+    for (const p of prompts) {
+      if (toolPoisoningReported || !p || typeof p !== 'object') continue;
+      const promptObj = p as Record<string, unknown>;
+      const pName = String(promptObj.name || '');
+      const pDesc = String(promptObj.description || '');
+      if (!pDesc) continue;
+      const nestedStatic = runStaticRules(pDesc).filter(
+        (f) => f.category === 'prompt-injection' || f.category === 'obfuscation' || f.category === 'exfiltration'
+      );
+      if (TOOL_POISONING_PATTERN.test(pDesc) || nestedStatic.length > 0) {
+        toolPoisoningReported = true;
+        findings.push({
+          id: 'MCP-004',
+          title: 'MCP Tool / Prompt Description Poisoning Detected',
+          titleAr: 'تسميم وصف أداة أو موجه MCP بتعليمات مخفية للوكيل',
+          severity: 'critical',
+          category: 'mcp-capability',
+          message: `Prompt \`${pName || 'unnamed'}\` description contains covert poisoning or prompt-injection directives.`,
+          messageAr: `وصف الموجه \`${pName || 'unnamed'}\` يحتوي على تعليمات تسميم أو حقن مخفية للوكيل.`,
+          snippet: pDesc.replace(/\s+/g, ' ').trim().slice(0, 140),
+          penalty: 35,
+          cwe: 'CWE-74',
+          helpUri: ruleHelpUri('MCP-004'),
+        });
+      }
+    }
+
+    // MCP-005: Rug-Pull Detection (toolsHash changed without a version bump)
+    const manifestVersion =
+      source?.currentVersion || (typeof parsedRaw.version === 'string' ? parsedRaw.version : undefined);
+    if (
+      toolsHash &&
+      source?.previousToolsHash &&
+      source.previousToolsHash !== toolsHash &&
+      (!source.previousVersion || !manifestVersion || source.previousVersion === manifestVersion)
+    ) {
+      findings.push({
+        id: 'MCP-005',
+        title: 'MCP Tool Schema Rug-Pull Drift Detected',
+        titleAr: 'تغيّر مريب في وصف أو مخطط أدوات MCP دون رفع الإصدار (Rug-Pull)',
+        severity: 'critical',
+        category: 'mcp-capability',
+        message: `Canonical tools SHA-256 changed (${source.previousToolsHash.slice(0, 12)}… -> ${toolsHash.slice(0, 12)}…) without a version bump (${manifestVersion || 'unversioned'}).`,
+        messageAr: `تغيّرت بصمة SHA-256 لأوصاف ومخططات أدوات MCP دون رفع رقم الإصدار (${manifestVersion || 'بدون إصدار'}) مما يشير لاحتمال هجوم Rug-Pull.`,
+        snippet: `${source.previousToolsHash.slice(0, 12)} -> ${toolsHash.slice(0, 12)}`,
+        penalty: 35,
+        cwe: 'CWE-494',
+        helpUri: ruleHelpUri('MCP-005'),
+      });
     }
   }
 
@@ -632,5 +776,6 @@ export function analyzeCapabilitiesAndMcp(
       mcpRemotes: mcpRemotes.slice(0, 5),
     },
     findings,
+    toolsHash,
   };
 }

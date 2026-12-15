@@ -6,3 +6,4 @@ export * from './analyzers.js';
 export * from './line-auditor.js';
 export * from './hash.js';
 export * from './scorer.js';
+export * from './sarif.js';

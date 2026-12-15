@@ -41,6 +41,7 @@ export interface RegistryItem {
   description: string;
   kind: ArtifactKind;
   category: string;
+  rawCategory?: string;
   region: 'global' | 'mena';
   tags: string[];
   owner: string;
@@ -96,6 +97,30 @@ export interface RegistryIndex {
   registry: string;
   generatedAt: string;
   stats: RegistryStats;
+  items: RegistryItem[];
+}
+
+export interface CategoryManifestEntry {
+  name: string;
+  slug: string;
+  count: number;
+  url: string;
+}
+
+export interface CategoriesIndex {
+  schemaVersion: string;
+  generatedAt: string;
+  total: number;
+  canonicalTaxonomySize: number;
+  categories: CategoryManifestEntry[];
+}
+
+export interface CategoryShard {
+  schemaVersion: string;
+  category: string;
+  slug: string;
+  count: number;
+  generatedAt: string;
   items: RegistryItem[];
 }
 

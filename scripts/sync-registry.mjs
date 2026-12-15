@@ -35,20 +35,25 @@ import {
   scanArtifact,
   shardKeyForId,
 } from '../packages/scanner/dist/index.js';
+import { CANONICAL_CATEGORIES, categorySlug, normalizeCategory } from './taxonomy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
 const SCAN_CACHE_FILE = path.join(DATA_DIR, 'scan-cache.json');
 const DISCOVERED_24X7_FILE = path.join(DATA_DIR, 'discovered-24x7.json');
+const TOOLS_HASH_FILE = path.join(DATA_DIR, 'tools-hashes.json');
 const PUBLIC_DIR = path.join(ROOT, 'apps', 'web', 'public');
 const WELL_KNOWN_DIR = path.join(PUBLIC_DIR, '.well-known');
 const API_DIR = path.join(PUBLIC_DIR, 'api', 'v1');
 const SKILLS_DIR = path.join(API_DIR, 'skills');
 const SHARDS_DIR = path.join(API_DIR, 'shards');
+const BADGE_SHARDS_DIR = path.join(API_DIR, 'badge-shards');
+const CATEGORIES_DIR = path.join(API_DIR, 'categories');
 const BADGES_DIR = path.join(API_DIR, 'badges');
 const SITE_URL = (process.env.SKILLTRUST_SITE_URL || 'https://sjadalarshd-gif.github.io/skilltrust').replace(/\/$/, '');
 const CONTACT_EMAIL = 'sjadalarshd@gmail.com';
+const ENGINE_VERSION = '3.1.0';
 
 // Clean curated core & MENA/Arabic real skills (always included + fetched live where available)
 const CORE_SOURCES = [
@@ -530,22 +535,22 @@ function cleanText(s) {
     .trim();
 }
 
-function normalizeCategory(raw) {
-  const s = cleanText(raw)
-    .replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '')
-    .trim();
-  if (!s) return 'General';
-  if (/data|sql|db|postgres|mongo|redis/i.test(s)) return 'Databases';
-  if (/cloud|devops|docker|kuber|infra|deploy|aws|azure|gcp/i.test(s)) return 'Cloud & DevOps';
-  if (/secur|auth|audit|crypto|privac/i.test(s)) return 'Security';
-  if (/browser|web|scrap|search|fetch|crawl/i.test(s)) return 'Web & Browser';
-  if (/code|dev|git|ide|terminal|shell|test|qa/i.test(s)) return 'Developer Tools';
-  if (/pay|fin|bank|commerce|shop|stripe/i.test(s)) return 'Payments & Commerce';
-  if (/comm|chat|slack|discord|mail|telegram|whatsapp/i.test(s)) return 'Communication';
-  if (/file|doc|pdf|note|knowledge|memory/i.test(s)) return 'Documents';
-  if (/design|ui|ux|art|image|video|audio|media/i.test(s)) return 'UI / UX & Media';
-  if (/ai|agent|llm|ml|research/i.test(s)) return 'AI & Agents';
-  return s.slice(0, 28);
+function loadToolsHashRegistry() {
+  if (!fs.existsSync(TOOLS_HASH_FILE)) return {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(TOOLS_HASH_FILE, 'utf8'));
+    return parsed && typeof parsed.entries === 'object' ? parsed.entries : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveToolsHashRegistry(entries) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(
+    TOOLS_HASH_FILE,
+    JSON.stringify({ schemaVersion: ENGINE_VERSION, updatedAt: new Date().toISOString(), entries }, null, 2)
+  );
 }
 
 async function fetchWithTimeout(url, timeoutMs = 8000) {
@@ -1072,9 +1077,13 @@ async function main() {
   // Clean previous outputs to ensure no stale files remain
   fs.rmSync(SKILLS_DIR, { recursive: true, force: true });
   fs.rmSync(SHARDS_DIR, { recursive: true, force: true });
+  fs.rmSync(BADGE_SHARDS_DIR, { recursive: true, force: true });
+  fs.rmSync(CATEGORIES_DIR, { recursive: true, force: true });
   fs.rmSync(BADGES_DIR, { recursive: true, force: true });
   fs.mkdirSync(SKILLS_DIR, { recursive: true });
   fs.mkdirSync(SHARDS_DIR, { recursive: true });
+  fs.mkdirSync(BADGE_SHARDS_DIR, { recursive: true });
+  fs.mkdirSync(CATEGORIES_DIR, { recursive: true });
   fs.mkdirSync(BADGES_DIR, { recursive: true });
   fs.mkdirSync(WELL_KNOWN_DIR, { recursive: true });
 
@@ -1307,13 +1316,36 @@ async function main() {
 
   // Step 3: Security-Scan EVERY artifact with Multi-Engine Scanner & Honest Verification Levels
   const compactItems = [];
+  const archivedUnreachable = [];
   const shards = new Map();
+  const prevToolsHashes = loadToolsHashRegistry();
+  const nextToolsHashes = { ...prevToolsHashes };
+  let rugPullsDetected = 0;
 
   for (const raw of byId.values()) {
     const cached = persistentCache[raw.id];
+    const isUnreachable = Boolean(cached && cached.status === 'unreachable' && !raw.featured);
     if (cached && cached.status === 'unreachable') {
       unreachableReposCount++;
     }
+    if (isUnreachable) {
+      archivedUnreachable.push({
+        id: raw.id,
+        title: raw.title,
+        kind: raw.kind,
+        owner: raw.owner,
+        repo: raw.repo,
+        repoUrl: raw.repoUrl,
+        category: normalizeCategory(raw.category, `${raw.title} ${raw.repo}`),
+        crawledAt: cached.crawledAt || null,
+        reason: 'Repository unreachable (404/410 or missing default branch) during rolling source audit',
+      });
+      continue;
+    }
+
+    const canonicalCategory = normalizeCategory(raw.category, `${raw.title} ${(raw.tags || []).join(' ')}`);
+    const rawCategoryLabel =
+      raw.category && raw.category !== canonicalCategory ? cleanText(raw.category).slice(0, 48) : undefined;
 
     const verificationLevel =
       raw.verificationLevel ||
@@ -1337,6 +1369,7 @@ async function main() {
     let effectiveRawUrl = raw.rawUrl;
     let effectiveFetchMode = raw.fetchMode;
     let effectiveFilesScanned = raw.path ? [raw.path] : undefined;
+    const prevToolsEntry = prevToolsHashes[raw.id];
 
     if (raw.precomputedReport) {
       report = raw.precomputedReport;
@@ -1363,14 +1396,40 @@ async function main() {
           license: raw.license || undefined,
           auditDepth: raw.auditDepth || 'deep-source',
           verificationLevel,
+          previousToolsHash: prevToolsEntry?.toolsHash,
+          previousVersion: prevToolsEntry?.version,
         },
       });
+    }
+
+    const currentToolsHash = report.toolsHash || cached?.toolsHash;
+    if (currentToolsHash) {
+      const currentVersion =
+        (typeof report.parsed?.raw?.version === 'string' && report.parsed.raw.version) ||
+        report.parsed?.metadata?.version ||
+        undefined;
+      if (report.findings?.some((f) => f.id === 'MCP-005')) {
+        rugPullsDetected++;
+      }
+      nextToolsHashes[raw.id] = {
+        toolsHash: currentToolsHash,
+        version: currentVersion || prevToolsEntry?.version || null,
+        updatedAt: new Date().toISOString(),
+      };
     }
 
     const isQuarantined = report.quarantined;
     const isUnaudited = effectiveLevel === 'metadata-only';
     // P0 #2 & #5: NEVER generate an install command for Quarantined OR Metadata-Only unaudited items!
-    const installCmd = isQuarantined || isUnaudited ? null : `npx skilltrust install ${raw.id}`;
+    const installCmd = isQuarantined || isUnaudited ? null : `npx @skilltrust/cli install ${raw.id}`;
+
+    const mergedTags = [
+      ...(raw.tags || []),
+      ...(rawCategoryLabel ? [slugify(rawCategoryLabel)] : []),
+    ]
+      .filter(Boolean)
+      .filter((v, idx, arr) => arr.indexOf(v) === idx)
+      .slice(0, 5);
 
     const compact = {
       id: raw.id,
@@ -1378,9 +1437,10 @@ async function main() {
       titleAr: raw.titleAr || undefined,
       description: cleanText(report.parsed?.description || raw.content.slice(0, 145)).slice(0, 140),
       kind: raw.kind,
-      category: raw.category,
+      category: canonicalCategory,
+      ...(rawCategoryLabel ? { rawCategory: rawCategoryLabel } : {}),
       region: raw.region,
-      tags: (raw.tags || []).slice(0, 4),
+      tags: mergedTags,
       owner: raw.owner,
       repo: raw.repo,
       repoUrl: raw.repoUrl,
@@ -1399,6 +1459,7 @@ async function main() {
         verified: report.verified,
         quarantined: isQuarantined,
         sha256: report.sha256.slice(0, 16),
+        ...(currentToolsHash ? { toolsHash: currentToolsHash.slice(0, 16) } : {}),
         summary: report.summary,
       },
       shard: shardKeyForId(raw.id),
@@ -1423,6 +1484,7 @@ async function main() {
       trust: {
         ...compact.trust,
         sha256: report.sha256,
+        ...(currentToolsHash ? { toolsHash: currentToolsHash } : {}),
         pillars: report.pillars,
       },
       capabilities: report.capabilities,
@@ -1444,6 +1506,10 @@ async function main() {
       const svg = renderTrustBadgeSvg(report.score, report.grade, report.stars, isQuarantined);
       fs.writeFileSync(path.join(BADGES_DIR, `${raw.id}.svg`), svg);
     }
+  }
+
+  if (Object.keys(nextToolsHashes).length > 0 && process.env.SKILLTRUST_WRITE_TOOLS_HASH !== '0') {
+    saveToolsHashRegistry(nextToolsHashes);
   }
 
   // Sort: Featured -> Source-Scanned -> Manifest-Scanned -> Metadata-Only, then Security Score desc
@@ -1468,12 +1534,82 @@ async function main() {
       b.githubStars - a.githubStars
   );
 
-  // Write 36 sharded JSON files
+  // Write 36 sharded JSON files + ultra-lean ~20KB badge-shards/<k>.json for Shields.io Dynamic JSON (<2MB safe!)
   for (const [shardKey, mapObj] of shards.entries()) {
     fs.writeFileSync(path.join(SHARDS_DIR, `${shardKey}.json`), JSON.stringify(mapObj));
+    const badgeMap = {};
+    for (const [id, detail] of Object.entries(mapObj)) {
+      const tr = detail.trust;
+      badgeMap[id] = tr.quarantined
+        ? `QUARANTINED · ${tr.grade}`
+        : tr.grade === 'U'
+          ? 'U · Unaudited'
+          : `${tr.grade} · ${tr.score}/100`;
+    }
+    fs.writeFileSync(path.join(BADGE_SHARDS_DIR, `${shardKey}.json`), JSON.stringify(badgeMap));
   }
 
   const nowIso = new Date().toISOString();
+
+  // Write Canonical 16-Category Shards (/api/v1/categories/<slug>.json + /api/v1/categories/index.json)
+  const byCategory = new Map();
+  for (const cat of CANONICAL_CATEGORIES) byCategory.set(cat, []);
+  for (const item of compactItems) {
+    const bucket = byCategory.get(item.category) || byCategory.get('General');
+    bucket.push(item);
+  }
+  const categoryManifest = [];
+  for (const [catName, list] of byCategory.entries()) {
+    if (list.length === 0) continue;
+    const slug = categorySlug(catName);
+    const catPayload = {
+      schemaVersion: ENGINE_VERSION,
+      category: catName,
+      slug,
+      count: list.length,
+      generatedAt: nowIso,
+      items: list,
+    };
+    fs.writeFileSync(path.join(CATEGORIES_DIR, `${slug}.json`), JSON.stringify(catPayload));
+    categoryManifest.push({
+      name: catName,
+      slug,
+      count: list.length,
+      url: `${SITE_URL}/api/v1/categories/${slug}.json`,
+    });
+  }
+  categoryManifest.sort((a, b) => b.count - a.count);
+  fs.writeFileSync(
+    path.join(CATEGORIES_DIR, 'index.json'),
+    JSON.stringify(
+      {
+        schemaVersion: ENGINE_VERSION,
+        generatedAt: nowIso,
+        total: compactItems.length,
+        canonicalTaxonomySize: CANONICAL_CATEGORIES.length,
+        categories: categoryManifest,
+      },
+      null,
+      2
+    )
+  );
+
+  // Write Archived Unreachable Repos (/api/v1/archived-unreachable.json)
+  fs.writeFileSync(
+    path.join(API_DIR, 'archived-unreachable.json'),
+    JSON.stringify(
+      {
+        schemaVersion: ENGINE_VERSION,
+        generatedAt: nowIso,
+        count: archivedUnreachable.length,
+        note: 'Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.',
+        items: archivedUnreachable,
+      },
+      null,
+      2
+    )
+  );
+
   const categoriesSet = new Set(compactItems.map((i) => i.category));
   const verificationBreakdown = {
     sourceScanned: compactItems.filter((e) => e.verificationLevel === 'source-scanned').length,
@@ -1491,6 +1627,8 @@ async function main() {
     gradeC: compactItems.filter((e) => e.trust.grade === 'C').length,
     unaudited: compactItems.filter((e) => e.trust.grade === 'U').length,
     quarantined: compactItems.filter((e) => e.trust.quarantined).length,
+    archivedUnreachable: archivedUnreachable.length,
+    rugPullsDetected,
     skills: compactItems.filter((e) => e.kind === 'skill').length,
     mcps: compactItems.filter((e) => e.kind === 'mcp').length,
     plugins: compactItems.filter((e) => e.kind === 'plugin').length,
@@ -1523,16 +1661,21 @@ async function main() {
   })();
 
   const indexPayload = {
-    schemaVersion: '3.0.0',
-    version: '3.0.0',
+    schemaVersion: ENGINE_VERSION,
+    version: ENGINE_VERSION,
     registry: 'SkillTrust',
     gitCommit,
     siteUrl: SITE_URL,
     generatedAt: nowIso,
     endpoints: {
       index: `${SITE_URL}/api/v1/index.json`,
+      bootstrap: `${SITE_URL}/api/v1/bootstrap.json`,
+      categoriesIndex: `${SITE_URL}/api/v1/categories/index.json`,
+      categoryShardTemplate: `${SITE_URL}/api/v1/categories/{slug}.json`,
+      archivedUnreachable: `${SITE_URL}/api/v1/archived-unreachable.json`,
       transparency: `${SITE_URL}/api/v1/transparency.json`,
       shardTemplate: `${SITE_URL}/api/v1/shards/{firstChar}.json`,
+      badgeShardTemplate: `${SITE_URL}/api/v1/badge-shards/{firstChar}.json`,
       featuredSkillTemplate: `${SITE_URL}/api/v1/skills/{id}.json`,
       badgeTemplate: `${SITE_URL}/api/v1/badges/{id}.svg`,
       catalogNdjson: `${SITE_URL}/api/v1/catalog.ndjson`,
@@ -1624,8 +1767,8 @@ async function main() {
 
   // Write Verifiable Transparency Report (/api/v1/transparency.json) with Build Provenance & Reconciliation
   const transparencyReport = {
-    schemaVersion: '3.0.0',
-    version: '3.0.0',
+    schemaVersion: ENGINE_VERSION,
+    version: ENGINE_VERSION,
     generatedAt: nowIso,
     siteUrl: SITE_URL,
     buildProvenance: {
@@ -1639,16 +1782,20 @@ async function main() {
       },
     },
     methodology: {
+      scannerEngineVersion: ENGINE_VERSION,
       securityVsReputationSeparated: true,
       metadataOnlyNeverScoredAsSafe: true,
       unconditionalSha256InstallVerification: true,
       previewsNeverInstalled: true,
+      canonicalCategories: CANONICAL_CATEGORIES.length,
+      scannerUpgradesNote:
+        'v3.1.0 hardened PI-003 (Unicode Tags U+E0000-E007F), PI-004 (hyphen-safe HTML comment inspection + entity/percent decode), bilingual EN/AR PI-001/002, MCP-004 Tool Poisoning, MCP-005 Rug-Pull toolsHash drift, SUP-003 lifecycle scripts, OBF-004 ANSI escapes, and CMP-001 Lethal Trifecta; scores may adjust downward when newly detected threats surface during rolling source re-scans.',
       analyzers: [
-        'static-rules (15+ prompt-injection, RCE, exfiltration, supply-chain rules)',
+        'static-rules (20+ EN/AR prompt-injection, Unicode Tag smuggling, RCE, exfiltration, lifecycle script & ANSI rules)',
         'js-ts-python-ast-parser (recursive-descent lexer + AST node walker for CallExpression, NewExpression, MemberExpression & constant string folding)',
         'ast-taint-dataflow (symbol-table sensitive source-to-network-sink tracking across AST VariableDeclarators)',
-        'obfuscation-decoder (Base64 & Hex payload decoding + Cyrillic/Greek homoglyph detection)',
-        'capability-mcp-profiler (Shell/FS/Network/Secret capabilities & MCP manifest auditing)',
+        'obfuscation-decoder (Base64 & Hex payload decoding + Cyrillic/Greek homoglyph & ANSI escape detection)',
+        'capability-mcp-profiler (Shell/FS/Network/Secret capabilities, MCP-004 Tool Poisoning, MCP-005 Rug-Pull toolsHash & CMP-001 Lethal Trifecta)',
       ],
       knownLimitations: [
         'Metadata-only directory entries have NOT had their full upstream repositories downloaded or executed yet; they are explicitly marked Grade U (Unaudited) and blocked from default installation.',
@@ -1661,6 +1808,8 @@ async function main() {
       duplicatesRemoved: duplicatesSkipped,
       crawlerCacheUpgrades: cacheUpgradesApplied,
       unreachableReposDetected: unreachableReposCount,
+      archivedUnreachable: archivedUnreachable.length,
+      rugPullsDetected,
       byVerificationLevel: verificationBreakdown,
       byKind: { skills: stats.skills, mcps: stats.mcps, plugins: stats.plugins },
       bySecurityStatus,
@@ -1669,7 +1818,7 @@ async function main() {
         verificationLevelSum,
         securityStatusSum,
         matchesUniqueArtifacts: verificationLevelSum === stats.total && securityStatusSum === stats.total,
-        note: 'byVerificationLevel and bySecurityStatus are mutually exclusive partitions; each sums identically to uniqueArtifacts. Quarantined items are broken down by tier in quarantinedByTier.',
+        note: 'byVerificationLevel and bySecurityStatus are mutually exclusive partitions; each sums identically to uniqueArtifacts. Quarantined items are broken down by tier in quarantinedByTier. Unreachable repositories are isolated in archived-unreachable.json.',
       },
     },
     sources: sourceAuditLog,
@@ -1678,8 +1827,8 @@ async function main() {
 
   // Write 24/7 Guardian Agent Live Status Telemetry (/api/v1/guardian-status.json)
   const guardianStatus = {
-    schemaVersion: '3.0.0',
-    engineVersion: '3.0.0',
+    schemaVersion: ENGINE_VERSION,
+    engineVersion: ENGINE_VERSION,
     status: 'online',
     mode: '24/7 Autonomous Discovery + Line-by-Line Source Auditing',
     cadence: 'Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker',
@@ -1728,6 +1877,28 @@ async function main() {
           operationId: 'getRegistryIndex',
           summary: 'Fetch complete compact security-audited registry index',
           responses: { '200': { description: 'Registry index JSON with stats and all audited artifacts' } },
+        },
+      },
+      '/api/v1/categories/index.json': {
+        get: {
+          operationId: 'getCategoriesIndex',
+          summary: 'Fetch canonical 16-category taxonomy index with counts and shard URLs',
+          responses: { '200': { description: 'Canonical categories manifest' } },
+        },
+      },
+      '/api/v1/categories/{slug}.json': {
+        get: {
+          operationId: 'getCategoryShard',
+          summary: 'Fetch compact artifacts filtered to a single canonical category',
+          parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }],
+          responses: { '200': { description: 'Category shard JSON' } },
+        },
+      },
+      '/api/v1/archived-unreachable.json': {
+        get: {
+          operationId: 'getArchivedUnreachable',
+          summary: 'Fetch isolated archive of unreachable (404/410) upstream repositories',
+          responses: { '200': { description: 'Archived unreachable repositories list' } },
         },
       },
       '/api/v1/shards/{shard}.json': {

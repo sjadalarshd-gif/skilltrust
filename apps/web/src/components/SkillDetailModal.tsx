@@ -113,11 +113,24 @@ export function SkillDetailModal({
   }, [effectiveScore, effectiveGrade, effectiveStars, quarantined]);
 
   const encodedId = encodeURIComponent(item.id);
+  const badgeColor = quarantined
+    ? 'dc2626'
+    : effectiveGrade === 'A'
+      ? '10b981'
+      : effectiveGrade === 'B'
+        ? '22c55e'
+        : effectiveGrade === 'C'
+          ? 'f59e0b'
+          : effectiveGrade === 'U'
+            ? '475569'
+            : 'f97316';
+  const liveBadgeShardUrl = `${origin}/api/v1/badge-shards/${encodeURIComponent(item.shard)}.json`;
+  const dynamicBadgeUrl = `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(
+    liveBadgeShardUrl
+  )}&query=${encodeURIComponent(`$["${item.id}"]`)}&label=SkillTrust&color=${badgeColor}`;
   const badgeMarkdown = item.featured
     ? `[![SkillTrust Security](${origin}/api/v1/badges/${encodedId}.svg)](${origin}/?skill=${encodedId})`
-    : `[![SkillTrust Security](https://img.shields.io/badge/SkillTrust-${effectiveGrade}%20·%20${effectiveScore}%2F100-${
-        quarantined ? 'dc2626' : effectiveGrade === 'A' ? '10b981' : 'f59e0b'
-      })](${origin}/?skill=${encodedId})`;
+    : `[![SkillTrust Security](${dynamicBadgeUrl})](${origin}/?skill=${encodedId})`;
 
   const curlEndpoint = `curl -sS ${origin}/api/v1/shards/${encodeURIComponent(item.shard)}.json | jq '.["${item.id}"].trust'`;
 
@@ -242,6 +255,22 @@ export function SkillDetailModal({
                   >
                     <Code2 className="h-3.5 w-3.5" />
                     <span>{isAr ? 'فتح الفحص سطر بسطر' : 'Open Line-by-Line Code'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => copyText('badge-quick', badgeMarkdown)}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20"
+                  >
+                    {copiedKey === 'badge-quick' ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Award className="h-3.5 w-3.5" />}
+                    <span>
+                      {copiedKey === 'badge-quick'
+                        ? isAr
+                          ? 'تم نسخ شارة الثقة (Markdown)'
+                          : 'Copied Trust Badge!'
+                        : isAr
+                          ? 'نسخ شارة الثقة (Markdown)'
+                          : 'Copy Trust Badge (MD)'}
+                    </span>
                   </button>
                 </div>
 

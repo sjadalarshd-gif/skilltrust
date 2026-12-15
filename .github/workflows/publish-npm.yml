@@ -1,0 +1,73 @@
+name: Publish npm Packages (with Provenance)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run npm publish with --dry-run (no registry write)'
+        required: false
+        type: boolean
+        default: true
+
+permissions: {}
+
+jobs:
+  publish:
+    name: Build, Verify & Publish @skilltrust/*
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node.js 22 with npm registry auth
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+
+      - name: Install dependencies (ignore lifecycle scripts)
+        run: npm ci --ignore-scripts
+
+      - name: Build scanner & run verification tests
+        run: |
+          npm run build:scanner
+          npm run test:scanner
+          npm run test:cli
+          npm run test:mcp
+
+      - name: Publish packages in dependency order (@skilltrust/scanner -> cli -> mcp)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: |
+          set -euo pipefail
+          if [ "$DRY_RUN" != "true" ] && [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "Error: NPM_TOKEN secret is required for non-dry-run publishing." >&2
+            exit 1
+          fi
+
+          PUBLISH_FLAGS="--access public"
+          if [ "$DRY_RUN" = "true" ]; then
+            PUBLISH_FLAGS="$PUBLISH_FLAGS --dry-run"
+            echo "[SkillTrust Publish] Running in DRY-RUN mode (no packages will be uploaded)."
+          else
+            PUBLISH_FLAGS="$PUBLISH_FLAGS --provenance"
+          fi
+
+          for pkg_dir in packages/scanner packages/cli packages/mcp; do
+            PKG_NAME=$(node -p "JSON.parse(require('fs').readFileSync('$pkg_dir/package.json','utf8')).name")
+            PKG_VER=$(node -p "JSON.parse(require('fs').readFileSync('$pkg_dir/package.json','utf8')).version")
+            echo "[SkillTrust Publish] Checking ${PKG_NAME}@${PKG_VER}..."
+            if [ "$DRY_RUN" != "true" ] && npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
+              echo "[SkillTrust Publish] ${PKG_NAME}@${PKG_VER} is already published on npm — skipping."
+              continue
+            fi
+            echo "[SkillTrust Publish] Publishing ${PKG_NAME}@${PKG_VER}..."
+            npm publish --workspace="$PKG_NAME" $PUBLISH_FLAGS
+          done

@@ -13,11 +13,13 @@ import {
   scanArtifact,
   sha256Hex,
   shardKeyForId,
-} from '../../scanner/dist/index.js';
+} from '@skilltrust/scanner';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LOCAL_API_DIR = path.resolve(__dirname, '../../../apps/web/public/api/v1');
-const REGISTRY_URL = process.env.SKILLTRUST_REGISTRY_URL || '';
+const DEFAULT_REMOTE_REGISTRY = 'https://sjadalarshd-gif.github.io/skilltrust/api/v1';
+const REGISTRY_URL =
+  process.env.SKILLTRUST_REGISTRY_URL || (fs.existsSync(LOCAL_API_DIR) ? '' : DEFAULT_REMOTE_REGISTRY);
 
 const TOOLS = [
   {
@@ -206,7 +208,7 @@ async function handleLine(line) {
       result: {
         protocolVersion: '2024-11-05',
         capabilities: { tools: {} },
-        serverInfo: { name: 'skilltrust-mcp', version: '2.0.0' },
+        serverInfo: { name: 'skilltrust-mcp', version: '3.1.0' },
       },
     });
     return;

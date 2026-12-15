@@ -1,8 +1,22 @@
 {
   "name": "@skilltrust/cli",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "type": "module",
-  "description": "SkillTrust CLI — Search, inspect, security-scan, gate, and safely install AI agent skills & MCP servers",
+  "license": "MIT",
+  "description": "SkillTrust CLI — Search, inspect, security-scan (SARIF 2.1.0), gate, and safely install AI agent skills & MCP servers",
+  "homepage": "https://sjadalarshd-gif.github.io/skilltrust/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sjadalarshd-gif/skilltrust.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
   "bin": {
     "skilltrust": "./bin/skilltrust.mjs"
   },
@@ -10,6 +24,6 @@
     "test": "node --test test/cli.test.mjs"
   },
   "dependencies": {
-    "@skilltrust/scanner": "3.0.0"
+    "@skilltrust/scanner": "3.1.0"
   }
 }

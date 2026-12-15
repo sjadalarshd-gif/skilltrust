@@ -20,7 +20,15 @@ import {
   X,
 } from 'lucide-react';
 import type { ArtifactKind, TrustGrade, VerificationLevel } from '@skilltrust/scanner';
-import type { Lang, RegistryDetail, RegistryIndex, RegistryItem } from './types';
+import type {
+  CategoriesIndex,
+  CategoryManifestEntry,
+  CategoryShard,
+  Lang,
+  RegistryDetail,
+  RegistryIndex,
+  RegistryItem,
+} from './types';
 import { getCopy } from './i18n';
 import { SkillCard } from './components/SkillCard';
 import { SkillDetailModal } from './components/SkillDetailModal';
@@ -55,8 +63,12 @@ export default function App() {
 
   const [tab, setTab] = useState<Tab>('registry');
   const [registry, setRegistry] = useState<RegistryIndex | null>(null);
+  const [categoryManifest, setCategoryManifest] = useState<CategoryManifestEntry[]>([]);
+  const [categoryShards, setCategoryShards] = useState<Record<string, RegistryItem[]>>({});
+  const [categoryLoading, setCategoryLoading] = useState(false);
   const [cloudStatus, setCloudStatus] = useState<GuardianCloudStatus | null>(null);
-  const [fullCatalogState, setFullCatalogState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [fullCatalogState, setFullCatalogState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
+  const fullCatalogStartedRef = useRef(false);
   const [loadError, setLoadError] = useState(false);
   const [selected, setSelected] = useState<RegistryItem | null>(null);
   const [checkoutState, setCheckoutState] = useState<{ plan: PaidPlanId; repoUrl?: string } | null>(null);
@@ -153,12 +165,14 @@ export default function App() {
       document.title = `${selected.title} (${selected.trust.grade}) — SkillTrust`;
     } else {
       document.title = isAr
-        ? 'SkillTrust v3.0 — المنصة العالمية الموثوقة لأمان مهارات وخوادم الذكاء الاصطناعي'
-        : 'SkillTrust v3.0 — 24/7 Guardian Security Registry for AI Skills, MCP & Plugins';
+        ? 'SkillTrust v3.1 — المنصة العالمية الموثوقة لأمان مهارات وخوادم الذكاء الاصطناعي'
+        : 'SkillTrust v3.1 — 24/7 Guardian Security Registry for AI Skills, MCP & Plugins';
     }
   }, [lang, isAr, selected]);
 
   const loadFullCatalog = useCallback(() => {
+    if (fullCatalogStartedRef.current) return;
+    fullCatalogStartedRef.current = true;
     setFullCatalogState('loading');
     fetch(`${import.meta.env.BASE_URL}api/v1/index.json`)
       .then((r) => {
@@ -176,6 +190,7 @@ export default function App() {
         }
       })
       .catch(() => {
+        fullCatalogStartedRef.current = false;
         setFullCatalogState('error');
         setRegistry((prev) => {
           if (!prev) setLoadError(true);
@@ -186,7 +201,7 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    // Fetch 24/7 Cloud Guardian telemetry in parallel
+    // Fetch 24/7 Cloud Guardian telemetry & lightweight 16-category manifest in parallel
     fetch(`${import.meta.env.BASE_URL}api/v1/guardian-status.json`)
       .then((r) => (r.ok ? r.json() : null))
       .then((st) => {
@@ -194,7 +209,19 @@ export default function App() {
       })
       .catch(() => {});
 
-    // Stage 1: Ultra-fast ~32KB bootstrap for instant mobile paint
+    fetch(`${import.meta.env.BASE_URL}api/v1/categories/index.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((catIdx: CategoriesIndex | null) => {
+        if (active && catIdx && Array.isArray(catIdx.categories)) {
+          setCategoryManifest(catIdx.categories);
+        }
+      })
+      .catch(() => {});
+
+    // Stage 1: Ultra-fast ~39KB bootstrap for instant mobile first paint
+    const params = new URLSearchParams(window.location.search);
+    const hasDeepQuery = Boolean(params.get('skill') || params.get('q'));
+
     fetch(`${import.meta.env.BASE_URL}api/v1/bootstrap.json`)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -204,21 +231,62 @@ export default function App() {
         if (!active) return;
         setRegistry((prev) => prev ?? boot);
         setLoadError(false);
-        const skillParam = new URLSearchParams(window.location.search).get('skill');
+        const skillParam = params.get('skill');
         if (skillParam) {
           const found = boot.items.find((i) => i.id === skillParam);
           if (found) setSelected(found);
+          else loadFullCatalog();
+        }
+      })
+      .catch(() => {
+        if (active) loadFullCatalog();
+      });
+
+    // Defer heavy full index.json hydration until idle or user search/pagination
+    let idleTimer: number | undefined;
+    if (hasDeepQuery) {
+      loadFullCatalog();
+    } else {
+      idleTimer = window.setTimeout(() => {
+        if (active) loadFullCatalog();
+      }, 2500);
+    }
+
+    return () => {
+      active = false;
+      if (idleTimer) window.clearTimeout(idleTimer);
+    };
+  }, [loadFullCatalog]);
+
+  // Trigger full catalog immediately if user starts searching or paginating beyond bootstrap
+  useEffect(() => {
+    if (fullCatalogState === 'idle' && (query.trim().length > 0 || page > 1 || savedOnly || menaOnly || gradeFilter !== 'all')) {
+      loadFullCatalog();
+    }
+  }, [fullCatalogState, query, page, savedOnly, menaOnly, gradeFilter, loadFullCatalog]);
+
+  // Fast on-demand category shard fetch (<200KB) when selecting a canonical category before full catalog finishes
+  useEffect(() => {
+    if (categoryFilter === 'all' || fullCatalogState === 'ready' || categoryShards[categoryFilter]) return;
+    const entry = categoryManifest.find((c) => c.name === categoryFilter);
+    if (!entry) return;
+    let active = true;
+    setCategoryLoading(true);
+    fetch(`${import.meta.env.BASE_URL}api/v1/categories/${encodeURIComponent(entry.slug)}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((shard: CategoryShard | null) => {
+        if (active && shard && Array.isArray(shard.items)) {
+          setCategoryShards((prev) => ({ ...prev, [categoryFilter]: shard.items }));
         }
       })
       .catch(() => {})
       .finally(() => {
-        if (active) loadFullCatalog();
+        if (active) setCategoryLoading(false);
       });
-
     return () => {
       active = false;
     };
-  }, [loadFullCatalog]);
+  }, [categoryFilter, fullCatalogState, categoryShards, categoryManifest]);
 
   useEffect(() => {
     const onScroll = () => setShowBackTop(window.scrollY > 650);
@@ -240,6 +308,9 @@ export default function App() {
   };
 
   const categories = useMemo(() => {
+    if (categoryManifest.length > 0) {
+      return categoryManifest.map((c) => c.name);
+    }
     if (!registry) return [];
     const counts = new Map<string, number>();
     for (const item of registry.items) {
@@ -249,13 +320,17 @@ export default function App() {
       .sort((a, b) => b[1] - a[1])
       .slice(0, 20)
       .map(([cat]) => cat);
-  }, [registry]);
+  }, [registry, categoryManifest]);
 
   const filtered = useMemo(() => {
     if (!registry) return [];
+    const baseItems =
+      fullCatalogState !== 'ready' && categoryFilter !== 'all' && categoryShards[categoryFilter]
+        ? categoryShards[categoryFilter]
+        : registry.items;
     const q = query.trim().toLowerCase();
     const savedSet = savedOnly ? new Set(watchlist) : null;
-    const list = registry.items.filter((item) => {
+    const list = baseItems.filter((item) => {
       if (savedSet && !savedSet.has(item.id)) return false;
       if (kindFilter !== 'all' && item.kind !== kindFilter) return false;
       if (tierFilter !== 'all' && (item.verificationLevel || 'metadata-only') !== tierFilter) return false;
@@ -280,7 +355,21 @@ export default function App() {
       return [...list].sort((a, b) => b.githubStars - a.githubStars || b.trust.score - a.trust.score);
     }
     return list;
-  }, [registry, query, savedOnly, watchlist, kindFilter, tierFilter, gradeFilter, categoryFilter, verifiedOnly, menaOnly, sortBy]);
+  }, [
+    registry,
+    fullCatalogState,
+    categoryShards,
+    query,
+    savedOnly,
+    watchlist,
+    kindFilter,
+    tierFilter,
+    gradeFilter,
+    categoryFilter,
+    verifiedOnly,
+    menaOnly,
+    sortBy,
+  ]);
 
   useEffect(() => {
     setPage(1);
@@ -351,7 +440,7 @@ export default function App() {
               <div className="flex items-center gap-1.5">
                 <span className="text-base font-extrabold tracking-tight text-white">SkillTrust</span>
                 <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
-                  v3.0
+                  v3.1
                 </span>
               </div>
               <p className="hidden text-[11px] text-slate-500 sm:block">{t.brandSub}</p>
@@ -778,12 +867,16 @@ export default function App() {
                   {t.filters.resultsCount(filtered.length)} · {t.filters.pageOf(page, totalPages)}
                 </span>
                 <div className="flex items-center gap-2">
-                  {registry && fullCatalogState === 'loading' && (
+                  {registry && (fullCatalogState === 'loading' || categoryLoading) && (
                     <span className="inline-flex items-center gap-1.5 text-emerald-300">
                       <span className="h-1.5 w-1.5 animate-ping rounded-full bg-emerald-400" />
-                      {isAr
-                        ? `تحميل باقي الـ ${registry.stats.total.toLocaleString()} في الخلفية...`
-                        : `Hydrating full ${registry.stats.total.toLocaleString()} catalog…`}
+                      {categoryLoading
+                        ? isAr
+                          ? `تحميل فئة ${categoryFilter}...`
+                          : `Loading ${categoryFilter} shard…`
+                        : isAr
+                          ? `تحميل باقي الـ ${registry.stats.total.toLocaleString()} في الخلفية...`
+                          : `Hydrating full ${registry.stats.total.toLocaleString()} catalog…`}
                     </span>
                   )}
                   {registry && fullCatalogState === 'error' && (

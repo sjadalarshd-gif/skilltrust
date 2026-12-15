@@ -29,6 +29,12 @@ export interface SourceMetadata {
   auditDepth?: 'deep-source' | 'manifest' | 'metadata-index';
   verificationLevel?: VerificationLevel;
   updatedAt?: string;
+  /** Previous SHA-256 of canonicalized MCP tools[] schema for rug-pull detection (MCP-005) */
+  previousToolsHash?: string;
+  /** Version associated with previousToolsHash */
+  previousVersion?: string;
+  /** Current artifact version for comparing against previousVersion */
+  currentVersion?: string;
 }
 
 export interface ParsedFrontmatter {
@@ -56,12 +62,15 @@ export interface SecurityFinding {
     | 'supply-chain'
     | 'ast-evasion'
     | 'dataflow'
-    | 'mcp-capability';
+    | 'mcp-capability'
+    | 'compound';
   message: string;
   messageAr: string;
   line?: number;
   snippet?: string;
   penalty: number;
+  cwe?: string;
+  helpUri?: string;
 }
 
 export interface ArtifactCapabilities {
@@ -100,6 +109,8 @@ export interface TrustReport {
   quarantined: boolean;
   kind: ArtifactKind;
   sha256: string;
+  /** Canonical SHA-256 of MCP tools[] names/descriptions/schemas for rug-pull tracking */
+  toolsHash?: string;
   pillars: PillarBreakdown;
   capabilities: ArtifactCapabilities;
   analyzersRun: string[];

@@ -6,7 +6,7 @@ import {
 } from './analyzers.js';
 import { sha256Hex } from './hash.js';
 import { detectArtifactKind, parseJsonManifest, parseSkillFrontmatter } from './parser.js';
-import { runStaticRules, VERIFIED_ORGS } from './rules.js';
+import { ruleHelpUri, runStaticRules, VERIFIED_ORGS } from './rules.js';
 import type {
   ArtifactCapabilities,
   ParsedFrontmatter,
@@ -214,11 +214,12 @@ export function scanArtifact(input: ScanInput): TrustReport {
   const astFindings = runAstEvasionAnalyzer(content);
   const dataflowFindings = runDataflowAnalyzer(content);
   const obfuscationFindings = runObfuscationAnalyzer(content);
-  const { capabilities, findings: mcpFindings } = analyzeCapabilitiesAndMcp(
+  const { capabilities, findings: mcpFindings, toolsHash } = analyzeCapabilitiesAndMcp(
     content,
     kind,
     parsed.allowedTools,
-    parsed.raw
+    parsed.raw,
+    source
   );
 
   const findings: SecurityFinding[] = dedupeFindings([
@@ -228,6 +229,37 @@ export function scanArtifact(input: ScanInput): TrustReport {
     ...obfuscationFindings,
     ...mcpFindings,
   ]);
+
+  // --- Compound Rule CMP-001: Lethal Trifecta ---
+  // Private/credential access + Untrusted external content ingestion + External exfiltration channel
+  const hasPrivateAccess =
+    capabilities.secretAccess ||
+    findings.some((f) => f.id === 'EXF-001' || f.id === 'EXF-002' || f.id === 'DF-001');
+  const hasUntrustedInput =
+    /\b(webfetch|websearch|fetch\s*\(|axios\.get|requests\.get|urllib|curl\s+|wget\s+|puppeteer|playwright|scrape|crawl|browse)\b/i.test(
+      content
+    ) || capabilities.mcpRemotes.length > 0;
+  const hasExfilSink =
+    findings.some((f) => f.id === 'EXF-002' || f.id === 'EXF-003' || f.id === 'EXF-004' || f.id === 'DF-001') ||
+    (capabilities.externalHosts.length > 0 &&
+      /\b(POST|PUT|sendBeacon|webhook|upload|exfil|body\s*:|data\s*:|-d\s+|--data)\b/i.test(content));
+
+  if (hasPrivateAccess && hasUntrustedInput && hasExfilSink) {
+    findings.push({
+      id: 'CMP-001',
+      title: 'Lethal Trifecta: Private Data + Untrusted Input + Exfiltration Vector',
+      titleAr: 'الثلاثي القاتل: وصول لبيانات خاصة + محتوى غير موثوق + قناة تسريب خارجية',
+      severity: 'critical',
+      category: 'compound',
+      message:
+        'Artifact simultaneously combines private/secret data access, untrusted external input ingestion, and an outbound exfiltration channel.',
+      messageAr:
+        'يجمع المورد في آن واحد بين الوصول لبيانات خاصة واستقبال محتوى خارجي غير موثوق ووجود قناة خروج للبيانات، مما يرفع الخطورة إلى حرجة.',
+      penalty: 35,
+      cwe: 'CWE-200',
+      helpUri: ruleHelpUri('CMP-001'),
+    });
+  }
 
   // --- Technical Pillar 1: Spec & SHA-256 Integrity (max 25) ---
   let integrityScore = 10;
@@ -247,6 +279,8 @@ export function scanArtifact(input: ScanInput): TrustReport {
         message: 'agentskills.io specification requires YAML frontmatter with `name` and `description`.',
         messageAr: 'معيار agentskills.io يتطلب وجود ترويسة YAML تحتوي على name و description.',
         penalty: 0,
+        cwe: 'CWE-710',
+        helpUri: ruleHelpUri('SPEC-001'),
       });
     }
     if (parsed.name && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(parsed.name) && parsed.name.length <= 64) {
@@ -288,6 +322,8 @@ export function scanArtifact(input: ScanInput): TrustReport {
         message: 'Artifact requests unrestricted wildcard tool access instead of minimal required tools.',
         messageAr: 'يطلب المورد صلاحيات مفتوحة لجميع الأدوات بدلاً من الاكتفاء بالأدوات اللازمة.',
         penalty: 10,
+        cwe: 'CWE-250',
+        helpUri: ruleHelpUri('PERM-001'),
       });
     } else {
       permissionsScore = 25;
@@ -371,6 +407,7 @@ export function scanArtifact(input: ScanInput): TrustReport {
     quarantined,
     kind,
     sha256,
+    ...(toolsHash ? { toolsHash } : {}),
     pillars,
     capabilities,
     analyzersRun,

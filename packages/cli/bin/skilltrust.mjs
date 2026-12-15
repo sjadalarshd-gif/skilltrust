@@ -20,10 +20,13 @@ import {
   scanArtifact,
   sha256Hex,
   shardKeyForId,
-} from '../../scanner/dist/index.js';
+  toSarifLog,
+} from '@skilltrust/scanner';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LOCAL_API_DIR = path.resolve(__dirname, '../../../apps/web/public/api/v1');
+const DEFAULT_REMOTE_REGISTRY = 'https://sjadalarshd-gif.github.io/skilltrust/api/v1';
+const CLI_VERSION = '3.1.0';
 
 function getAuthFilePath() {
   const base = process.env.SKILLTRUST_CONFIG_DIR
@@ -85,13 +88,17 @@ function parseArgs(argv) {
 }
 
 async function loadJson(relPath, registryBase) {
-  if (registryBase && /^https?:\/\//i.test(registryBase)) {
-    const url = `${registryBase.replace(/\/$/, '')}/${relPath.replace(/^\//, '')}`;
-    const res = await fetch(url, { headers: { 'User-Agent': 'SkillTrust-CLI/2.0' } });
+  const effectiveBase =
+    registryBase ||
+    process.env.SKILLTRUST_REGISTRY_URL ||
+    (fs.existsSync(LOCAL_API_DIR) ? LOCAL_API_DIR : DEFAULT_REMOTE_REGISTRY);
+  if (effectiveBase && /^https?:\/\//i.test(effectiveBase)) {
+    const url = `${effectiveBase.replace(/\/$/, '')}/${relPath.replace(/^\//, '')}`;
+    const res = await fetch(url, { headers: { 'User-Agent': `SkillTrust-CLI/${CLI_VERSION}` } });
     if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
     return res.json();
   }
-  const base = path.resolve(registryBase || LOCAL_API_DIR);
+  const base = path.resolve(effectiveBase);
   const full = path.resolve(base, relPath);
   if (!full.startsWith(base + path.sep) && full !== base) {
     throw new Error('Invalid registry path');
@@ -265,42 +272,124 @@ async function cmdInspect(args, flags) {
   console.log('');
 }
 
+const DISCOVERABLE_ARTIFACT_RE = /^(?:SKILL\.md|mcp\.json|server\.json|plugin\.json|\.cursorrules|.*\.mdc)$/i;
+
+function collectTargetFiles(target) {
+  if (/^https?:\/\//i.test(target)) return [{ target, uri: target }];
+  const abs = path.resolve(target);
+  const stat = fs.statSync(abs);
+  if (!stat.isDirectory()) {
+    const rel = path.relative(process.cwd(), abs) || path.basename(abs);
+    return [{ target: abs, uri: rel.replace(/\\/g, '/') }];
+  }
+  const found = [];
+  const walk = (dir) => {
+    if (found.length >= 200) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (found.length >= 200) break;
+      if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === 'dist') continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (DISCOVERABLE_ARTIFACT_RE.test(entry.name)) {
+        const rel = path.relative(process.cwd(), full) || entry.name;
+        found.push({ target: full, uri: rel.replace(/\\/g, '/') });
+      }
+    }
+  };
+  walk(abs);
+  return found;
+}
+
+function writeSarifIfRequested(entries, flags) {
+  const sarifLog = toSarifLog(entries, { toolVersion: CLI_VERSION });
+  const sarifOutPath = typeof flags['sarif-out'] === 'string'
+    ? flags['sarif-out']
+    : typeof flags.sarif === 'string'
+      ? flags.sarif
+      : null;
+  if (sarifOutPath) {
+    const resolved = path.resolve(sarifOutPath);
+    fs.mkdirSync(path.dirname(resolved), { recursive: true });
+    fs.writeFileSync(resolved, JSON.stringify(sarifLog, null, 2), 'utf8');
+  }
+  return { sarifLog, sarifOutPath, printSarifToStdout: flags.sarif === true };
+}
+
 async function cmdScan(args, flags) {
   const target = args[0];
   if (!target) {
-    console.error('Usage: skilltrust scan <file-path-or-https-url> [--fail-below <score>] [--json]');
+    console.error('Usage: skilltrust scan <file-dir-or-https-url> [--fail-below <score>] [--sarif [file]] [--sarif-out <file>] [--json]');
     process.exit(1);
   }
 
-  const { content, source } = await readTargetContent(target);
-  const report = scanArtifact({ content, source });
-  const failBelow = flags['fail-below'] ? Number(flags['fail-below']) : 0;
+  const targets = collectTargetFiles(target);
+  if (targets.length === 0) {
+    throw new Error(`No SKILL.md, mcp.json, server.json, plugin.json, or .cursorrules files found in "${target}"`);
+  }
 
-  if (flags.json) {
-    console.log(JSON.stringify(report, null, 2));
+  const failBelow = flags['fail-below'] ? Number(flags['fail-below']) : 0;
+  const scannedEntries = [];
+  for (const t of targets) {
+    const { content, source } = await readTargetContent(t.target);
+    const report = scanArtifact({ content, source });
+    scannedEntries.push({ uri: t.uri, report });
+  }
+
+  const singleReport = scannedEntries.length === 1 ? scannedEntries[0].report : null;
+  const { sarifLog, sarifOutPath, printSarifToStdout } =
+    flags.sarif || flags['sarif-out']
+      ? writeSarifIfRequested(scannedEntries, flags)
+      : { sarifLog: null, sarifOutPath: null, printSarifToStdout: false };
+
+  if (printSarifToStdout && sarifLog) {
+    console.log(JSON.stringify(sarifLog, null, 2));
+  } else if (flags.json) {
+    if (singleReport) {
+      console.log(JSON.stringify(singleReport, null, 2));
+    } else {
+      console.log(
+        JSON.stringify(
+          {
+            scannedFiles: scannedEntries.length,
+            sarifFile: sarifOutPath || undefined,
+            results: scannedEntries.map((e) => ({ uri: e.uri, ...e.report })),
+          },
+          null,
+          2
+        )
+      );
+    }
   } else {
-    console.log(`\nSkillTrust Multi-Engine Scan — ${target}`);
-    console.log(`Tier       : ${report.verificationLevel}`);
-    console.log(
-      `Security   : Grade ${report.grade} (${report.securityScore ?? 'N/A'}/100 · ★${report.stars.toFixed(1)})${report.quarantined ? ' [QUARANTINED]' : ''}`
-    );
-    console.log(`Reputation : ${report.reputationScore}/100 (independent of security score)`);
-    console.log(`SHA-256    : ${report.sha256}`);
-    console.log(`Engines    : ${report.analyzersRun.join(', ')}`);
-    console.log(
-      `Summary    : ${report.summary.critical} critical, ${report.summary.high} high, ${report.summary.medium} medium, ${report.summary.low} low`
-    );
-    for (const f of report.findings) {
-      console.log(`  - [${f.severity.toUpperCase()}] ${f.id} ${f.title}${f.line ? ` (L${f.line})` : ''}: ${f.message}`);
+    for (const { uri, report } of scannedEntries) {
+      console.log(`\nSkillTrust Multi-Engine Scan — ${uri}`);
+      console.log(`Tier       : ${report.verificationLevel}`);
+      console.log(
+        `Security   : Grade ${report.grade} (${report.securityScore ?? 'N/A'}/100 · ★${report.stars.toFixed(1)})${report.quarantined ? ' [QUARANTINED]' : ''}`
+      );
+      console.log(`Reputation : ${report.reputationScore}/100 (independent of security score)`);
+      console.log(`SHA-256    : ${report.sha256}`);
+      console.log(`Engines    : ${report.analyzersRun.join(', ')}`);
+      console.log(
+        `Summary    : ${report.summary.critical} critical, ${report.summary.high} high, ${report.summary.medium} medium, ${report.summary.low} low`
+      );
+      for (const f of report.findings) {
+        console.log(`  - [${f.severity.toUpperCase()}] ${f.id} ${f.title}${f.line ? ` (L${f.line})` : ''}: ${f.message}`);
+      }
+    }
+    if (sarifOutPath) {
+      console.log(`SARIF 2.1.0 report written to: ${sarifOutPath}`);
     }
     console.log('');
   }
 
-  if (
-    report.quarantined ||
-    report.summary.critical > 0 ||
-    (failBelow > 0 && (report.securityScore === null || report.securityScore < failBelow))
-  ) {
+  const anyFailed = scannedEntries.some(
+    ({ report }) =>
+      report.quarantined ||
+      report.summary.critical > 0 ||
+      (failBelow > 0 && (report.securityScore === null || report.securityScore < failBelow))
+  );
+  if (anyFailed) {
     process.exitCode = 2;
   }
 }
@@ -311,44 +400,76 @@ async function cmdScan(args, flags) {
 async function cmdGate(args, flags) {
   const target = args[0];
   if (!target) {
-    console.error('Usage: skilltrust gate <file-or-https-url> [--min-score 78] [--json]');
+    console.error('Usage: skilltrust gate <file-dir-or-https-url> [--min-score 78] [--sarif [file]] [--sarif-out <file>] [--json]');
     process.exit(1);
   }
   const minScore = flags['min-score'] ? Number(flags['min-score']) : 78;
-  const { content, source } = await readTargetContent(target);
-  const report = scanArtifact({ content, source });
+  const targets = collectTargetFiles(target);
+  if (targets.length === 0) {
+    throw new Error(`No scannable AI skill/MCP artifacts found in "${target}"`);
+  }
 
+  const scannedEntries = [];
+  for (const t of targets) {
+    const { content, source } = await readTargetContent(t.target);
+    const report = scanArtifact({ content, source });
+    scannedEntries.push({ uri: t.uri, report });
+  }
+
+  const { sarifLog, sarifOutPath, printSarifToStdout } =
+    flags.sarif || flags['sarif-out']
+      ? writeSarifIfRequested(scannedEntries, flags)
+      : { sarifLog: null, sarifOutPath: null, printSarifToStdout: false };
+
+  const worst = scannedEntries.reduce((acc, cur) => {
+    const curScore = cur.report.securityScore ?? 0;
+    const accScore = acc.report.securityScore ?? 0;
+    if (cur.report.quarantined && !acc.report.quarantined) return cur;
+    return curScore < accScore ? cur : acc;
+  }, scannedEntries[0]);
+
+  const anyQuarantined = scannedEntries.some((e) => e.report.quarantined);
+  const anyCritical = scannedEntries.some((e) => e.report.summary.critical > 0);
   const allowed =
-    !report.quarantined &&
-    report.summary.critical === 0 &&
-    report.securityScore !== null &&
-    report.securityScore >= minScore;
+    !anyQuarantined &&
+    !anyCritical &&
+    scannedEntries.every((e) => e.report.securityScore !== null && e.report.securityScore >= minScore);
 
+  const report = worst.report;
   const gateResult = {
     decision: allowed ? 'ALLOW' : 'BLOCK',
     minScore,
     target,
+    scannedFiles: scannedEntries.length,
+    sarifFile: sarifOutPath || undefined,
     verificationLevel: report.verificationLevel,
     securityScore: report.securityScore,
     reputationScore: report.reputationScore,
     grade: report.grade,
-    quarantined: report.quarantined,
+    quarantined: anyQuarantined,
     sha256: report.sha256,
     capabilities: report.capabilities,
     analyzersRun: report.analyzersRun,
     summary: report.summary,
-    findings: report.findings,
+    findings: scannedEntries.length === 1 ? report.findings : scannedEntries.flatMap((e) => e.report.findings),
   };
 
-  if (flags.json) {
+  if (printSarifToStdout && sarifLog) {
+    console.log(JSON.stringify(sarifLog, null, 2));
+  } else if (flags.json) {
     console.log(JSON.stringify(gateResult, null, 2));
   } else {
     console.log(
-      `[SkillTrust Gate] ${gateResult.decision} | Security ${report.securityScore ?? 'N/A'}/100 (min ${minScore}) | Grade ${report.grade} | SHA-256 ${report.sha256.slice(0, 16)}…`
+      `[SkillTrust Gate] ${gateResult.decision} | Files ${scannedEntries.length} | Security ${report.securityScore ?? 'N/A'}/100 (min ${minScore}) | Grade ${report.grade} | SHA-256 ${report.sha256.slice(0, 16)}…`
     );
+    if (sarifOutPath) {
+      console.log(`[SkillTrust Gate] SARIF 2.1.0 written to ${sarifOutPath}`);
+    }
     if (!allowed) {
-      for (const f of report.findings) {
-        console.error(`  [${f.severity.toUpperCase()}] ${f.id}: ${f.title}`);
+      for (const e of scannedEntries) {
+        for (const f of e.report.findings) {
+          console.error(`  [${f.severity.toUpperCase()}] ${f.id} (${e.uri}): ${f.title}`);
+        }
       }
     }
   }
@@ -698,30 +819,43 @@ async function cmdAudit(args, flags) {
 function cmdBadge(args, flags) {
   const id = args[0];
   if (!id || !isValidArtifactId(id)) {
-    console.error('Usage: skilltrust badge <valid-id> [--base-url https://sjadalarshd-gif.github.io/skilltrust]');
+    console.error('Usage: skilltrust badge <valid-id> [--base-url https://sjadalarshd-gif.github.io/skilltrust] [--static]');
     process.exit(1);
   }
   const base = (flags['base-url'] || 'https://sjadalarshd-gif.github.io/skilltrust').replace(/\/$/, '');
-  console.log(`[![SkillTrust Security](${base}/api/v1/badges/${id}.svg)](${base}/?skill=${id})`);
+  const encodedId = encodeURIComponent(id);
+  if (flags.static) {
+    console.log(`[![SkillTrust Security](${base}/api/v1/badges/${encodedId}.svg)](${base}/?skill=${encodedId})`);
+    return;
+  }
+  const shard = shardKeyForId(id);
+  const badgeShardUrl = `${base}/api/v1/badge-shards/${encodeURIComponent(shard)}.json`;
+  const jsonPath = `$["${id}"]`;
+  const badgeUrl = `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(badgeShardUrl)}&query=${encodeURIComponent(
+    jsonPath
+  )}&label=SkillTrust&color=10b981`;
+  console.log(`[![SkillTrust Security](${badgeUrl})](${base}/?skill=${encodedId})`);
 }
 
 function showHelp() {
-  console.log(`SkillTrust CLI v3.0 — 24/7 Guardian Agent, Line-by-Line Auditor & Security Registry
+  console.log(`SkillTrust CLI v${CLI_VERSION} — 24/7 Guardian Agent, SARIF 2.1.0 Gate & Security Registry
 
 Usage:
   skilltrust search [query] [--kind skill|mcp|plugin] [--level source-scanned|manifest-scanned|metadata-only] [--source-only] [--verified] [--min-score N] [--limit N] [--json]
   skilltrust inspect <id> [--json]
   skilltrust audit <id|file|https-url> [--flagged-only] [--json]
-  skilltrust scan <file-or-https-url> [--fail-below N] [--json]
-  skilltrust gate <file-or-https-url> [--min-score 78] [--json]
+  skilltrust scan <file|dir|https-url> [--fail-below N] [--sarif [file]] [--sarif-out <file>] [--json]
+  skilltrust gate <file|dir|https-url> [--min-score 78] [--sarif [file]] [--sarif-out <file>] [--json]
   skilltrust install <id> [--target <dir>] [--allow-risk] [--json]
   skilltrust login [--from-gh | --token <github-pat> | --name <name> --email <email>] [--json]
   skilltrust whoami [--json]
   skilltrust logout [--json]
-  skilltrust badge <id> [--base-url <url>]
+  skilltrust badge <id> [--base-url <url>] [--static]
 
 Options:
   --registry <url|dir>  Override registry API base URL or local directory
+  --sarif [file]        Emit OASIS SARIF 2.1.0 (to stdout or specified file path)
+  --sarif-out <file>    Write OASIS SARIF 2.1.0 to file while keeping CLI/JSON stdout
   --json                Emit machine-readable JSON output for AI agents
 `);
 }
