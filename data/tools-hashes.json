@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "3.1.0",
+  "updatedAt": "2026-12-16T04:10:46.565Z",
+  "entries": {
+    "mcp-ai-preclick-preclick-mcp": {
+      "toolsHash": "6e67b929b00952b90b6344d1693ebaebd8c28a9a07720d8f37d8f5cbddc8274e",
+      "version": null,
+      "updatedAt": "2026-12-16T04:10:42.216Z"
+    },
+    "mcp-ai-urlcheck-urlcheck-mcp": {
+      "toolsHash": "6e67b929b00952b90b6344d1693ebaebd8c28a9a07720d8f37d8f5cbddc8274e",
+      "version": null,
+      "updatedAt": "2026-12-16T04:10:42.270Z"
+    }
+  }
+}

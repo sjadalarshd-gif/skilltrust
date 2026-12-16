@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-15T15:18:56.280Z",
-  "count": 953,
+  "generatedAt": "2026-12-16T04:10:46.934Z",
+  "count": 946,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -5269,7 +5269,7 @@
       "owner": "Nvoip",
       "repo": "nvoip-mcp",
       "repoUrl": "https://github.com/Nvoip/nvoip-mcp",
-      "category": "Data & Analytics",
+      "category": "AI & Agents",
       "crawledAt": "2026-12-10T11:46:15.596Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
@@ -10056,83 +10056,6 @@
       "repoUrl": "https://github.com/Cimbro-LLC/DEPLOYUNIMATRIX",
       "category": "Documents",
       "crawledAt": "2026-12-13T05:45:50.305Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-devopscollab-mcp",
-      "title": "DevOpsCollab",
-      "kind": "mcp",
-      "owner": "DOCLLC",
-      "repo": "web",
-      "repoUrl": "https://github.com/DOCLLC/web",
-      "category": "Communication",
-      "crawledAt": "2026-12-13T05:45:50.692Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-dfetcher-vitamin-d",
-      "title": "D Fetcher",
-      "kind": "mcp",
-      "owner": "rgrieselhuber",
-      "repo": "dfetcher",
-      "repoUrl": "https://github.com/rgrieselhuber/dfetcher",
-      "category": "Productivity",
-      "crawledAt": "2026-12-13T05:45:50.931Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-dhanvrit-dhanvrit",
-      "title": "Dhanvrit Finance",
-      "kind": "mcp",
-      "owner": "nkodela",
-      "repo": "Dhanvrit",
-      "repoUrl": "https://github.com/nkodela/Dhanvrit",
-      "category": "General",
-      "crawledAt": "2026-12-13T05:45:50.974Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-digitalpublic-commercial",
-      "title": "com.digitalpublic/commercial",
-      "kind": "mcp",
-      "owner": "cnavarro",
-      "repo": "digitalpublic-platform",
-      "repoUrl": "https://github.com/cnavarro/digitalpublic-platform",
-      "category": "Security",
-      "crawledAt": "2026-12-13T05:45:51.131Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-digitalpublic-marketing-operations",
-      "title": "com.digitalpublic/marketing-operations",
-      "kind": "mcp",
-      "owner": "cnavarro",
-      "repo": "digitalpublic-platform",
-      "repoUrl": "https://github.com/cnavarro/digitalpublic-platform",
-      "category": "Security",
-      "crawledAt": "2026-12-13T05:45:51.132Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-digitaltableteur-mcp",
-      "title": "Digitaltableteur",
-      "kind": "mcp",
-      "owner": "PetriLahdelma",
-      "repo": "digitaltableteur",
-      "repoUrl": "https://github.com/PetriLahdelma/digitaltableteur",
-      "category": "Web & Browser",
-      "crawledAt": "2026-12-13T05:45:51.042Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-dimhour-catalog",
-      "title": "Dim Hour",
-      "kind": "mcp",
-      "owner": "Dim-hour",
-      "repo": "Dim-Hour",
-      "repoUrl": "https://github.com/Dim-hour/Dim-Hour",
-      "category": "Web & Browser",
-      "crawledAt": "2026-12-13T05:45:51.456Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
