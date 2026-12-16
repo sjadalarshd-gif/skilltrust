@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-16T04:10:46.934Z",
-  "count": 946,
+  "generatedAt": "2026-12-16T08:45:55.204Z",
+  "count": 947,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -10331,6 +10331,17 @@
       "repoUrl": "https://github.com/roomi-fields/notebooklm-mcp",
       "category": "Documents",
       "crawledAt": "2026-12-08T09:19:22.532Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "plugin-gethrbr-context-tax",
+      "title": "context-tax",
+      "kind": "plugin",
+      "owner": "gethrbr",
+      "repo": "context-tax",
+      "repoUrl": "https://github.com/gethrbr/context-tax",
+      "category": "General",
+      "crawledAt": "2026-12-16T08:45:14.177Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
