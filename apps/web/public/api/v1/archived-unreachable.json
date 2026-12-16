@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-16T16:25:32.402Z",
-  "count": 946,
+  "generatedAt": "2026-12-16T21:17:39.448Z",
+  "count": 944,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -10015,39 +10015,6 @@
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
-      "id": "mcp-com-deepmapai-geophysical-intelligence",
-      "title": "DeepMap AI",
-      "kind": "mcp",
-      "owner": "MichaelLJessop",
-      "repo": "SensorAnalytics",
-      "repoUrl": "https://github.com/MichaelLJessop/SensorAnalytics",
-      "category": "Web & Browser",
-      "crawledAt": "2026-12-13T05:45:49.744Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-deeppane-focus-space",
-      "title": "DeepPane Focus Space",
-      "kind": "mcp",
-      "owner": "AntMesh",
-      "repo": "deeppane-mcp-server",
-      "repoUrl": "https://github.com/AntMesh/deeppane-mcp-server",
-      "category": "General",
-      "crawledAt": "2026-12-13T05:45:50.014Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-deepsearch-x402-korean-stocks",
-      "title": "com.deepsearch.x402/korean-stocks",
-      "kind": "mcp",
-      "owner": "deepsearch-hq",
-      "repo": "deepsearch-x402",
-      "repoUrl": "https://github.com/deepsearch-hq/deepsearch-x402.git",
-      "category": "Blockchain & Web3",
-      "crawledAt": "2026-12-13T05:45:50.073Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
       "id": "mcp-402signalhq-402signal",
       "title": "402signalhq/402signal",
       "kind": "mcp",
@@ -10177,6 +10144,17 @@
       "repoUrl": "https://github.com/degausai/wonda",
       "category": "General",
       "crawledAt": "2026-12-09T08:11:16.751Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "skill-awss1i-assay-skills-checking-a-page",
+      "title": "awss1i/checking-a-page",
+      "kind": "skill",
+      "owner": "awss1i",
+      "repo": "assay",
+      "repoUrl": "https://github.com/awss1i/assay/tree/main/plugins/assay/skills/checking-a-page",
+      "category": "General",
+      "crawledAt": "2026-12-16T21:16:58.658Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
