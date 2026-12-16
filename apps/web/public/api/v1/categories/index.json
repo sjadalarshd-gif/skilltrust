@@ -1,61 +1,61 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-16T08:45:55.204Z",
-  "total": 27243,
+  "generatedAt": "2026-12-16T15:39:34.648Z",
+  "total": 27244,
   "canonicalTaxonomySize": 16,
   "categories": [
     {
       "name": "General",
       "slug": "general",
-      "count": 10018,
+      "count": 10019,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/general.json"
     },
     {
       "name": "AI & Agents",
       "slug": "ai-agents",
-      "count": 2967,
+      "count": 2960,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/ai-agents.json"
     },
     {
       "name": "Web & Browser",
       "slug": "web-browser",
-      "count": 2611,
+      "count": 2615,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/web-browser.json"
     },
     {
       "name": "Developer Tools",
       "slug": "developer-tools",
-      "count": 2086,
+      "count": 2082,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/developer-tools.json"
     },
     {
       "name": "UI / UX & Media",
       "slug": "ui-ux-media",
-      "count": 1396,
+      "count": 1402,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/ui-ux-media.json"
     },
     {
       "name": "Payments & Commerce",
       "slug": "payments-commerce",
-      "count": 1387,
+      "count": 1383,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/payments-commerce.json"
     },
     {
       "name": "Data & Analytics",
       "slug": "data-analytics",
-      "count": 1337,
+      "count": 1340,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/data-analytics.json"
     },
     {
       "name": "Productivity",
       "slug": "productivity",
-      "count": 1312,
+      "count": 1314,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/productivity.json"
     },
     {
       "name": "Documents",
       "slug": "documents",
-      "count": 1011,
+      "count": 1013,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/documents.json"
     },
     {
@@ -67,25 +67,25 @@
     {
       "name": "Cloud & DevOps",
       "slug": "cloud-devops",
-      "count": 886,
+      "count": 885,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/cloud-devops.json"
     },
     {
       "name": "Security",
       "slug": "security",
-      "count": 597,
+      "count": 595,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/security.json"
     },
     {
       "name": "Blockchain & Web3",
       "slug": "blockchain-web3",
-      "count": 290,
+      "count": 291,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/blockchain-web3.json"
     },
     {
       "name": "Testing & QA",
       "slug": "testing-qa",
-      "count": 170,
+      "count": 169,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/testing-qa.json"
     },
     {
@@ -97,7 +97,7 @@
     {
       "name": "MENA & Arabic",
       "slug": "mena-arabic",
-      "count": 44,
+      "count": 45,
       "url": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/categories/mena-arabic.json"
     }
   ]

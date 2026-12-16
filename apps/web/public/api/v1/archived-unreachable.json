@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-16T08:45:55.204Z",
-  "count": 947,
+  "generatedAt": "2026-12-16T15:39:34.648Z",
+  "count": 946,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -10045,17 +10045,6 @@
       "repoUrl": "https://github.com/deepsearch-hq/deepsearch-x402.git",
       "category": "Blockchain & Web3",
       "crawledAt": "2026-12-13T05:45:50.073Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-deployunimatrix-unimatrix",
-      "title": "Unimatrix",
-      "kind": "mcp",
-      "owner": "Cimbro-LLC",
-      "repo": "DEPLOYUNIMATRIX",
-      "repoUrl": "https://github.com/Cimbro-LLC/DEPLOYUNIMATRIX",
-      "category": "Documents",
-      "crawledAt": "2026-12-13T05:45:50.305Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
