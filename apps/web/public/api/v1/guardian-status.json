@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-16T04:10:00.216Z",
-  "syncedAt": "2026-12-16T15:39:34.648Z",
-  "cyclesRun": 13,
-  "gitCommit": "322f12a",
+  "lastCycleAt": "2026-12-16T16:24:37.103Z",
+  "syncedAt": "2026-12-16T16:25:32.402Z",
+  "cyclesRun": 14,
+  "gitCommit": "df874ba",
   "metrics": {
-    "totalIndexed": 27244,
-    "sourceScanned": 10679,
+    "totalIndexed": 27275,
+    "sourceScanned": 10710,
     "manifestScanned": 10403,
     "metadataOnly": 6162,
-    "quarantined": 492,
-    "discovered24x7": 618,
-    "crawlerUpgrades": 5364,
+    "quarantined": 497,
+    "discovered24x7": 651,
+    "crawlerUpgrades": 5362,
     "unreachableDetected": 946
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-ashlrai-ashlr-plugin",
-      "title": "ashlr-plugin",
+      "id": "plugin-tasict-opencode-plugin-cc",
+      "title": "opencode-plugin-cc",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 18,
+      "auditedAt": "2026-12-16T16:24:34.410Z"
+    },
+    {
+      "id": "plugin-itsomidkarami-kraft",
+      "title": "kraft",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 78,
+      "lines": 228,
+      "auditedAt": "2026-12-16T16:24:34.213Z"
+    },
+    {
+      "id": "plugin-alo-exp-silver-bullet",
+      "title": "silver-bullet",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 23,
+      "auditedAt": "2026-12-16T16:24:33.759Z"
+    },
+    {
+      "id": "plugin-nirholas-extract-llms-docs",
+      "title": "extract-llms-docs",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 104,
-      "auditedAt": "2026-12-16T04:09:58.951Z"
+      "lines": 185,
+      "auditedAt": "2026-12-16T16:24:33.063Z"
     },
     {
-      "id": "plugin-asanderson-llm-redact",
-      "title": "llm-redact",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 83,
-      "lines": 341,
-      "auditedAt": "2026-12-16T04:09:57.858Z"
-    },
-    {
-      "id": "plugin-nirholas-three-ws",
-      "title": "three.ws",
-      "kind": "plugin",
-      "grade": "F",
-      "score": 25,
-      "lines": 836,
-      "auditedAt": "2026-12-16T04:09:57.594Z"
-    },
-    {
-      "id": "plugin-konstantinstarovoytov-kitden",
-      "title": "kitden",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 83,
-      "lines": 138,
-      "auditedAt": "2026-12-16T04:09:56.319Z"
-    },
-    {
-      "id": "skill-martinambrus-haive",
-      "title": "haive",
+      "id": "skill-marcel-bich-marcel-bich-claude-marketplace",
+      "title": "marcel-bich-claude-marketplace",
       "kind": "skill",
       "grade": "B",
       "score": 78,
-      "lines": 90,
-      "auditedAt": "2026-12-16T04:09:55.136Z"
+      "lines": 14,
+      "auditedAt": "2026-12-16T16:24:30.668Z"
     },
     {
-      "id": "skill-why20261-douyin-daily-surge",
-      "title": "douyin-daily-surge",
+      "id": "skill-celarain-unity-project",
+      "title": "unity-project",
+      "kind": "skill",
+      "grade": "A",
+      "score": 93,
+      "lines": 100,
+      "auditedAt": "2026-12-16T16:24:29.771Z"
+    },
+    {
+      "id": "skill-ryannel-skills",
+      "title": "skills",
       "kind": "skill",
       "grade": "B",
       "score": 78,
-      "lines": 290,
-      "auditedAt": "2026-12-16T04:09:54.982Z"
+      "lines": 28,
+      "auditedAt": "2026-12-16T16:24:26.738Z"
     },
     {
-      "id": "skill-williamslml-agentic-project-standard",
-      "title": "agentic-project-standard",
+      "id": "skill-subhi229-self-updating-model-router",
+      "title": "self-updating-model-router",
       "kind": "skill",
-      "grade": "B",
-      "score": 78,
-      "lines": 10,
-      "auditedAt": "2026-12-16T04:09:54.752Z"
-    },
-    {
-      "id": "skill-knowifylab-understand-anything",
-      "title": "Understand-Anything",
-      "kind": "skill",
-      "grade": "B",
-      "score": 78,
-      "lines": 65,
-      "auditedAt": "2026-12-16T04:09:53.799Z"
+      "grade": "A",
+      "score": 93,
+      "lines": 130,
+      "auditedAt": "2026-12-16T16:24:29.334Z"
     }
   ]
 }

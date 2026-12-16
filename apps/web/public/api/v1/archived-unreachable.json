@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-16T15:39:34.648Z",
+  "generatedAt": "2026-12-16T16:25:32.402Z",
   "count": 946,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
