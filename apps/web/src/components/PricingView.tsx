@@ -73,7 +73,7 @@ export function PricingView({
       </div>
 
       {/* Why SkillTrust Leads Comparisons */}
-      <div className="overflow-hidden rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-[#0d121d] to-cyan-500/8 p-6">
+      <div className="glass-25d-elevated overflow-hidden rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-bold text-emerald-200">
             <Trophy className="h-4 w-4 text-emerald-400" />

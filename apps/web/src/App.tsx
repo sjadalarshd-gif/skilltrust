@@ -87,6 +87,24 @@ export default function App() {
   const [savedOnly, setSavedOnly] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [showBackTop, setShowBackTop] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) ||
+        ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')
+      ) {
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        e.preventDefault();
+        setTab('registry');
+        setTimeout(() => searchInputRef.current?.focus(), 0);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // Dedicated Background Guardian Agent Web Worker state
   const workerRef = useRef<Worker | null>(null);
@@ -603,12 +621,21 @@ export default function App() {
                   <div className="relative flex-1">
                     <Search className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
                     <input
+                      ref={searchInputRef}
                       type="text"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder={t.filters.searchPlaceholder}
-                      className="w-full rounded-xl border border-white/[0.1] bg-[#080a0f] py-3 ps-10 pe-9 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none transition focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 sm:text-sm"
+                      className="w-full rounded-xl border border-white/[0.1] bg-[#080a0f] py-3 ps-10 pe-12 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none transition focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 sm:text-sm"
                     />
+                    {!query && (
+                      <kbd
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-1/2 end-3 hidden -translate-y-1/2 rounded border border-white/[0.1] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 sm:inline-block"
+                      >
+                        /
+                      </kbd>
+                    )}
                     {query && (
                       <button
                         type="button"

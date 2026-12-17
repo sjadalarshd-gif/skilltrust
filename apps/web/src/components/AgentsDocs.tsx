@@ -12,22 +12,22 @@ function CodePanel({ title, icon, code }: { title: string; icon: React.ReactNode
     setTimeout(() => setCopied(false), 1600);
   };
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0d111a]">
-      <div className="flex items-center justify-between border-b border-slate-800/80 bg-slate-950/60 px-4 py-3">
-        <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
+    <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0c0e14] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div className="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.02] px-4 py-3">
+        <div className="flex items-center gap-2.5 text-xs font-semibold text-zinc-200">
           {icon}
           <span>{title}</span>
         </div>
         <button
           type="button"
           onClick={copy}
-          className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-emerald-300 hover:border-emerald-500/50"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
         >
-          {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+          {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
           {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
-      <pre dir="ltr" className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-slate-300">
+      <pre dir="ltr" className="overflow-x-auto bg-[#080a0f] p-4 font-mono text-[11.5px] leading-relaxed text-zinc-300">
         {code}
       </pre>
     </div>
@@ -40,9 +40,9 @@ export function AgentsDocs({ lang }: { lang: Lang }) {
 
   return (
     <section className="space-y-6">
-      <div className="rounded-2xl border border-cyan-500/25 bg-gradient-to-br from-cyan-500/10 via-[#0d121d] to-emerald-500/5 p-6">
-        <h2 className="text-2xl font-bold text-white">{t.title}</h2>
-        <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-300">{t.subtitle}</p>
+      <div className="glass-25d-elevated rounded-2xl p-6 sm:p-8">
+        <h2 className="text-xl font-extrabold tracking-tight text-zinc-50 sm:text-2xl">{t.title}</h2>
+        <p className="mt-2 max-w-2xl text-xs leading-relaxed text-zinc-400 sm:text-sm">{t.subtitle}</p>
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
