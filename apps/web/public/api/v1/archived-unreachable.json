@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-17T03:41:26.828Z",
-  "count": 940,
+  "generatedAt": "2026-12-17T06:16:32.389Z",
+  "count": 943,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -1127,6 +1127,17 @@
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
+      "id": "mcp-ai-midplane-midplane",
+      "title": "Midplane",
+      "kind": "mcp",
+      "owner": "midplaneai",
+      "repo": "midplane",
+      "repoUrl": "https://github.com/midplaneai/midplane",
+      "category": "Security",
+      "crawledAt": "2026-12-17T06:15:51.998Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
       "id": "mcp-ai-mitosislabs-mitosis",
       "title": "ai.mitosislabs/mitosis",
       "kind": "mcp",
@@ -1784,6 +1795,28 @@
       "repoUrl": "https://github.com/arjunkmrm/clock",
       "category": "Productivity",
       "crawledAt": "2026-12-09T08:11:10.320Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-ai-smithery-callmybot-cookbook-mcp-server",
+      "title": "ai.smithery/callmybot-cookbook-mcp-server",
+      "kind": "mcp",
+      "owner": "callmybot",
+      "repo": "cookbook-mcp-server",
+      "repoUrl": "https://github.com/callmybot/cookbook-mcp-server",
+      "category": "General",
+      "crawledAt": "2026-12-17T06:15:53.612Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-ai-smithery-callmybot-domoticz",
+      "title": "ai.smithery/callmybot-domoticz",
+      "kind": "mcp",
+      "owner": "callmybot",
+      "repo": "domoticz",
+      "repoUrl": "https://github.com/callmybot/domoticz",
+      "category": "General",
+      "crawledAt": "2026-12-17T06:15:53.727Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {

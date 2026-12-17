@@ -1,13 +1,13 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-17T03:41:26.828Z",
-  "total": 27319,
+  "generatedAt": "2026-12-17T06:16:32.389Z",
+  "total": 27316,
   "canonicalTaxonomySize": 16,
   "categories": [
     {
       "name": "General",
       "slug": "general",
-      "count": 10047,
+      "count": 10050,
       "url": "https://skilltrust.pages.dev/api/v1/categories/general.json"
     },
     {
@@ -19,7 +19,7 @@
     {
       "name": "Web & Browser",
       "slug": "web-browser",
-      "count": 2612,
+      "count": 2609,
       "url": "https://skilltrust.pages.dev/api/v1/categories/web-browser.json"
     },
     {
@@ -31,37 +31,37 @@
     {
       "name": "UI / UX & Media",
       "slug": "ui-ux-media",
-      "count": 1400,
+      "count": 1401,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ui-ux-media.json"
     },
     {
       "name": "Payments & Commerce",
       "slug": "payments-commerce",
-      "count": 1383,
+      "count": 1384,
       "url": "https://skilltrust.pages.dev/api/v1/categories/payments-commerce.json"
     },
     {
       "name": "Data & Analytics",
       "slug": "data-analytics",
-      "count": 1335,
+      "count": 1332,
       "url": "https://skilltrust.pages.dev/api/v1/categories/data-analytics.json"
     },
     {
       "name": "Productivity",
       "slug": "productivity",
-      "count": 1312,
+      "count": 1313,
       "url": "https://skilltrust.pages.dev/api/v1/categories/productivity.json"
     },
     {
       "name": "Documents",
       "slug": "documents",
-      "count": 1014,
+      "count": 1013,
       "url": "https://skilltrust.pages.dev/api/v1/categories/documents.json"
     },
     {
       "name": "Communication",
       "slug": "communication",
-      "count": 957,
+      "count": 959,
       "url": "https://skilltrust.pages.dev/api/v1/categories/communication.json"
     },
     {
@@ -73,7 +73,7 @@
     {
       "name": "Security",
       "slug": "security",
-      "count": 602,
+      "count": 598,
       "url": "https://skilltrust.pages.dev/api/v1/categories/security.json"
     },
     {
