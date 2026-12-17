@@ -1623,7 +1623,7 @@
       "repo": "gpt-researcher",
       "repoUrl": "https://github.com/assafelovic/gpt-researcher",
       "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=plugin-assafelovic-gpt-researcher",
-      "stsaId": "STSA-2026-0339",
+      "stsaId": null,
       "summary": "Remediated and cleared from Quarantine (Grade F -> C).",
       "summaryAr": "تمت معالجة الثغرة ورفع العزل الأمني (التقدير F ← C).",
       "changes": {

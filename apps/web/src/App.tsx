@@ -9,10 +9,8 @@ import {
   LogIn,
   Mail,
   PlusCircle,
-  Radar,
   RotateCcw,
   Search,
-  ShieldAlert,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
@@ -580,46 +578,43 @@ export default function App() {
                 className="ambient-float-glow pointer-events-none absolute -bottom-24 end-1/4 h-56 w-56 rounded-full bg-cyan-500/10 blur-3xl"
               />
 
-              <div className="relative z-10 mx-auto max-w-3xl text-center">
-                {/* 24/7 Guardian Agent Live Badge */}
-                <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/[0.09] px-3.5 py-1 text-[11px] font-medium text-emerald-200">
-                  <span className="relative flex h-2 w-2 items-center justify-center">
-                    <span className="radar-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                  </span>
+              <div className="relative z-10 mx-auto max-w-2xl text-center">
+                {/* Minimal Status Pill */}
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-zinc-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   <span>
                     {isAr
-                      ? 'الوكيل الحارس يعمل 24/7 · فحص مصدري سطر بسطر · نشرات STSA ورادار Rug-Pull'
-                      : '24/7 Guardian Agent Online · Line-by-Line Source Auditing · STSA Advisories & Drift Radar'}
+                      ? 'فحص أمني حتمي 24/7 · نشرات OSV 1.6'
+                      : 'Deterministic 24/7 Auditing · OSV 1.6 Advisories'}
                   </span>
                 </div>
 
-                <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-4xl sm:leading-[1.15]">
+                <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-zinc-50 sm:text-4xl sm:leading-[1.15]">
                   {t.hero.title}
                 </h1>
-                <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-slate-300 sm:text-sm">
+                <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-zinc-400 sm:text-sm">
                   {isAr
-                    ? 'اكتشف وافحص أكثر من 28,000 مهارة وخادم MCP وإضافة عبر فحص حتمي بـ 5 محركات (AST + Taint + فك التمويه)، ونشرات STSA/OSV 1.6، ورادار الانقلاب الأمني.'
-                    : 'Discover and verify 28,000+ AI skills, MCP servers & plugins with 5-engine deterministic source auditing (AST + Taint + Obfuscation), STSA/OSV 1.6 advisories, and live Rug-Pull Drift Radar.'}
+                    ? 'افحص وتحقق من أكثر من 27,000 مهارة وخادم MCP وإضافة عبر تحليل ساكن بدون LLM وبصمة SHA-256.'
+                    : 'Verify 27,000+ AI skills, MCP servers & plugins with zero-LLM static auditing, SHA-256 pinning, and Rug-Pull detection.'}
                 </p>
 
-                {/* Integrated Spotlight Search Bar */}
-                <div className="mx-auto mt-6 flex max-w-2xl items-center gap-2">
+                {/* Minimal Luxury Spotlight Search Bar */}
+                <div className="mx-auto mt-6 flex max-w-xl items-center gap-2">
                   <div className="relative flex-1">
-                    <Search className="pointer-events-none absolute top-1/2 start-4 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                    <Search className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
                     <input
                       type="text"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder={t.filters.searchPlaceholder}
-                      className="w-full rounded-2xl border border-white/[0.1] bg-[#06080d]/90 py-3.5 ps-11 pe-10 text-xs text-white placeholder:text-slate-500 shadow-inner outline-none transition focus:border-emerald-500/60 sm:text-sm"
+                      className="w-full rounded-xl border border-white/[0.1] bg-[#080a0f] py-3 ps-10 pe-9 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none transition focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 sm:text-sm"
                     />
                     {query && (
                       <button
                         type="button"
                         onClick={() => setQuery('')}
                         aria-label="Clear search"
-                        className="absolute top-1/2 end-3 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-white"
+                        className="absolute top-1/2 end-2.5 -translate-y-1/2 rounded-lg p-1 text-zinc-400 hover:text-white"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -628,149 +623,67 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setTab('scanner')}
-                    className="hidden shrink-0 items-center gap-1.5 rounded-2xl bg-emerald-500 px-5 py-3.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400 sm:inline-flex"
+                    className="hidden shrink-0 items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-3 text-xs font-bold text-slate-950 transition hover:bg-emerald-400 sm:inline-flex"
                   >
-                    <Sparkles className="h-4 w-4" />
-                    <span>{isAr ? 'افحص كوداً أو رابطاً' : 'Scan Code / URL'}</span>
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>{isAr ? 'فحص مباشر' : 'Live Scan'}</span>
                   </button>
                 </div>
               </div>
 
-              {/* Clean 4-Metric Interactive Strip + Visual Verification Bar */}
+              {/* Unified Minimal 4-Metric Strip */}
               {registry && (
-                <div className="mt-7 space-y-3 border-t border-white/[0.06] pt-6">
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                    {[
-                      {
-                        label: t.stats.indexed,
-                        value: registry.stats.total.toLocaleString(),
-                        accent: 'text-white',
-                        onClick: () => {
-                          resetFilters();
-                          jumpToResults();
-                        },
+                <div className="mt-7 grid grid-cols-2 divide-y divide-white/[0.06] overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.015] sm:grid-cols-4 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse">
+                  {[
+                    {
+                      label: t.stats.indexed,
+                      value: registry.stats.total.toLocaleString(),
+                      accent: 'text-zinc-100',
+                      onClick: () => {
+                        resetFilters();
+                        jumpToResults();
                       },
-                      {
-                        label: isAr ? 'مفحوص مصدرياً (Source)' : 'Source Scanned',
-                        value: (registry.stats.verificationBreakdown?.sourceScanned ?? 0).toLocaleString(),
-                        accent: 'text-emerald-400',
-                        onClick: () => {
-                          setTierFilter('source-scanned');
-                          jumpToResults();
-                        },
+                    },
+                    {
+                      label: isAr ? 'مفحوص مصدرياً' : 'Source Audited',
+                      value: (registry.stats.verificationBreakdown?.sourceScanned ?? 0).toLocaleString(),
+                      accent: 'text-emerald-400',
+                      onClick: () => {
+                        setTierFilter('source-scanned');
+                        jumpToResults();
                       },
-                      {
-                        label: t.stats.mcps,
-                        value: registry.stats.mcps.toLocaleString(),
-                        accent: 'text-cyan-400',
-                        onClick: () => {
-                          setKindFilter('mcp');
-                          jumpToResults();
-                        },
+                    },
+                    {
+                      label: t.stats.mcps,
+                      value: registry.stats.mcps.toLocaleString(),
+                      accent: 'text-zinc-200',
+                      onClick: () => {
+                        setKindFilter('mcp');
+                        jumpToResults();
                       },
-                      {
-                        label: isAr ? 'مهارات + إضافات' : 'Skills & Plugins',
-                        value: (registry.stats.skills + registry.stats.plugins).toLocaleString(),
-                        accent: 'text-indigo-300',
-                        onClick: () => {
-                          setKindFilter('skill');
-                          jumpToResults();
-                        },
+                    },
+                    {
+                      label: isAr ? 'نشرات STSA الأمنية' : 'STSA Advisories',
+                      value: registry.stats.quarantined.toLocaleString(),
+                      accent: 'text-rose-400',
+                      onClick: () => {
+                        setAdvisoriesSection('advisories');
+                        setTab('advisories');
                       },
-                    ].map((s) => (
-                      <button
-                        key={s.label}
-                        type="button"
-                        onClick={s.onClick}
-                        className="rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-center transition hover:border-emerald-500/35 hover:bg-white/[0.04]"
-                      >
-                        <div dir="ltr" className={`font-mono text-xl font-extrabold sm:text-2xl ${s.accent}`}>
-                          {s.value}
-                        </div>
-                        <div className="mt-0.5 text-[11px] font-medium text-slate-400">{s.label}</div>
-                      </button>
-                    ))}
-                  </div>
-
-                  {registry.stats.verificationBreakdown && (() => {
-                    const vb = registry.stats.verificationBreakdown;
-                    const tot = Math.max(1, registry.stats.total);
-                    const pSrc = (vb.sourceScanned / tot) * 100;
-                    const pMan = (vb.manifestScanned / tot) * 100;
-                    const pMeta = (vb.metadataOnly / tot) * 100;
-                    return (
-                      <div className="flex flex-col gap-2 rounded-2xl border border-white/[0.06] bg-black/30 px-4 py-3 text-[11px]">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                            <button
-                              type="button"
-                              onClick={() => setTierFilter(tierFilter === 'source-scanned' ? 'all' : 'source-scanned')}
-                              className="inline-flex items-center gap-1.5 font-mono text-emerald-300 hover:underline"
-                            >
-                              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                              {isAr ? 'مصدر مفحوص' : 'Source'}: {vb.sourceScanned.toLocaleString()} ({pSrc.toFixed(1)}%)
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setTierFilter(tierFilter === 'manifest-scanned' ? 'all' : 'manifest-scanned')}
-                              className="inline-flex items-center gap-1.5 font-mono text-cyan-300 hover:underline"
-                            >
-                              <span className="h-2 w-2 rounded-full bg-cyan-400" />
-                              {isAr ? 'مانيفست' : 'Manifest'}: {vb.manifestScanned.toLocaleString()} ({pMan.toFixed(1)}%)
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setTierFilter(tierFilter === 'metadata-only' ? 'all' : 'metadata-only')}
-                              className="inline-flex items-center gap-1.5 font-mono text-slate-400 hover:underline"
-                            >
-                              <span className="h-2 w-2 rounded-full bg-slate-600" />
-                              {isAr ? 'وصف فقط (U)' : 'Metadata (U)'}: {vb.metadataOnly.toLocaleString()}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setAdvisoriesSection('advisories');
-                                setTab('advisories');
-                              }}
-                              className="inline-flex items-center gap-1 font-mono text-rose-300 hover:underline"
-                            >
-                              <ShieldAlert className="h-3 w-3 text-rose-400" />
-                              <span>
-                                {isAr ? 'محجوب / نشرات STSA' : 'Quarantined / STSA'}: {registry.stats.quarantined}
-                              </span>
-                            </button>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-3">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setAdvisoriesSection('radar');
-                                setTab('advisories');
-                              }}
-                              className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-cyan-300 hover:underline"
-                            >
-                              <Radar className="h-3 w-3 text-cyan-400" />
-                              <span>{isAr ? 'رادار الانقلاب الأمني ↗' : 'Rug-Pull Radar ↗'}</span>
-                            </button>
-                            <a
-                              href={`${import.meta.env.BASE_URL}api/v1/transparency.json`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              dir="ltr"
-                              className="font-mono text-[11px] text-emerald-400 hover:underline"
-                            >
-                              /transparency.json ↗
-                            </a>
-                          </div>
-                        </div>
-                        <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-slate-800/90">
-                          <div className="bg-emerald-400 transition-all duration-500" style={{ width: `${Math.max(2, pSrc)}%` }} />
-                          <div className="bg-cyan-400/75 transition-all duration-500" style={{ width: `${pMan}%` }} />
-                          <div className="bg-slate-600/60 transition-all duration-500" style={{ width: `${pMeta}%` }} />
-                        </div>
+                    },
+                  ].map((s) => (
+                    <button
+                      key={s.label}
+                      type="button"
+                      onClick={s.onClick}
+                      className="px-4 py-3 text-center transition hover:bg-white/[0.03]"
+                    >
+                      <div dir="ltr" className={`font-mono text-lg font-bold tracking-tight sm:text-xl ${s.accent}`}>
+                        {s.value}
                       </div>
-                    );
-                  })()}
+                      <div className="mt-0.5 text-[11px] font-medium text-zinc-400">{s.label}</div>
+                    </button>
+                  ))}
                 </div>
               )}
             </section>

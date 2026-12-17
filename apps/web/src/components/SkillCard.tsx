@@ -53,10 +53,10 @@ export function SkillCard({ item, lang, bookmarked, liveAudit, onToggleBookmark,
   return (
     <article
       onClick={() => onInspect(item)}
-      className={`group relative flex cursor-pointer flex-col justify-between rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-0.5 ${
+      className={`group relative flex cursor-pointer flex-col justify-between rounded-2xl border p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 ${
         quarantined
-          ? 'border-rose-500/35 bg-rose-950/15 hover:border-rose-400/60'
-          : 'border-white/[0.06] bg-[#0c111a]/90 hover:border-emerald-500/35 hover:bg-[#101624] hover:shadow-[0_12px_36px_-18px_rgba(16,185,129,0.35)]'
+          ? 'border-rose-500/30 bg-rose-950/12 hover:border-rose-400/55'
+          : 'border-white/[0.065] bg-[#0e1017]/90 hover:border-white/[0.16] hover:bg-[#131620] hover:shadow-[0_16px_38px_-22px_rgba(0,0,0,0.9)]'
       }`}
     >
       {/* ZONE 1: Calm Header — Title + Publisher on start, single crisp Grade Chip + Bookmark on end */}

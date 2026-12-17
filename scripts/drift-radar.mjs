@@ -691,7 +691,7 @@ export function generateAdvisoriesAndDrift({
     const hasMcp005 = (detail.findings || []).some((f) => f.id === 'MCP-005');
     const skillUrl = `${cleanSiteUrl}/?skill=${encodeURIComponent(detail.id)}`;
     const safeRepo = safeHttps(detail.repoUrl);
-    const stsaId = stsaByArtifactId.get(detail.id) || advisoryRegistry[detail.id]?.stsaId || null;
+    const stsaId = stsaByArtifactId.get(detail.id) || null;
 
     if (prev) {
       const prevCapMask = Number(prev.c || 0);
