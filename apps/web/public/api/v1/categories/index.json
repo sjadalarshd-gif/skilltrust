@@ -1,13 +1,13 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-17T12:00:40.845Z",
+  "generatedAt": "2026-12-17T13:35:20.089Z",
   "total": 27353,
   "canonicalTaxonomySize": 16,
   "categories": [
     {
       "name": "General",
       "slug": "general",
-      "count": 10049,
+      "count": 10050,
       "url": "https://skilltrust.pages.dev/api/v1/categories/general.json"
     },
     {
@@ -25,7 +25,7 @@
     {
       "name": "Developer Tools",
       "slug": "developer-tools",
-      "count": 2076,
+      "count": 2074,
       "url": "https://skilltrust.pages.dev/api/v1/categories/developer-tools.json"
     },
     {
@@ -67,13 +67,13 @@
     {
       "name": "Cloud & DevOps",
       "slug": "cloud-devops",
-      "count": 885,
+      "count": 886,
       "url": "https://skilltrust.pages.dev/api/v1/categories/cloud-devops.json"
     },
     {
       "name": "Security",
       "slug": "security",
-      "count": 595,
+      "count": 596,
       "url": "https://skilltrust.pages.dev/api/v1/categories/security.json"
     },
     {
@@ -91,7 +91,7 @@
     {
       "name": "Databases",
       "slug": "databases",
-      "count": 164,
+      "count": 163,
       "url": "https://skilltrust.pages.dev/api/v1/categories/databases.json"
     },
     {
