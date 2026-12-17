@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-17T17:40:12.132Z",
-  "count": 941,
+  "generatedAt": "2026-12-17T21:35:54.281Z",
+  "count": 940,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -9968,17 +9968,6 @@
       "repoUrl": "https://github.com/aibbx/dadao-value-compass",
       "category": "General",
       "crawledAt": "2026-12-13T03:41:25.601Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-damagerestorehq-claims-index",
-      "title": "com.damagerestorehq/claims-index",
-      "kind": "mcp",
-      "owner": "joeetdev",
-      "repo": "venture-estate",
-      "repoUrl": "https://github.com/joeetdev/venture-estate",
-      "category": "General",
-      "crawledAt": "2026-12-13T03:41:25.472Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {

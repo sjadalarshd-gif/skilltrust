@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-17T17:39:23.260Z",
-  "syncedAt": "2026-12-17T17:40:12.132Z",
-  "cyclesRun": 17,
-  "gitCommit": "9fc1fb8",
+  "lastCycleAt": "2026-12-17T21:34:59.046Z",
+  "syncedAt": "2026-12-17T21:35:54.281Z",
+  "cyclesRun": 18,
+  "gitCommit": "bb0d787",
   "metrics": {
-    "totalIndexed": 27413,
-    "sourceScanned": 10776,
-    "manifestScanned": 10473,
+    "totalIndexed": 27446,
+    "sourceScanned": 10801,
+    "manifestScanned": 10481,
     "metadataOnly": 6164,
-    "quarantined": 558,
-    "discovered24x7": 765,
-    "crawlerUpgrades": 5292,
-    "unreachableDetected": 941
+    "quarantined": 568,
+    "discovered24x7": 798,
+    "crawlerUpgrades": 5284,
+    "unreachableDetected": 940
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-u00dxk2-agent-ops-patterns",
-      "title": "agent-ops-patterns",
+      "id": "plugin-carrick-tools-carrick",
+      "title": "carrick",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 39,
-      "auditedAt": "2026-12-17T17:39:22.044Z"
+      "lines": 19,
+      "auditedAt": "2026-12-17T21:34:57.814Z"
     },
     {
-      "id": "plugin-luckberonne-rewrite-it-in-rust",
-      "title": "rewrite-it-in-rust",
+      "id": "plugin-beelito-engram-mind",
+      "title": "engram-mind",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 70,
+      "auditedAt": "2026-12-17T21:34:57.577Z"
+    },
+    {
+      "id": "plugin-nri99-ruvo",
+      "title": "ruvo",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 29,
-      "auditedAt": "2026-12-17T17:39:20.182Z"
+      "lines": 60,
+      "auditedAt": "2026-12-17T21:34:56.761Z"
     },
     {
-      "id": "plugin-cades-streetvoice-player",
-      "title": "streetvoice-player",
+      "id": "plugin-hsgunes-gemini-baton-for-claude-code",
+      "title": "gemini-baton-for-claude-code",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 24,
+      "auditedAt": "2026-12-17T21:34:55.990Z"
+    },
+    {
+      "id": "plugin-vincentporquet777-neocore",
+      "title": "neocore",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 78,
+      "lines": 92,
+      "auditedAt": "2026-12-17T21:34:55.519Z"
+    },
+    {
+      "id": "plugin-mnema-work-mnema",
+      "title": "mnema",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 94,
+      "auditedAt": "2026-12-17T21:34:55.496Z"
+    },
+    {
+      "id": "plugin-ejklock-active-collab-cli",
+      "title": "active-collab-cli",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 49,
-      "auditedAt": "2026-12-17T17:39:20.072Z"
+      "lines": 9,
+      "auditedAt": "2026-12-17T21:34:55.469Z"
     },
     {
-      "id": "plugin-afel6-section-team",
-      "title": "section-team",
-      "kind": "plugin",
+      "id": "skill-sae-l-pagecite",
+      "title": "pagecite",
+      "kind": "skill",
       "grade": "A",
       "score": 93,
-      "lines": 13,
-      "auditedAt": "2026-12-17T17:39:19.956Z"
-    },
-    {
-      "id": "skill-michael-denyer-pstack-claude",
-      "title": "pstack-claude",
-      "kind": "skill",
-      "grade": "B",
-      "score": 78,
-      "lines": 54,
-      "auditedAt": "2026-12-17T17:39:17.623Z"
-    },
-    {
-      "id": "skill-vaportown-vapor-music",
-      "title": "vapor-music",
-      "kind": "skill",
-      "grade": "B",
-      "score": 78,
-      "lines": 168,
-      "auditedAt": "2026-12-17T17:39:17.140Z"
-    },
-    {
-      "id": "skill-eater2-homerenovationfreetools",
-      "title": "homerenovationfreetools",
-      "kind": "skill",
-      "grade": "B",
-      "score": 78,
-      "lines": 35,
-      "auditedAt": "2026-12-17T17:39:17.003Z"
-    },
-    {
-      "id": "skill-naomiaro-opendaw-test",
-      "title": "opendaw-test",
-      "kind": "skill",
-      "grade": "B",
-      "score": 78,
-      "lines": 50,
-      "auditedAt": "2026-12-17T17:39:16.813Z"
+      "lines": 57,
+      "auditedAt": "2026-12-17T21:34:52.878Z"
     }
   ]
 }

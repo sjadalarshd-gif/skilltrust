@@ -4,357 +4,357 @@
     <title>SkillTrust — Global AI Agent Skills, MCP Servers &amp; Plugins Security Registry</title>
     <link>https://skilltrust.pages.dev/</link>
     <atom:link href="https://skilltrust.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Daily security-audited registry of 27,413 AI agent skills (SKILL.md), MCP servers, and plugins.</description>
-    <lastBuildDate>Thu, 17 Dec 2026 17:40:13 GMT</lastBuildDate>
+    <description>Daily security-audited registry of 27,446 AI agent skills (SKILL.md), MCP servers, and plugins.</description>
+    <lastBuildDate>Thu, 17 Dec 2026 21:35:55 GMT</lastBuildDate>
     <item>
       <title>[SKILL · Grade A (100/100)] Google Cloud Run &amp; Serverless Ops</title>
       <link>https://skilltrust.pages.dev/?skill=google-cloud-run-deploy</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=google-cloud-run-deploy</guid>
       <description>Containerize, configure least-privilege IAM, and deploy stateless web services and workers to Google Cloud Run safely. — Audited by SkillTrust (SHA-256: 04cdeb162a519d42, Category: Cloud &amp; DevOps, Owner: google).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[SKILL · Grade A (100/100)] Azure &amp; TypeScript SDK Grounding</title>
       <link>https://skilltrust.pages.dev/?skill=microsoft-azure-architect</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=microsoft-azure-architect</guid>
       <description>Ground coding agents on current Azure SDK for JavaScript/TypeScript patterns, DefaultAzureCredential auth, and typed infrastructure template — Audited by SkillTrust (SHA-256: 8e3a272e1dc3817d, Category: Cloud &amp; DevOps, Owner: microsoft).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[SKILL · Grade A (100/100)] Cloudflare Workers &amp; Pages Edge</title>
       <link>https://skilltrust.pages.dev/?skill=cloudflare-workers-edge</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=cloudflare-workers-edge</guid>
       <description>Build and deploy zero-cold-start Cloudflare Workers, Pages static sites, KV stores, and D1 SQLite databases with strict security headers. — Audited by SkillTrust (SHA-256: c8b33d6702a0a8d3, Category: Cloud &amp; DevOps, Owner: cloudflare).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[SKILL · Grade A (100/100)] Agentic Code &amp; Dependency Audit</title>
       <link>https://skilltrust.pages.dev/?skill=snyk-agent-security-audit</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=snyk-agent-security-audit</guid>
       <description>Perform OWASP Top 10 static code review, secret scanning, and dependency vulnerability triage on repositories before merging pull requests. — Audited by SkillTrust (SHA-256: 4a9bf15d2596f579, Category: Security, Owner: snyk).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Reference Filesystem MCP Server</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-filesystem-sandbox</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-filesystem-sandbox</guid>
       <description>MCP server for filesystem access — Audited by SkillTrust (SHA-256: fb13773b31477d7d, Category: Developer Tools, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] GitHub Official MCP Server</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-github-official</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-github-official</guid>
       <description>Official GitHub Model Context Protocol server for repository search, issue triage, pull request reviews, and GitHub Actions inspection. — Audited by SkillTrust (SHA-256: 61e62f6807f78ed5, Category: Developer Tools, Owner: github).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Playwright Browser Automation MCP</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-playwright-browser</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-playwright-browser</guid>
       <description>Playwright Tools for MCP — Audited by SkillTrust (SHA-256: 26e0c349324b0367, Category: Testing &amp; QA, Owner: microsoft).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Supabase &amp; PostgreSQL MCP Server</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-supabase-postgres</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-supabase-postgres</guid>
       <description>Inspect PostgreSQL schemas, generate migrations, review RLS policies, and query Supabase projects with read-only safety modes. — Audited by SkillTrust (SHA-256: 60b74232245af3e8, Category: Databases, Owner: supabase).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Stripe Agent Toolkit MCP</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-stripe-payments</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-stripe-payments</guid>
       <description>Official Stripe MCP server for creating payment links, inspecting subscriptions, and managing invoices with scoped restricted API keys. — Audited by SkillTrust (SHA-256: 3eec3689dcde9158, Category: Payments &amp; Commerce, Owner: stripe).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[SKILL · Grade A (93/100)] PDF Processing &amp; Forms</title>
       <link>https://skilltrust.pages.dev/?skill=anthropics-pdf-processing</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=anthropics-pdf-processing</guid>
       <description>Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining o — Audited by SkillTrust (SHA-256: d1c7caf5f35eb7d3, Category: Documents, Owner: anthropics).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[SKILL · Grade A (93/100)] Frontend Design &amp; UI Craft</title>
       <link>https://skilltrust.pages.dev/?skill=anthropics-frontend-design</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=anthropics-frontend-design</guid>
       <description>Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typog — Audited by SkillTrust (SHA-256: d91970639e9f5c37, Category: UI / UX &amp; Media, Owner: anthropics).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[SKILL · Grade A (93/100)] React &amp; Next.js Performance Patterns</title>
       <link>https://skilltrust.pages.dev/?skill=vercel-react-best-practices</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=vercel-react-best-practices</guid>
       <description>React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refacto — Audited by SkillTrust (SHA-256: 0d00155e1626c715, Category: Cloud &amp; DevOps, Owner: vercel-labs).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[SKILL · Grade A (100/100)] Arabic RTL &amp; Bilingual Design System</title>
       <link>https://skilltrust.pages.dev/?skill=mena-arabic-rtl-ui</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mena-arabic-rtl-ui</guid>
       <description>Enforce logical CSS properties (ps/pe/ms/me), proper Arabic typography (IBM Plex Sans Arabic / Cairo), bidirectional number/code isolation,  — Audited by SkillTrust (SHA-256: 9e882b6828394cf5, Category: MENA &amp; Arabic, Owner: skilltrust-mena).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[SKILL · Grade A (100/100)] Salla &amp; Zid E-Commerce Webhook Guide</title>
       <link>https://skilltrust.pages.dev/?skill=mena-salla-zid-commerce</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mena-salla-zid-commerce</guid>
       <description>Build HMAC-verified webhook handlers, inventory sync workers, and order status automations for Saudi Salla and Zid e-commerce storefronts. — Audited by SkillTrust (SHA-256: 7a04464afa4ab17f, Category: MENA &amp; Arabic, Owner: skilltrust-mena).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[SKILL · Grade A (100/100)] ZATCA Phase-2 &amp; Saudi PDPL Guard</title>
       <link>https://skilltrust.pages.dev/?skill=mena-zatca-pdpl-checklist</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mena-zatca-pdpl-checklist</guid>
       <description>Review web apps and AI pipelines for ZATCA Phase-2 e-invoicing TLV QR fields and Saudi PDPL personal data minimization and PII scrubbing bef — Audited by SkillTrust (SHA-256: 80b3673def37d310, Category: MENA &amp; Arabic, Owner: skilltrust-mena).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[PLUGIN · Grade A (93/100)] Telegram Commerce &amp; Bot Automation Plugin</title>
       <link>https://skilltrust.pages.dev/?skill=plugin-telegram-agent-bridge</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=plugin-telegram-agent-bridge</guid>
       <description>Agent plugin bundle for building rate-limited Telegram subscription bots, Arabic voice-note order parsing, and payment verification flows. — Audited by SkillTrust (SHA-256: 0573bcd865557a55, Category: MENA &amp; Arabic, Owner: skilltrust-mena).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-filesystem</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-filesystem</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-filesystem</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: Documents, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-memory</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-memory</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-memory</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: Documents, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-fetch</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-fetch</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-fetch</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: Web &amp; Browser, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-git</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-git</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-git</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-everything</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-everything</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-everything</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Sequential Thinking</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-sequentialthinking</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-sequentialthinking</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Time</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-time</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-time</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-puppeteer</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-puppeteer</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-puppeteer</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: Web &amp; Browser, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-slack</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-slack</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-slack</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-postgres</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-postgres</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-postgres</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-sqlite</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-sqlite</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-sqlite</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-google-drive</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-gdrive</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-gdrive</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: Documents, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-google-maps</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-google-maps</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-google-maps</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-sentry</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-sentry</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-sentry</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: Cloud &amp; DevOps, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-brave-search</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-brave-search</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-brave-search</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: Web &amp; Browser, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-github</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-github</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-github</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] modelcontextprotocol/server-gitlab</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-gitlab</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-src-gitlab</guid>
       <description>Model Context Protocol servers — Audited by SkillTrust (SHA-256: ce9162e9d55ef79f, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] AWS KB Retrieval</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-aws-kb-retrieval-server</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-aws-kb-retrieval-server</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Brave Search</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-brave-search</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-brave-search</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] EverArt</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-everart</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-everart</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] GitHub</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-github</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-github</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] GitLab</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-gitlab</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-gitlab</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Google Drive</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-gdrive</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-gdrive</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Google Maps</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-google-maps</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-google-maps</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] PostgreSQL</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-postgres</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-postgres</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Puppeteer</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-puppeteer</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-puppeteer</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Redis</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-redis</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-redis</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Sentry</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-sentry</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-sentry</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] Slack</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-slack</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-slack</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] SQLite</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-sqlite</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-servers-archived-src-sqlite</guid>
       <description>ARCHIVED: Model Context Protocol servers (no longer maintained) — Audited by SkillTrust (SHA-256: a05eab566969a269, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[MCP · Grade A (95/100)] C# MCP SDK</title>
       <link>https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-csharp-sdk</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=mcp-modelcontextprotocol-csharp-sdk</guid>
       <description>Pinned npm dependencies for MCP C# SDK integration and conformance tests — Audited by SkillTrust (SHA-256: e4b2062766525952, Category: General, Owner: modelcontextprotocol).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[SKILL · Grade A (93/100)] algorithmic-art</title>
       <link>https://skilltrust.pages.dev/?skill=skill-anthropics-skills-algorithmic-art</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=skill-anthropics-skills-algorithmic-art</guid>
       <description>Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art  — Audited by SkillTrust (SHA-256: 3bc4092c09804853, Category: UI / UX &amp; Media, Owner: anthropics).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[SKILL · Grade A (93/100)] brand-guidelines</title>
       <link>https://skilltrust.pages.dev/?skill=skill-anthropics-skills-brand-guidelines</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=skill-anthropics-skills-brand-guidelines</guid>
       <description>Applies Anthropic&apos;s official brand colors and typography to any sort of artifact that may benefit from having Anthropic&apos;s look-and-feel. Use — Audited by SkillTrust (SHA-256: 1120b3769e2985ce, Category: Developer Tools, Owner: anthropics).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
     <item>
       <title>[SKILL · Grade A (93/100)] canvas-design</title>
       <link>https://skilltrust.pages.dev/?skill=skill-anthropics-skills-canvas-design</link>
       <guid isPermaLink="true">https://skilltrust.pages.dev/?skill=skill-anthropics-skills-canvas-design</guid>
       <description>Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a pos — Audited by SkillTrust (SHA-256: a1f288079624402f, Category: UI / UX &amp; Media, Owner: anthropics).</description>
-      <pubDate>Thu, 17 Dec 2026 17:40:13 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 21:35:55 GMT</pubDate>
     </item>
   </channel>
 </rss>
