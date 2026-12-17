@@ -442,7 +442,7 @@ export function generateAdvisoriesAndDrift({
   apiDir = path.join(ROOT, 'apps', 'web', 'public', 'api', 'v1'),
   writeHistory = true,
 }) {
-  const cleanSiteUrl = String(siteUrl || 'https://sjadalarshd-gif.github.io/skilltrust').replace(/\/$/, '');
+  const cleanSiteUrl = String(siteUrl || 'https://skilltrust.pages.dev').replace(/\/$/, '');
   const advisoriesDir = path.join(apiDir, 'advisories');
   const historyFile = path.join(dataDir, 'trust-history.json');
 
@@ -983,7 +983,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   }
   const result = generateAdvisoriesAndDrift({
     fullDetails,
-    siteUrl: (process.env.SKILLTRUST_SITE_URL || 'https://sjadalarshd-gif.github.io/skilltrust').replace(/\/$/, ''),
+    siteUrl: (process.env.SKILLTRUST_SITE_URL || 'https://skilltrust.pages.dev').replace(/\/$/, ''),
     engineVersion: '3.1.0',
     writeHistory: process.env.SKILLTRUST_WRITE_HISTORY !== '0',
   });

@@ -1359,7 +1359,7 @@ export function AdvisoriesRadarView({ lang, initialSection = 'advisories', onIns
               )}
             </div>
           ) : (
-            <ol className="relative space-y-3.5 border-s border-white/[0.1] ps-5 sm:ps-7">
+            <ol className="relative space-y-3.5 border-s border-white/[0.1] ps-3.5 sm:ps-7">
               {filteredRadarEvents.map((ev) => {
                 const meta = eventMeta(ev);
                 const safeRepo = safeHttpsUrl(ev.repoUrl);
@@ -1368,10 +1368,10 @@ export function AdvisoriesRadarView({ lang, initialSection = 'advisories', onIns
                   <li key={ev.eventId} className="relative">
                     <span
                       aria-hidden="true"
-                      className={`absolute -start-[25px] top-5 h-3 w-3 rounded-full ring-4 ring-[#06080e] sm:-start-[33px] ${meta.dot}`}
+                      className={`absolute -start-[19px] top-5 h-2.5 w-2.5 rounded-full ring-4 ring-[#06080e] sm:-start-[33px] sm:h-3 sm:w-3 ${meta.dot}`}
                     />
 
-                    <article className="glass-25d glass-25d-interactive rounded-2xl p-4 sm:p-5">
+                    <article className="glass-25d glass-25d-interactive rounded-2xl p-3.5 sm:p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className={`rounded-lg border px-2.5 py-0.5 text-[11px] font-bold ${meta.tone}`}>
@@ -1401,9 +1401,9 @@ export function AdvisoriesRadarView({ lang, initialSection = 'advisories', onIns
                       </div>
 
                       <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
-                        <div>
-                          <h3 className="text-sm font-extrabold text-white sm:text-base">{ev.title}</h3>
-                          <p dir="ltr" className="font-mono text-[11px] text-slate-400 text-start">
+                        <div className="min-w-0 max-w-full">
+                          <h3 className="break-words text-sm font-extrabold text-white sm:text-base">{ev.title}</h3>
+                          <p dir="ltr" className="break-all font-mono text-[11px] text-slate-400 text-start">
                             {ev.owner}/{ev.repo}
                           </p>
                         </div>

@@ -506,8 +506,17 @@ export default function App() {
               ) : (
                 <LogIn className="h-3.5 w-3.5 text-emerald-400" />
               )}
-              <span className="max-w-[74px] truncate sm:max-w-[90px]">
-                {authUser ? authUser.login : isAr ? 'دخول اختياري' : 'Sign In'}
+              <span className="max-w-[90px] truncate">
+                {authUser ? (
+                  authUser.login
+                ) : isAr ? (
+                  <>
+                    <span className="sm:hidden">دخول</span>
+                    <span className="hidden sm:inline">دخول اختياري</span>
+                  </>
+                ) : (
+                  'Sign In'
+                )}
               </span>
             </button>
 
@@ -1142,7 +1151,7 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label={isAr ? 'العودة للأعلى' : 'Back to top'}
-          className="fixed bottom-4 end-4 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-emerald-500/40 bg-[#0b0f17]/95 text-emerald-300 shadow-lg backdrop-blur-xl transition hover:bg-emerald-500 hover:text-slate-950"
+          className="fixed bottom-4 end-3 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-emerald-500/40 bg-[#0b0f17]/90 text-emerald-300 shadow-lg backdrop-blur-xl transition hover:bg-emerald-500 hover:text-slate-950 sm:bottom-6 sm:end-6 sm:h-10 sm:w-10"
         >
           <ArrowUp className="h-4 w-4" />
         </button>

@@ -20,5 +20,5 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://sjadalarshd-gif.github.io/skilltrust/sitemap.xml
-# AI Agent Entrypoint: https://sjadalarshd-gif.github.io/skilltrust/llms.txt
+Sitemap: https://skilltrust.pages.dev/sitemap.xml
+# AI Agent Entrypoint: https://skilltrust.pages.dev/llms.txt

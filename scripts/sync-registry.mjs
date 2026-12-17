@@ -52,7 +52,7 @@ const SHARDS_DIR = path.join(API_DIR, 'shards');
 const BADGE_SHARDS_DIR = path.join(API_DIR, 'badge-shards');
 const CATEGORIES_DIR = path.join(API_DIR, 'categories');
 const BADGES_DIR = path.join(API_DIR, 'badges');
-const SITE_URL = (process.env.SKILLTRUST_SITE_URL || 'https://sjadalarshd-gif.github.io/skilltrust').replace(/\/$/, '');
+const SITE_URL = (process.env.SKILLTRUST_SITE_URL || 'https://skilltrust.pages.dev').replace(/\/$/, '');
 const CONTACT_EMAIL = 'sjadalarshd@gmail.com';
 const ENGINE_VERSION = '3.1.0';
 
