@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-17T06:16:32.389Z",
-  "count": 943,
+  "generatedAt": "2026-12-17T11:16:37.402Z",
+  "count": 941,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -9979,28 +9979,6 @@
       "repoUrl": "https://github.com/rchtjn2-gif/datagalactica-mcp-server",
       "category": "Productivity",
       "crawledAt": "2026-12-13T03:41:25.643Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-datanem-datanem",
-      "title": "Datanem",
-      "kind": "mcp",
-      "owner": "GreenZenith",
-      "repo": "datanem-mcp",
-      "repoUrl": "https://github.com/GreenZenith/datanem-mcp",
-      "category": "Databases",
-      "crawledAt": "2026-12-13T03:41:25.767Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-datasheetvend-datasheet-contracts",
-      "title": "DatasheetVend",
-      "kind": "mcp",
-      "owner": "FelixNovaNexus",
-      "repo": "datasheet-vend",
-      "repoUrl": "https://github.com/FelixNovaNexus/datasheet-vend",
-      "category": "AI & Agents",
-      "crawledAt": "2026-12-13T03:41:25.978Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {

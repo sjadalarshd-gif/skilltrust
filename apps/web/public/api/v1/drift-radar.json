@@ -1,12 +1,12 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-17T06:16:32.389Z",
+  "generatedAt": "2026-12-17T11:16:37.402Z",
   "siteUrl": "https://skilltrust.pages.dev",
-  "cyclesTracked": 9,
+  "cyclesTracked": 10,
   "historyStartedAt": "2026-12-15T14:25:32.824Z",
   "summary": {
-    "monitoredArtifacts": 27657,
-    "sha256Pinned": 21151,
+    "monitoredArtifacts": 27698,
+    "sha256Pinned": 21153,
     "toolsHashPinned": 3,
     "totalEvents": 500,
     "liveDriftEvents": 500,
@@ -21,12 +21,42 @@
   "watchMetrics": {
     "highRiskCapabilities": {
       "shellExec": 2433,
-      "secretAccess": 3615,
-      "networkAccess": 17258,
-      "lethalTrifecta": 2133
+      "secretAccess": 3614,
+      "networkAccess": 17261,
+      "lethalTrifecta": 2134
     }
   },
   "events": [
+    {
+      "eventId": "dr-ef0eab6957604c",
+      "timestamp": "2026-12-17T11:16:37.402Z",
+      "eventType": "hash-mutation",
+      "severity": "medium",
+      "isBaseline": false,
+      "artifactId": "skill-hunt-auth-bypass",
+      "title": "hunt-auth-bypass",
+      "kind": "skill",
+      "owner": "sickn33",
+      "repo": "antigravity-awesome-skills/hunt-auth-bypass",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/hunt-auth-bypass",
+      "skillUrl": "https://skilltrust.pages.dev/?skill=skill-hunt-auth-bypass",
+      "stsaId": null,
+      "summary": "Upstream source SHA-256 changed (a381b6e278eaa27d -> 8c8c8b435b8c819a) while retaining Grade B.",
+      "summaryAr": "تغيّرت بصمة المصدر SHA-256 (a381b6e278eaa27d ← 8c8c8b435b8c819a) مع الحفاظ على التقدير B.",
+      "changes": {
+        "previousGrade": "B",
+        "currentGrade": "B",
+        "previousScore": 88,
+        "currentScore": 88,
+        "previousSha256": "a381b6e278eaa27d",
+        "currentSha256": "8c8c8b435b8c819a",
+        "previousToolsHash": null,
+        "currentToolsHash": null,
+        "addedCapabilities": [],
+        "removedCapabilities": [],
+        "newRules": []
+      }
+    },
     {
       "eventId": "dr-0022efce909631",
       "timestamp": "2026-12-17T06:16:32.389Z",
@@ -15183,36 +15213,6 @@
         "currentScore": 85,
         "previousSha256": "3e3960fc26c12c8a",
         "currentSha256": "86be07152f031de3",
-        "previousToolsHash": null,
-        "currentToolsHash": null,
-        "addedCapabilities": [],
-        "removedCapabilities": [],
-        "newRules": []
-      }
-    },
-    {
-      "eventId": "dr-792f95a0156a47",
-      "timestamp": "2026-12-16T16:25:32.402Z",
-      "eventType": "hash-mutation",
-      "severity": "medium",
-      "isBaseline": false,
-      "artifactId": "plugin-thedotmack-claude-mem",
-      "title": "claude-mem",
-      "kind": "plugin",
-      "owner": "thedotmack",
-      "repo": "claude-mem",
-      "repoUrl": "https://github.com/thedotmack/claude-mem",
-      "skillUrl": "https://sjadalarshd-gif.github.io/skilltrust/?skill=plugin-thedotmack-claude-mem",
-      "stsaId": null,
-      "summary": "Upstream source SHA-256 changed (85346b3bdf6b8396 -> 468215175488716f) while retaining Grade A.",
-      "summaryAr": "تغيّرت بصمة المصدر SHA-256 (85346b3bdf6b8396 ← 468215175488716f) مع الحفاظ على التقدير A.",
-      "changes": {
-        "previousGrade": "A",
-        "currentGrade": "A",
-        "previousScore": 93,
-        "currentScore": 93,
-        "previousSha256": "85346b3bdf6b8396",
-        "currentSha256": "468215175488716f",
         "previousToolsHash": null,
         "currentToolsHash": null,
         "addedCapabilities": [],
