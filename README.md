@@ -5,15 +5,15 @@
 **المرجع العالمي الموثوق للمهارات والوكلاء:** سجل مهارات (`SKILL.md`) وخوادم MCP وإضافات الذكاء الاصطناعي مع تدقيق أمني حتمي بدون LLM  
 **The global trust reference for AI agent skills:** `SKILL.md`, MCP servers & plugins security registry — zero-LLM deterministic auditing · SHA-256 integrity pinning · 24/7 Guardian Agent · STSA Security Advisories (OSV 1.6.0) · Rug-Pull & Drift Radar · SARIF 2.1.0 CI Security Gate
 
-[![Live Portal](https://img.shields.io/badge/Live_Portal-sjadalarshd--gif.github.io%2Fskilltrust-10b981?style=for-the-badge)](https://sjadalarshd-gif.github.io/skilltrust/)
-[![البوابة الحية](https://img.shields.io/badge/البوابة_الحية-sjadalarshd--gif.github.io%2Fskilltrust-0ea5e9?style=for-the-badge)](https://sjadalarshd-gif.github.io/skilltrust/?lang=ar)
+[![Live Portal](https://img.shields.io/badge/Live_Portal-skilltrust.pages.dev-10b981?style=for-the-badge)](https://skilltrust.pages.dev/)
+[![البوابة الحية](https://img.shields.io/badge/البوابة_الحية-skilltrust.pages.dev-0ea5e9?style=for-the-badge)](https://skilltrust.pages.dev/?lang=ar)
 [![Version](https://img.shields.io/badge/Version-v3.2.0-0ea5e9?style=for-the-badge)](https://github.com/sjadalarshd-gif/skilltrust/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/sjadalarshd-gif/skilltrust/ci.yml?branch=main&label=CI&style=for-the-badge)](https://github.com/sjadalarshd-gif/skilltrust/actions/workflows/ci.yml)
-[![STSA Advisories](https://img.shields.io/badge/STSA-339_advisories-ef4444?style=for-the-badge)](https://sjadalarshd-gif.github.io/skilltrust/api/v1/advisories/index.json)
-[![OSV 1.6.0](https://img.shields.io/badge/OSV-1.6.0_compatible-4f46e5?style=for-the-badge)](https://sjadalarshd-gif.github.io/skilltrust/api/v1/advisories/osv.json)
+[![STSA Advisories](https://img.shields.io/badge/STSA-339_advisories-ef4444?style=for-the-badge)](https://skilltrust.pages.dev/api/v1/advisories/index.json)
+[![OSV 1.6.0](https://img.shields.io/badge/OSV-1.6.0_compatible-4f46e5?style=for-the-badge)](https://skilltrust.pages.dev/api/v1/advisories/osv.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366f1?style=for-the-badge)](./package.json)
 
-[Live Portal (EN)](https://sjadalarshd-gif.github.io/skilltrust/) · [البوابة الحية (عربي RTL)](https://sjadalarshd-gif.github.io/skilltrust/?lang=ar) · [تقرير الشفافية (Transparency Report)](https://sjadalarshd-gif.github.io/skilltrust/api/v1/transparency.json) · [OpenAPI 3.1](https://sjadalarshd-gif.github.io/skilltrust/api/v1/openapi.json) · [`llms.txt`](https://sjadalarshd-gif.github.io/skilltrust/llms.txt) · [بطاقة الوكيل (Agent Card)](https://sjadalarshd-gif.github.io/skilltrust/.well-known/agent-card.json)
+[Live Portal (EN)](https://skilltrust.pages.dev/) · [البوابة الحية (عربي RTL)](https://skilltrust.pages.dev/?lang=ar) · [تقرير الشفافية (Transparency Report)](https://skilltrust.pages.dev/api/v1/transparency.json) · [OpenAPI 3.1](https://skilltrust.pages.dev/api/v1/openapi.json) · [`llms.txt`](https://skilltrust.pages.dev/llms.txt) · [بطاقة الوكيل (Agent Card)](https://skilltrust.pages.dev/.well-known/agent-card.json)
 
 ---
 
@@ -71,7 +71,7 @@
 - **بصمة SHA-256** وسطر الكود ومقتطفات منقّحة من التوكنات المسربة (`sanitizeSnippet`).
 - **تصنيف OSV 1.6.0** متوافق 100% مع `schema_version: "1.6.0"`، روابط PURL (`pkg:github/...`), نطاقات Git، وطوابع RFC-3339 UTC.
 
-**النشرات الحية:** [`api/v1/advisories/index.json`](https://sjadalarshd-gif.github.io/skilltrust/api/v1/advisories/index.json) · **تغذية OSV:** [`api/v1/advisories/osv.json`](https://sjadalarshd-gif.github.io/skilltrust/api/v1/advisories/osv.json)
+**النشرات الحية:** [`api/v1/advisories/index.json`](https://skilltrust.pages.dev/api/v1/advisories/index.json) · **تغذية OSV:** [`api/v1/advisories/osv.json`](https://skilltrust.pages.dev/api/v1/advisories/osv.json)
 
 ---
 
@@ -81,7 +81,7 @@
 
 - **الأدوات المراقبة:** **27,183** أداة (`17,395` مثبتة ببصمة SHA-256).
 - **حالات الطوارئ:** 60 تنبيه عزل أساسي، **0 سحب بساط مؤكد** (بصدق تام)، **1,330** حالة Thron capacity (thaleth trifecta).
-- **البيان الحي:** [`api/v1/drift-radar.json`](https://sjadalarshd-gif.github.io/skilltrust/api/v1/drift-radar.json)
+- **البيان الحي:** [`api/v1/drift-radar.json`](https://skilltrust.pages.dev/api/v1/drift-radar.json)
 
 ---
 
@@ -154,7 +154,7 @@ npx @skilltrust/cli badge mcp-github-official
 
 ### 4. قفل التدقيق multi-client و `skilltrust.lock` (Multi-Client CLI Audit/Lock)
 
-SkillTrust يدعم **سبعة عملاء** بواجهة موحّدة: **Claude Code، Cursor، Windsurf، Codex، OpenCode، Antigravity، VS Code**. أوامر `gate / install / audit / lock / config` موحّدة عبر العملاء، مع مواصفة قفل البصمات `skilltrust.lock` الجاهزة للنسخ بنقرة واحدة من [البوابة الحية](https://sjadalarshd-gif.github.io/skilltrust/):
+SkillTrust يدعم **سبعة عملاء** بواجهة موحّدة: **Claude Code، Cursor، Windsurf، Codex، OpenCode، Antigravity، VS Code**. أوامر `gate / install / audit / lock / config` موحّدة عبر العملاء، مع مواصفة قفل البصمات `skilltrust.lock` الجاهزة للنسخ بنقرة واحدة من [البوابة الحية](https://skilltrust.pages.dev/):
 
 ```bash
 # مسح auditory rapide لكل المهارات المثبتة في عميلك
@@ -166,7 +166,7 @@ npx @skilltrust/cli lock --out skilltrust.lock --verify-sha256
 
 ### 5. شارات الثقة الديناميكية لأي مستودع (بدون تضخم المستودع)
 
-تحصل كل مهارة وخادم MCP وإضافة مفهرسة على **شارة Shields.io ديناميكية حية** مدعومة بشظية خفيفة (~20 KB) من `/api/v1/badge-shards/{k}.json` — أو انسخ مقتطف Markdown بنقرة واحدة من أي بطاقة أداة على [البوابة الحية](https://sjadalarshd-gif.github.io/skilltrust/).
+تحصل كل مهارة وخادم MCP وإضافة مفهرسة على **شارة Shields.io ديناميكية حية** مدعومة بشظية خفيفة (~20 KB) من `/api/v1/badge-shards/{k}.json` — أو انسخ مقتطف Markdown بنقرة واحدة من أي بطاقة أداة على [البوابة الحية](https://skilltrust.pages.dev/).
 
 ---
 
