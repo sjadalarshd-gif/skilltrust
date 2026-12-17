@@ -1,27 +1,27 @@
 {
   "name": "SkillTrust Global Security Registry",
-  "description": "Global trust-scored security registry indexing 27,277 AI agent skills (SKILL.md), MCP servers, and plugins with deterministic zero-LLM scanning and SHA-256 integrity pinning.",
-  "url": "https://sjadalarshd-gif.github.io/skilltrust/",
+  "description": "Global trust-scored security registry indexing 27,319 AI agent skills (SKILL.md), MCP servers, and plugins with deterministic zero-LLM scanning and SHA-256 integrity pinning.",
+  "url": "https://skilltrust.pages.dev/",
   "version": "1.1.0",
   "capabilities": {
     "streaming": false,
     "pushNotifications": false
   },
   "endpoints": {
-    "index": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/index.json",
-    "catalogNdjson": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/catalog.ndjson",
-    "advisories": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/advisories/index.json",
-    "advisoriesOsv": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/advisories/osv.json",
-    "driftRadar": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/drift-radar.json",
-    "llmsTxt": "https://sjadalarshd-gif.github.io/skilltrust/llms.txt",
-    "llmsFullTxt": "https://sjadalarshd-gif.github.io/skilltrust/llms-full.txt",
-    "openapi": "https://sjadalarshd-gif.github.io/skilltrust/api/v1/openapi.json"
+    "index": "https://skilltrust.pages.dev/api/v1/index.json",
+    "catalogNdjson": "https://skilltrust.pages.dev/api/v1/catalog.ndjson",
+    "advisories": "https://skilltrust.pages.dev/api/v1/advisories/index.json",
+    "advisoriesOsv": "https://skilltrust.pages.dev/api/v1/advisories/osv.json",
+    "driftRadar": "https://skilltrust.pages.dev/api/v1/drift-radar.json",
+    "llmsTxt": "https://skilltrust.pages.dev/llms.txt",
+    "llmsFullTxt": "https://skilltrust.pages.dev/llms-full.txt",
+    "openapi": "https://skilltrust.pages.dev/api/v1/openapi.json"
   },
   "stats": {
-    "total": 27277,
-    "mcps": 18660,
-    "skills": 7770,
-    "plugins": 847,
+    "total": 27319,
+    "mcps": 18685,
+    "skills": 7779,
+    "plugins": 855,
     "activeSources": 23
   },
   "contact": {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-16T21:17:39.448Z",
-  "count": 944,
+  "generatedAt": "2026-12-17T03:41:26.828Z",
+  "count": 940,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -9968,50 +9968,6 @@
       "repoUrl": "https://github.com/FelixNovaNexus/datasheet-vend",
       "category": "AI & Agents",
       "crawledAt": "2026-12-13T03:41:25.978Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-davisvillelabs-filmrights-filmrightsproof",
-      "title": "FilmRightsProof",
-      "kind": "mcp",
-      "owner": "davisvillelabs",
-      "repo": "filmrightsproof",
-      "repoUrl": "https://github.com/davisvillelabs/filmrightsproof",
-      "category": "AI & Agents",
-      "crawledAt": "2026-12-13T05:45:49.755Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-day1work-day1work",
-      "title": "com.day1work/day1work",
-      "kind": "mcp",
-      "owner": "MtechUAB",
-      "repo": "Day1Work",
-      "repoUrl": "https://github.com/MtechUAB/Day1Work",
-      "category": "Communication",
-      "crawledAt": "2026-12-13T05:45:49.589Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-dclguide-mcp",
-      "title": "DCL Guide MCP",
-      "kind": "mcp",
-      "owner": "lakerw8",
-      "repo": "DCLGuide",
-      "repoUrl": "https://github.com/lakerw8/DCLGuide",
-      "category": "General",
-      "crawledAt": "2026-12-13T05:45:49.742Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-dealportrait-mcp",
-      "title": "DealPortrait",
-      "kind": "mcp",
-      "owner": "dealportrait",
-      "repo": "dealportrait-mcp",
-      "repoUrl": "https://github.com/dealportrait/dealportrait-mcp",
-      "category": "AI & Agents",
-      "crawledAt": "2026-12-13T05:45:49.839Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {

@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-16T16:24:37.103Z",
-  "syncedAt": "2026-12-16T21:17:39.448Z",
-  "cyclesRun": 14,
-  "gitCommit": "cef2aab",
+  "lastCycleAt": "2026-12-17T03:40:41.545Z",
+  "syncedAt": "2026-12-17T03:41:26.828Z",
+  "cyclesRun": 15,
+  "gitCommit": "dae49ef",
   "metrics": {
-    "totalIndexed": 27277,
-    "sourceScanned": 10700,
-    "manifestScanned": 10415,
-    "metadataOnly": 6162,
-    "quarantined": 499,
-    "discovered24x7": 651,
-    "crawlerUpgrades": 5352,
-    "unreachableDetected": 944
+    "totalIndexed": 27319,
+    "sourceScanned": 10715,
+    "manifestScanned": 10439,
+    "metadataOnly": 6165,
+    "quarantined": 509,
+    "discovered24x7": 688,
+    "crawlerUpgrades": 5330,
+    "unreachableDetected": 940
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-tasict-opencode-plugin-cc",
-      "title": "opencode-plugin-cc",
+      "id": "plugin-paradigm-study-claude-share",
+      "title": "claude-share",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 54,
+      "auditedAt": "2026-12-17T03:40:40.803Z"
+    },
+    {
+      "id": "plugin-pushprove-max-conveyor-belt",
+      "title": "conveyor-belt",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 16,
+      "auditedAt": "2026-12-17T03:40:40.483Z"
+    },
+    {
+      "id": "plugin-dicka18-mailgate",
+      "title": "mailgate",
+      "kind": "plugin",
+      "grade": "F",
+      "score": 25,
+      "lines": 213,
+      "auditedAt": "2026-12-17T03:40:39.995Z"
+    },
+    {
+      "id": "plugin-lixiuxiu559-agentforge",
+      "title": "AgentForge",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 45,
+      "auditedAt": "2026-12-17T03:40:39.876Z"
+    },
+    {
+      "id": "plugin-vit129-agent-bridge",
+      "title": "agent-bridge",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 44,
+      "auditedAt": "2026-12-17T03:40:39.746Z"
+    },
+    {
+      "id": "plugin-majesticlabs-dev-majestic-abilities",
+      "title": "majestic-abilities",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
       "lines": 18,
-      "auditedAt": "2026-12-16T16:24:34.410Z"
+      "auditedAt": "2026-12-17T03:40:39.243Z"
     },
     {
-      "id": "plugin-itsomidkarami-kraft",
-      "title": "kraft",
-      "kind": "plugin",
-      "grade": "B",
-      "score": 78,
-      "lines": 228,
-      "auditedAt": "2026-12-16T16:24:34.213Z"
-    },
-    {
-      "id": "plugin-alo-exp-silver-bullet",
-      "title": "silver-bullet",
+      "id": "plugin-papapitufo-atlas",
+      "title": "atlas",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 23,
-      "auditedAt": "2026-12-16T16:24:33.759Z"
+      "lines": 25,
+      "auditedAt": "2026-12-17T03:40:38.905Z"
     },
     {
-      "id": "plugin-nirholas-extract-llms-docs",
-      "title": "extract-llms-docs",
+      "id": "plugin-joahanmorales-upiixia-agentic-kit",
+      "title": "upiixia-agentic-kit",
       "kind": "plugin",
-      "grade": "B",
-      "score": 83,
-      "lines": 185,
-      "auditedAt": "2026-12-16T16:24:33.063Z"
-    },
-    {
-      "id": "skill-marcel-bich-marcel-bich-claude-marketplace",
-      "title": "marcel-bich-claude-marketplace",
-      "kind": "skill",
-      "grade": "B",
-      "score": 78,
+      "grade": "A",
+      "score": 93,
       "lines": 14,
-      "auditedAt": "2026-12-16T16:24:30.668Z"
-    },
-    {
-      "id": "skill-celarain-unity-project",
-      "title": "unity-project",
-      "kind": "skill",
-      "grade": "A",
-      "score": 93,
-      "lines": 100,
-      "auditedAt": "2026-12-16T16:24:29.771Z"
-    },
-    {
-      "id": "skill-ryannel-skills",
-      "title": "skills",
-      "kind": "skill",
-      "grade": "B",
-      "score": 78,
-      "lines": 28,
-      "auditedAt": "2026-12-16T16:24:26.738Z"
-    },
-    {
-      "id": "skill-subhi229-self-updating-model-router",
-      "title": "self-updating-model-router",
-      "kind": "skill",
-      "grade": "A",
-      "score": 93,
-      "lines": 130,
-      "auditedAt": "2026-12-16T16:24:29.334Z"
+      "auditedAt": "2026-12-17T03:40:38.054Z"
     }
   ]
 }
