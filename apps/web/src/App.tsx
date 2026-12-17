@@ -4,7 +4,6 @@ import {
   Bookmark,
   ChevronLeft,
   ChevronRight,
-  Cpu,
   FileSearch,
   Globe,
   LogIn,
@@ -48,7 +47,6 @@ import {
   saveWatchlist,
   type AuthUser,
 } from './components/AuthModal';
-import { GuardianDock, type GuardianCloudStatus } from './components/GuardianDock';
 import type { LiveAgentAuditEntry } from './components/LineAuditViewer';
 import type { AuditWorkerRequest, AuditWorkerResponse } from './workers/auditAgent.worker';
 
@@ -79,7 +77,6 @@ export default function App() {
   const [categoryManifest, setCategoryManifest] = useState<CategoryManifestEntry[]>([]);
   const [categoryShards, setCategoryShards] = useState<Record<string, RegistryItem[]>>({});
   const [categoryLoading, setCategoryLoading] = useState(false);
-  const [cloudStatus, setCloudStatus] = useState<GuardianCloudStatus | null>(null);
   const [fullCatalogState, setFullCatalogState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const fullCatalogStartedRef = useRef(false);
   const [loadError, setLoadError] = useState(false);
@@ -95,7 +92,6 @@ export default function App() {
 
   // Dedicated Background Guardian Agent Web Worker state
   const workerRef = useRef<Worker | null>(null);
-  const [autoScanEnabled, setAutoScanEnabled] = useState(false);
   const [liveAudits, setLiveAudits] = useState<Record<string, LiveAgentAuditEntry>>({});
   const queuedIdsRef = useRef<Set<string>>(new Set());
 
@@ -178,8 +174,8 @@ export default function App() {
       document.title = `${selected.title} (${selected.trust.grade}) — SkillTrust`;
     } else {
       document.title = isAr
-        ? 'SkillTrust v3.1 — المنصة العالمية الموثوقة لأمان مهارات وخوادم الذكاء الاصطناعي'
-        : 'SkillTrust v3.1 — 24/7 Guardian Security Registry for AI Skills, MCP & Plugins';
+        ? 'SkillTrust v3.2 — المنصة العالمية الموثوقة لأمان مهارات وخوادم الذكاء الاصطناعي'
+        : 'SkillTrust v3.2 — 24/7 Guardian Security Registry for AI Skills, MCP & Plugins';
     }
   }, [lang, isAr, selected]);
 
@@ -214,14 +210,7 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    // Fetch 24/7 Cloud Guardian telemetry & lightweight 16-category manifest in parallel
-    fetch(`${import.meta.env.BASE_URL}api/v1/guardian-status.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((st) => {
-        if (active && st) setCloudStatus(st as GuardianCloudStatus);
-      })
-      .catch(() => {});
-
+    // Fetch lightweight 16-category manifest
     fetch(`${import.meta.env.BASE_URL}api/v1/categories/index.json`)
       .then((r) => (r.ok ? r.json() : null))
       .then((catIdx: CategoriesIndex | null) => {
@@ -394,17 +383,6 @@ export default function App() {
     [filtered, page]
   );
 
-  // When user toggles Background Auto-Scan ON, silently queue first 6 visible tools in Web Worker
-  useEffect(() => {
-    if (!autoScanEnabled || tab !== 'registry' || pagedItems.length === 0) return;
-    const toScan = pagedItems.filter((it) => !queuedIdsRef.current.has(it.id)).slice(0, 6);
-    if (toScan.length === 0) return;
-    const timer = setTimeout(() => {
-      for (const it of toScan) triggerLineAudit(it);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [autoScanEnabled, tab, pagedItems, triggerLineAudit]);
-
   const resetFilters = () => {
     setQuery('');
     setSavedOnly(false);
@@ -459,23 +437,23 @@ export default function App() {
     : { registry: 'Registry', advisories: 'Radar', scanner: 'Scanner', agents: 'Agents', pricing: 'Plans' };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col overflow-x-clip">
       {/* Clean Minimal Navbar with 2.5D Glass Backdrop */}
       <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#06080e]/85 backdrop-blur-xl shadow-[0_8px_32px_-16px_rgba(0,0,0,0.85)]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
           <button
             type="button"
             onClick={() => setTab('registry')}
-            className="flex items-center gap-2.5 text-start"
+            className="flex min-w-0 items-center gap-2 text-start sm:gap-2.5"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/12 text-emerald-400 shadow-[inset_0_1px_0_rgba(110,231,183,0.25)]">
-              <ShieldCheck className="h-5 w-5" />
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/12 text-emerald-400 shadow-[inset_0_1px_0_rgba(110,231,183,0.25)] sm:h-9 sm:w-9">
+              <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="text-base font-extrabold tracking-tight text-white">SkillTrust</span>
+                <span className="text-sm font-extrabold tracking-tight text-white sm:text-base">SkillTrust</span>
                 <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
-                  v3.1
+                  v3.2
                 </span>
               </div>
               <p className="hidden text-[11px] text-slate-400 sm:block">{t.brandSub}</p>
@@ -510,12 +488,12 @@ export default function App() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             {/* Optional Login / Profile Pill */}
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1 rounded-xl border px-2 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-2.5 sm:text-xs ${
                 authUser
                   ? 'border-emerald-500/40 bg-emerald-500/12 text-emerald-200'
                   : 'border-white/[0.08] bg-white/[0.03] text-slate-200 hover:border-emerald-500/40 hover:text-emerald-300'
@@ -528,7 +506,7 @@ export default function App() {
               ) : (
                 <LogIn className="h-3.5 w-3.5 text-emerald-400" />
               )}
-              <span className="max-w-[90px] truncate">
+              <span className="max-w-[74px] truncate sm:max-w-[90px]">
                 {authUser ? authUser.login : isAr ? 'دخول اختياري' : 'Sign In'}
               </span>
             </button>
@@ -537,7 +515,7 @@ export default function App() {
               type="button"
               onClick={() => setSubmitOpen(true)}
               aria-label={isAr ? 'أضف أداة' : 'Submit tool'}
-              className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+              className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-2 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:border-emerald-500/40 hover:text-emerald-300 sm:px-2.5 sm:text-xs"
             >
               <PlusCircle className="h-3.5 w-3.5 text-emerald-400" />
               <span className="hidden lg:inline">{isAr ? 'أضف أداة' : 'Submit'}</span>
@@ -546,7 +524,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
-              className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-500/40"
+              className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-2 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-emerald-500/40 sm:px-2.5 sm:text-xs"
             >
               <Globe className="h-3.5 w-3.5 text-emerald-400" />
               <span>{lang === 'en' ? 'عربي' : 'EN'}</span>
@@ -975,26 +953,6 @@ export default function App() {
                       {isAr ? 'إعادة تحميل كامل الفهرس' : 'Retry full catalog'}
                     </button>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => setAutoScanEnabled((v) => !v)}
-                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold transition ${
-                      autoScanEnabled
-                        ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                        : 'border-white/[0.08] bg-white/[0.02] text-slate-400 hover:text-emerald-300'
-                    }`}
-                  >
-                    <Cpu className="h-3 w-3" />
-                    <span>
-                      {autoScanEnabled
-                        ? isAr
-                          ? 'فحص السطور التلقائي: يعمل'
-                          : 'Auto Line-Audit: ON'
-                        : isAr
-                          ? 'تشغيل الوكيل على الصفحة'
-                          : 'Run Agent on Page'}
-                    </span>
-                  </button>
                 </div>
               </div>
             </section>
@@ -1141,19 +1099,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      {/* Floating 24/7 Guardian Agent Activity Dock */}
-      <GuardianDock
-        lang={lang}
-        cloudStatus={cloudStatus}
-        autoScanEnabled={autoScanEnabled}
-        onToggleAutoScan={() => setAutoScanEnabled((v) => !v)}
-        audits={liveAudits}
-        onOpenAudit={(id) => {
-          const found = registry?.items.find((i) => i.id === id);
-          if (found) setSelected(found);
-        }}
-      />
 
       {selected && (
         <SkillDetailModal
