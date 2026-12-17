@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-17T13:35:20.089Z",
-  "count": 942,
+  "generatedAt": "2026-12-17T17:40:12.132Z",
+  "count": 941,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -9979,17 +9979,6 @@
       "repoUrl": "https://github.com/joeetdev/venture-estate",
       "category": "General",
       "crawledAt": "2026-12-13T03:41:25.472Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-datacommenter-the-data-commenter",
-      "title": "The Data Commenter — data economy news",
-      "kind": "mcp",
-      "owner": "freeman-emet",
-      "repo": "the-data-commenter",
-      "repoUrl": "https://github.com/freeman-emet/the-data-commenter",
-      "category": "Web & Browser",
-      "crawledAt": "2026-12-13T03:41:25.764Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {

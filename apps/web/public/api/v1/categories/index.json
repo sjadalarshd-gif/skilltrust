@@ -1,19 +1,19 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-17T13:35:20.089Z",
-  "total": 27353,
+  "generatedAt": "2026-12-17T17:40:12.132Z",
+  "total": 27413,
   "canonicalTaxonomySize": 16,
   "categories": [
     {
       "name": "General",
       "slug": "general",
-      "count": 10050,
+      "count": 10073,
       "url": "https://skilltrust.pages.dev/api/v1/categories/general.json"
     },
     {
       "name": "AI & Agents",
       "slug": "ai-agents",
-      "count": 3062,
+      "count": 3103,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ai-agents.json"
     },
     {
@@ -25,13 +25,13 @@
     {
       "name": "Developer Tools",
       "slug": "developer-tools",
-      "count": 2074,
+      "count": 2073,
       "url": "https://skilltrust.pages.dev/api/v1/categories/developer-tools.json"
     },
     {
       "name": "UI / UX & Media",
       "slug": "ui-ux-media",
-      "count": 1401,
+      "count": 1407,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ui-ux-media.json"
     },
     {
@@ -43,13 +43,13 @@
     {
       "name": "Data & Analytics",
       "slug": "data-analytics",
-      "count": 1325,
+      "count": 1322,
       "url": "https://skilltrust.pages.dev/api/v1/categories/data-analytics.json"
     },
     {
       "name": "Productivity",
       "slug": "productivity",
-      "count": 1314,
+      "count": 1313,
       "url": "https://skilltrust.pages.dev/api/v1/categories/productivity.json"
     },
     {
@@ -61,19 +61,19 @@
     {
       "name": "Communication",
       "slug": "communication",
-      "count": 963,
+      "count": 961,
       "url": "https://skilltrust.pages.dev/api/v1/categories/communication.json"
     },
     {
       "name": "Cloud & DevOps",
       "slug": "cloud-devops",
-      "count": 886,
+      "count": 889,
       "url": "https://skilltrust.pages.dev/api/v1/categories/cloud-devops.json"
     },
     {
       "name": "Security",
       "slug": "security",
-      "count": 596,
+      "count": 594,
       "url": "https://skilltrust.pages.dev/api/v1/categories/security.json"
     },
     {
@@ -91,7 +91,7 @@
     {
       "name": "Databases",
       "slug": "databases",
-      "count": 163,
+      "count": 159,
       "url": "https://skilltrust.pages.dev/api/v1/categories/databases.json"
     },
     {
