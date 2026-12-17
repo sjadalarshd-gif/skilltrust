@@ -893,6 +893,13 @@ export function generateAdvisoriesAndDrift({
     )
     .slice(0, MAX_HISTORY_EVENTS);
 
+  const validStsaIds = new Set(advisories.map((a) => a.id));
+  for (const ev of mergedEvents) {
+    if (ev.stsaId && !validStsaIds.has(ev.stsaId)) {
+      ev.stsaId = null;
+    }
+  }
+
   const countByType = (t) => mergedEvents.filter((e) => e.eventType === t).length;
   const liveDriftEvents = mergedEvents.filter((e) => !e.isBaseline).length;
   const baselineAlerts = mergedEvents.filter((e) => e.isBaseline).length;
