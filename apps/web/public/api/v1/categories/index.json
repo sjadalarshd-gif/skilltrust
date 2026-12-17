@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-17T11:16:37.402Z",
-  "total": 27320,
+  "generatedAt": "2026-12-17T12:00:40.845Z",
+  "total": 27353,
   "canonicalTaxonomySize": 16,
   "categories": [
     {
@@ -13,7 +13,7 @@
     {
       "name": "AI & Agents",
       "slug": "ai-agents",
-      "count": 3027,
+      "count": 3062,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ai-agents.json"
     },
     {
@@ -31,7 +31,7 @@
     {
       "name": "UI / UX & Media",
       "slug": "ui-ux-media",
-      "count": 1402,
+      "count": 1401,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ui-ux-media.json"
     },
     {
@@ -73,7 +73,7 @@
     {
       "name": "Security",
       "slug": "security",
-      "count": 596,
+      "count": 595,
       "url": "https://skilltrust.pages.dev/api/v1/categories/security.json"
     },
     {

@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-17T03:40:41.545Z",
-  "syncedAt": "2026-12-17T11:16:37.402Z",
-  "cyclesRun": 15,
-  "gitCommit": "c98c9ef",
+  "lastCycleAt": "2026-12-17T11:59:47.568Z",
+  "syncedAt": "2026-12-17T12:00:40.845Z",
+  "cyclesRun": 16,
+  "gitCommit": "a581128",
   "metrics": {
-    "totalIndexed": 27320,
-    "sourceScanned": 10690,
+    "totalIndexed": 27353,
+    "sourceScanned": 10723,
     "manifestScanned": 10463,
     "metadataOnly": 6167,
-    "quarantined": 519,
-    "discovered24x7": 688,
-    "crawlerUpgrades": 5305,
-    "unreachableDetected": 941
+    "quarantined": 535,
+    "discovered24x7": 723,
+    "crawlerUpgrades": 5303,
+    "unreachableDetected": 942
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-paradigm-study-claude-share",
-      "title": "claude-share",
+      "id": "plugin-taoq-ai-wuwei",
+      "title": "wuwei",
       "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 54,
-      "auditedAt": "2026-12-17T03:40:40.803Z"
+      "grade": "B",
+      "score": 83,
+      "lines": 15,
+      "auditedAt": "2026-12-17T11:59:44.539Z"
     },
     {
-      "id": "plugin-pushprove-max-conveyor-belt",
-      "title": "conveyor-belt",
+      "id": "plugin-maxkarasha-ukr-dev-kit",
+      "title": "ukr-dev-kit",
       "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 16,
-      "auditedAt": "2026-12-17T03:40:40.483Z"
+      "grade": "B",
+      "score": 83,
+      "lines": 61,
+      "auditedAt": "2026-12-17T11:59:44.058Z"
     },
     {
-      "id": "plugin-dicka18-mailgate",
-      "title": "mailgate",
+      "id": "plugin-renezander030-capcut-cli",
+      "title": "capcut-cli",
       "kind": "plugin",
-      "grade": "F",
-      "score": 25,
-      "lines": 213,
-      "auditedAt": "2026-12-17T03:40:39.995Z"
+      "grade": "B",
+      "score": 83,
+      "lines": 746,
+      "auditedAt": "2026-12-17T11:59:42.948Z"
     },
     {
-      "id": "plugin-lixiuxiu559-agentforge",
-      "title": "AgentForge",
+      "id": "plugin-alexei-led-cc-thingz",
+      "title": "cc-thingz",
       "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 45,
-      "auditedAt": "2026-12-17T03:40:39.876Z"
+      "grade": "B",
+      "score": 83,
+      "lines": 95,
+      "auditedAt": "2026-12-17T11:59:42.358Z"
     },
     {
-      "id": "plugin-vit129-agent-bridge",
-      "title": "agent-bridge",
+      "id": "plugin-umutkocak-studiowright",
+      "title": "studiowright",
       "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 44,
-      "auditedAt": "2026-12-17T03:40:39.746Z"
+      "grade": "B",
+      "score": 83,
+      "lines": 53,
+      "auditedAt": "2026-12-17T11:59:41.692Z"
     },
     {
-      "id": "plugin-majesticlabs-dev-majestic-abilities",
-      "title": "majestic-abilities",
+      "id": "plugin-zopdev-mcp",
+      "title": "mcp",
       "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 18,
-      "auditedAt": "2026-12-17T03:40:39.243Z"
+      "grade": "B",
+      "score": 83,
+      "lines": 47,
+      "auditedAt": "2026-12-17T11:59:41.287Z"
     },
     {
-      "id": "plugin-papapitufo-atlas",
-      "title": "atlas",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 25,
-      "auditedAt": "2026-12-17T03:40:38.905Z"
+      "id": "skill-brstic-orchestrator",
+      "title": "orchestrator",
+      "kind": "skill",
+      "grade": "B",
+      "score": 78,
+      "lines": 70,
+      "auditedAt": "2026-12-17T11:59:39.941Z"
     },
     {
-      "id": "plugin-joahanmorales-upiixia-agentic-kit",
-      "title": "upiixia-agentic-kit",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 14,
-      "auditedAt": "2026-12-17T03:40:38.054Z"
+      "id": "skill-pliablepixels-gap-trap",
+      "title": "gap-trap",
+      "kind": "skill",
+      "grade": "B",
+      "score": 78,
+      "lines": 9,
+      "auditedAt": "2026-12-17T11:59:39.367Z"
     }
   ]
 }

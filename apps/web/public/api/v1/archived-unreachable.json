@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-17T11:16:37.402Z",
-  "count": 941,
+  "generatedAt": "2026-12-17T12:00:40.845Z",
+  "count": 942,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -5084,6 +5084,17 @@
       "repoUrl": "https://github.com/nicolascolombo/Almanac",
       "category": "AI & Agents",
       "crawledAt": "2026-12-10T11:46:13.542Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-ar-com-muovi-mcp-server",
+      "title": "ar.com.muovi/mcp-server",
+      "kind": "mcp",
+      "owner": "muovi-latam",
+      "repo": "mcp-server",
+      "repoUrl": "https://github.com/muovi-latam/mcp-server",
+      "category": "Security",
+      "crawledAt": "2026-12-17T11:59:54.878Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
