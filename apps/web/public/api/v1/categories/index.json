@@ -1,19 +1,19 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-17T21:35:54.281Z",
-  "total": 27446,
+  "generatedAt": "2026-12-17T22:21:11.400Z",
+  "total": 27445,
   "canonicalTaxonomySize": 16,
   "categories": [
     {
       "name": "General",
       "slug": "general",
-      "count": 10071,
+      "count": 10067,
       "url": "https://skilltrust.pages.dev/api/v1/categories/general.json"
     },
     {
       "name": "AI & Agents",
       "slug": "ai-agents",
-      "count": 3144,
+      "count": 3146,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ai-agents.json"
     },
     {
@@ -25,7 +25,7 @@
     {
       "name": "Developer Tools",
       "slug": "developer-tools",
-      "count": 2071,
+      "count": 2072,
       "url": "https://skilltrust.pages.dev/api/v1/categories/developer-tools.json"
     },
     {
@@ -37,13 +37,13 @@
     {
       "name": "Payments & Commerce",
       "slug": "payments-commerce",
-      "count": 1386,
+      "count": 1387,
       "url": "https://skilltrust.pages.dev/api/v1/categories/payments-commerce.json"
     },
     {
       "name": "Data & Analytics",
       "slug": "data-analytics",
-      "count": 1324,
+      "count": 1323,
       "url": "https://skilltrust.pages.dev/api/v1/categories/data-analytics.json"
     },
     {

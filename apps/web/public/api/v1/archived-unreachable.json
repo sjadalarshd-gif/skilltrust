@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-17T21:35:54.281Z",
-  "count": 940,
+  "generatedAt": "2026-12-17T22:21:11.400Z",
+  "count": 941,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -10067,6 +10067,17 @@
       "repoUrl": "https://github.com/schemacrawler/SchemaCrawler-MCP-Server-Usage",
       "category": "General",
       "crawledAt": "2026-12-15T09:00:51.595Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-tuannvm-mcp-trino",
+      "title": "tuannvm/mcp-trino",
+      "kind": "mcp",
+      "owner": "tuannvm",
+      "repo": "mcp-trino",
+      "repoUrl": "https://github.com/tuannvm/mcp-trino",
+      "category": "General",
+      "crawledAt": "2026-12-17T22:20:30.167Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
