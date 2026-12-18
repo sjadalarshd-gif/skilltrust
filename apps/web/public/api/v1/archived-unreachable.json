@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-18T05:41:50.265Z",
-  "count": 941,
+  "generatedAt": "2026-12-18T08:58:32.300Z",
+  "count": 942,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -3544,6 +3544,17 @@
       "repoUrl": "https://github.com/friofry/music_recognition_api",
       "category": "UI / UX & Media",
       "crawledAt": "2026-12-10T02:05:43.169Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-app-scfcontrolsplatform-mcp-server-scf",
+      "title": "app.scfcontrolsplatform/mcp-server-scf",
+      "kind": "mcp",
+      "owner": "MarkAC007",
+      "repo": "mcp-server-scf",
+      "repoUrl": "https://github.com/MarkAC007/mcp-server-scf",
+      "category": "AI & Agents",
+      "crawledAt": "2026-12-18T08:57:43.157Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
