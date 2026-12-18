@@ -1,11 +1,11 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-18T21:23:44.036Z",
+  "generatedAt": "2026-12-18T22:15:50.549Z",
   "siteUrl": "https://skilltrust.pages.dev",
-  "cyclesTracked": 21,
+  "cyclesTracked": 22,
   "historyStartedAt": "2026-12-15T14:25:32.824Z",
   "summary": {
-    "monitoredArtifacts": 28154,
+    "monitoredArtifacts": 28159,
     "sha256Pinned": 21383,
     "toolsHashPinned": 3,
     "totalEvents": 500,
@@ -21,8 +21,8 @@
   "watchMetrics": {
     "highRiskCapabilities": {
       "shellExec": 2498,
-      "secretAccess": 3654,
-      "networkAccess": 17413,
+      "secretAccess": 3652,
+      "networkAccess": 17411,
       "lethalTrifecta": 2162
     }
   },

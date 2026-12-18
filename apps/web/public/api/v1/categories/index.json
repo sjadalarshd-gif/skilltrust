@@ -1,13 +1,13 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-18T21:23:44.036Z",
+  "generatedAt": "2026-12-18T22:15:50.549Z",
   "total": 27541,
   "canonicalTaxonomySize": 16,
   "categories": [
     {
       "name": "General",
       "slug": "general",
-      "count": 10052,
+      "count": 10054,
       "url": "https://skilltrust.pages.dev/api/v1/categories/general.json"
     },
     {
@@ -25,7 +25,7 @@
     {
       "name": "Developer Tools",
       "slug": "developer-tools",
-      "count": 2075,
+      "count": 2076,
       "url": "https://skilltrust.pages.dev/api/v1/categories/developer-tools.json"
     },
     {
@@ -61,7 +61,7 @@
     {
       "name": "Communication",
       "slug": "communication",
-      "count": 970,
+      "count": 971,
       "url": "https://skilltrust.pages.dev/api/v1/categories/communication.json"
     },
     {
@@ -79,7 +79,7 @@
     {
       "name": "Blockchain & Web3",
       "slug": "blockchain-web3",
-      "count": 288,
+      "count": 284,
       "url": "https://skilltrust.pages.dev/api/v1/categories/blockchain-web3.json"
     },
     {
