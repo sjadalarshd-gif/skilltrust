@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-18T13:08:05.337Z",
-  "count": 942,
+  "generatedAt": "2026-12-18T15:31:52.960Z",
+  "count": 940,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -1839,6 +1839,17 @@
       "repoUrl": "https://github.com/callmybot/domoticz",
       "category": "General",
       "crawledAt": "2026-12-17T06:15:53.727Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-ai-smithery-callmybot-hello-mcp-server",
+      "title": "ai.smithery/callmybot-hello-mcp-server",
+      "kind": "mcp",
+      "owner": "callmybot",
+      "repo": "hello-mcp-server",
+      "repoUrl": "https://github.com/callmybot/hello-mcp-server",
+      "category": "General",
+      "crawledAt": "2026-12-18T15:31:09.109Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
@@ -9946,39 +9957,6 @@
       "repoUrl": "https://github.com/schreyerpeter/crucible",
       "category": "UI / UX & Media",
       "crawledAt": "2026-12-13T03:41:25.375Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-curbslot-curbslot-mcp",
-      "title": "com.curbslot/curbslot-mcp",
-      "kind": "mcp",
-      "owner": "mldsai",
-      "repo": "curbslot",
-      "repoUrl": "https://github.com/mldsai/curbslot",
-      "category": "UI / UX & Media",
-      "crawledAt": "2026-12-13T03:41:25.326Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-curlship-directory",
-      "title": "CurlShip",
-      "kind": "mcp",
-      "owner": "MarcinDudekDev",
-      "repo": "curlship",
-      "repoUrl": "https://github.com/MarcinDudekDev/curlship",
-      "category": "General",
-      "crawledAt": "2026-12-13T03:41:25.494Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-currency-core-currency",
-      "title": "CurrencyCore",
-      "kind": "mcp",
-      "owner": "logn10",
-      "repo": "CurrencyCore",
-      "repoUrl": "https://github.com/logn10/CurrencyCore",
-      "category": "Data & Analytics",
-      "crawledAt": "2026-12-13T03:41:25.563Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {

@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-18T08:57:39.074Z",
-  "syncedAt": "2026-12-18T13:08:05.337Z",
-  "cyclesRun": 19,
-  "gitCommit": "7b4de4f",
+  "lastCycleAt": "2026-12-18T15:31:07.542Z",
+  "syncedAt": "2026-12-18T15:31:52.960Z",
+  "cyclesRun": 20,
+  "gitCommit": "a9ab2aa",
   "metrics": {
-    "totalIndexed": 27466,
-    "sourceScanned": 10803,
-    "manifestScanned": 10501,
-    "metadataOnly": 6162,
-    "quarantined": 617,
-    "discovered24x7": 826,
-    "crawlerUpgrades": 5258,
-    "unreachableDetected": 942
+    "totalIndexed": 27511,
+    "sourceScanned": 10863,
+    "manifestScanned": 10487,
+    "metadataOnly": 6161,
+    "quarantined": 615,
+    "discovered24x7": 858,
+    "crawlerUpgrades": 5273,
+    "unreachableDetected": 940
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-cdeust-ai-architect-mcp-codebase",
-      "title": "ai-architect-mcp-codebase",
+      "id": "plugin-qdhshamiro-wisply",
+      "title": "Wisply",
       "kind": "plugin",
-      "grade": "A",
-      "score": 93,
+      "grade": "B",
+      "score": 85,
       "lines": 23,
-      "auditedAt": "2026-12-18T08:57:37.739Z"
+      "auditedAt": "2026-12-18T15:31:06.819Z"
     },
     {
-      "id": "plugin-zirkelc-agent-journal",
-      "title": "agent-journal",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 29,
-      "auditedAt": "2026-12-18T08:57:36.355Z"
-    },
-    {
-      "id": "plugin-stn1slv-mule-agent-skills",
-      "title": "mule-agent-skills",
+      "id": "plugin-araneadev-argos",
+      "title": "argos",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 81,
-      "auditedAt": "2026-12-18T08:57:35.448Z"
+      "lines": 145,
+      "auditedAt": "2026-12-18T15:31:06.711Z"
     },
     {
-      "id": "skill-tartinerlabs-skills",
+      "id": "plugin-zagrosi-code-nicodeen",
+      "title": "nicodeen",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 16,
+      "auditedAt": "2026-12-18T15:31:06.625Z"
+    },
+    {
+      "id": "plugin-cdeust-ai-architect-mcp-spec",
+      "title": "ai-architect-mcp-spec",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 65,
+      "auditedAt": "2026-12-18T15:31:06.317Z"
+    },
+    {
+      "id": "plugin-jingbiaomei-tokdash",
+      "title": "Tokdash",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 79,
+      "auditedAt": "2026-12-18T15:31:06.154Z"
+    },
+    {
+      "id": "plugin-dbalas-skills",
       "title": "skills",
-      "kind": "skill",
-      "grade": "B",
-      "score": 78,
-      "lines": 39,
-      "auditedAt": "2026-12-18T08:57:33.834Z"
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 14,
+      "auditedAt": "2026-12-18T15:31:05.912Z"
     },
     {
-      "id": "skill-vaibhavarora14-job-application-agent",
-      "title": "job-application-agent",
-      "kind": "skill",
+      "id": "plugin-punt-labs-biff",
+      "title": "biff",
+      "kind": "plugin",
       "grade": "B",
-      "score": 78,
-      "lines": 80,
-      "auditedAt": "2026-12-18T08:57:33.738Z"
+      "score": 83,
+      "lines": 1043,
+      "auditedAt": "2026-12-18T15:31:05.660Z"
     },
     {
-      "id": "skill-jyjyxt-awesome-agent-extensions",
-      "title": "awesome-agent-extensions",
+      "id": "skill-jenny-gecglr-google-flow-video-image-generator",
+      "title": "google-flow-video-image-generator",
       "kind": "skill",
-      "grade": "B",
-      "score": 78,
-      "lines": 18,
-      "auditedAt": "2026-12-18T08:57:33.645Z"
-    },
-    {
-      "id": "skill-justskill-ai-justskill-design",
-      "title": "justskill-design",
-      "kind": "skill",
-      "grade": "B",
-      "score": 78,
-      "lines": 575,
-      "auditedAt": "2026-12-18T08:57:33.441Z"
-    },
-    {
-      "id": "skill-ratava-wesdev-pp-software-skills",
-      "title": "wesdev-pp-software-skills",
-      "kind": "skill",
-      "grade": "B",
-      "score": 78,
-      "lines": 42,
-      "auditedAt": "2026-12-18T08:57:33.324Z"
+      "grade": "A",
+      "score": 93,
+      "lines": 90,
+      "auditedAt": "2026-12-18T15:31:03.659Z"
     }
   ]
 }

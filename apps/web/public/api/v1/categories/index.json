@@ -1,49 +1,49 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-18T13:08:05.337Z",
-  "total": 27466,
+  "generatedAt": "2026-12-18T15:31:52.960Z",
+  "total": 27511,
   "canonicalTaxonomySize": 16,
   "categories": [
     {
       "name": "General",
       "slug": "general",
-      "count": 10055,
+      "count": 10054,
       "url": "https://skilltrust.pages.dev/api/v1/categories/general.json"
     },
     {
       "name": "AI & Agents",
       "slug": "ai-agents",
-      "count": 3174,
+      "count": 3207,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ai-agents.json"
     },
     {
       "name": "Web & Browser",
       "slug": "web-browser",
-      "count": 2614,
+      "count": 2617,
       "url": "https://skilltrust.pages.dev/api/v1/categories/web-browser.json"
     },
     {
       "name": "Developer Tools",
       "slug": "developer-tools",
-      "count": 2073,
+      "count": 2074,
       "url": "https://skilltrust.pages.dev/api/v1/categories/developer-tools.json"
     },
     {
       "name": "UI / UX & Media",
       "slug": "ui-ux-media",
-      "count": 1405,
+      "count": 1404,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ui-ux-media.json"
     },
     {
       "name": "Payments & Commerce",
       "slug": "payments-commerce",
-      "count": 1383,
+      "count": 1385,
       "url": "https://skilltrust.pages.dev/api/v1/categories/payments-commerce.json"
     },
     {
       "name": "Data & Analytics",
       "slug": "data-analytics",
-      "count": 1323,
+      "count": 1325,
       "url": "https://skilltrust.pages.dev/api/v1/categories/data-analytics.json"
     },
     {
@@ -61,13 +61,13 @@
     {
       "name": "Communication",
       "slug": "communication",
-      "count": 969,
+      "count": 968,
       "url": "https://skilltrust.pages.dev/api/v1/categories/communication.json"
     },
     {
       "name": "Cloud & DevOps",
       "slug": "cloud-devops",
-      "count": 887,
+      "count": 892,
       "url": "https://skilltrust.pages.dev/api/v1/categories/cloud-devops.json"
     },
     {
@@ -79,7 +79,7 @@
     {
       "name": "Blockchain & Web3",
       "slug": "blockchain-web3",
-      "count": 287,
+      "count": 289,
       "url": "https://skilltrust.pages.dev/api/v1/categories/blockchain-web3.json"
     },
     {
