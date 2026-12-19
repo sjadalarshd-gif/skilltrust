@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-19T05:31:27.677Z",
-  "count": 961,
+  "generatedAt": "2026-12-19T08:45:29.633Z",
+  "count": 968,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -5670,6 +5670,17 @@
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
+      "id": "mcp-cn-baikal50-xiaobei",
+      "title": "小贝 · 贝加尔湖50径",
+      "kind": "mcp",
+      "owner": "la5617883-boop",
+      "repo": "baikal50-worker",
+      "repoUrl": "https://github.com/la5617883-boop/baikal50-worker",
+      "category": "General",
+      "crawledAt": "2026-12-19T08:44:50.315Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
       "id": "mcp-co-axiom-mcp",
       "title": "co.axiom/mcp",
       "kind": "mcp",
@@ -10320,6 +10331,72 @@
       "repoUrl": "https://github.com/gbatistuta0/appfactory",
       "category": "Developer Tools",
       "crawledAt": "2026-12-19T05:30:52.663Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-playidea-lab-pcq",
+      "title": "playidea-lab/pcq",
+      "kind": "mcp",
+      "owner": "playidea-lab",
+      "repo": "pcq",
+      "repoUrl": "https://github.com/playidea-lab/pcq",
+      "category": "Data & Analytics",
+      "crawledAt": "2026-12-19T08:44:50.720Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-hanshs474-jevx-mcp",
+      "title": "hanshs474/jevx-mcp",
+      "kind": "mcp",
+      "owner": "hanshs474",
+      "repo": "jevx-mcp",
+      "repoUrl": "https://github.com/hanshs474/jevx-mcp",
+      "category": "Data & Analytics",
+      "crawledAt": "2026-12-19T08:44:50.840Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-oov1317-singularis-mcp",
+      "title": "oov1317/singularis-mcp",
+      "kind": "mcp",
+      "owner": "oov1317",
+      "repo": "singularis-mcp",
+      "repoUrl": "https://github.com/oov1317/singularis-mcp",
+      "category": "Data & Analytics",
+      "crawledAt": "2026-12-19T08:44:51.030Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-connectry-io-connectrylab-architect-cert-mcp",
+      "title": "Connectry-io/connectrylab-architect-cert-mcp",
+      "kind": "mcp",
+      "owner": "Connectry-io",
+      "repo": "connectrylab-architect-cert-mcp",
+      "repoUrl": "https://github.com/Connectry-io/connectrylab-architect-cert-mcp",
+      "category": "General",
+      "crawledAt": "2026-12-19T08:44:51.473Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-melbis-melbis-shop",
+      "title": "melbis/melbis-shop",
+      "kind": "mcp",
+      "owner": "melbis",
+      "repo": "melbis-shop",
+      "repoUrl": "https://github.com/melbis/melbis-shop",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T08:44:51.882Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-zovo-one-mcp-price-tracker",
+      "title": "zovo-one/mcp-price-tracker",
+      "kind": "mcp",
+      "owner": "zovo-one",
+      "repo": "mcp-price-tracker",
+      "repoUrl": "https://github.com/zovo-one/mcp-price-tracker",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T08:44:51.616Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {

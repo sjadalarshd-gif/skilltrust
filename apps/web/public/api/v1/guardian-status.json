@@ -4,92 +4,92 @@
   "status": "online",
   "mode": "24/7 Autonomous Discovery + Line-by-Line Source Auditing",
   "cadence": "Every 3 hours (GitHub Actions) + Real-Time On-Demand Web Worker",
-  "lastCycleAt": "2026-12-19T02:51:21.874Z",
-  "syncedAt": "2026-12-19T05:31:27.677Z",
-  "cyclesRun": 22,
-  "gitCommit": "fed154b",
+  "lastCycleAt": "2026-12-19T08:44:49.096Z",
+  "syncedAt": "2026-12-19T08:45:29.633Z",
+  "cyclesRun": 23,
+  "gitCommit": "09b2c73",
   "metrics": {
-    "totalIndexed": 27552,
-    "sourceScanned": 11399,
-    "manifestScanned": 10321,
-    "metadataOnly": 5832,
-    "quarantined": 637,
-    "discovered24x7": 926,
-    "crawlerUpgrades": 5741,
-    "unreachableDetected": 961
+    "totalIndexed": 27569,
+    "sourceScanned": 11673,
+    "manifestScanned": 10324,
+    "metadataOnly": 5572,
+    "quarantined": 658,
+    "discovered24x7": 950,
+    "crawlerUpgrades": 5991,
+    "unreachableDetected": 968
   },
   "recentDiscoveries": [
     {
-      "id": "plugin-frihet-io-frihet-mcp",
-      "title": "frihet-mcp",
+      "id": "plugin-ai-guard-dev-eslint-plugin-ai-guard",
+      "title": "eslint-plugin-ai-guard",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 450,
-      "auditedAt": "2026-12-19T02:51:20.858Z"
+      "lines": 264,
+      "auditedAt": "2026-12-19T08:44:48.550Z"
     },
     {
-      "id": "plugin-tylerjrbuell-wardens",
-      "title": "Wardens",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 42,
-      "auditedAt": "2026-12-19T02:51:20.544Z"
-    },
-    {
-      "id": "plugin-naimkatiman-continuous-improvement",
-      "title": "continuous-improvement",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 128,
-      "auditedAt": "2026-12-19T02:51:20.438Z"
-    },
-    {
-      "id": "plugin-nanafy-memhole",
-      "title": "memhole",
+      "id": "plugin-multiplex-ai-muggle-ai-works",
+      "title": "muggle-ai-works",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 121,
-      "auditedAt": "2026-12-19T02:51:20.361Z"
+      "lines": 246,
+      "auditedAt": "2026-12-19T08:44:48.479Z"
     },
     {
-      "id": "plugin-ouxxyy-ouba-classmate",
-      "title": "ouba-classmate",
+      "id": "plugin-genesisagentinfra-genesis-edd",
+      "title": "genesis-edd",
       "kind": "plugin",
       "grade": "A",
       "score": 93,
-      "lines": 21,
-      "auditedAt": "2026-12-19T02:51:20.191Z"
+      "lines": 31,
+      "auditedAt": "2026-12-19T08:44:48.421Z"
     },
     {
-      "id": "plugin-bayshores-godspeed",
-      "title": "godspeed",
-      "kind": "plugin",
-      "grade": "A",
-      "score": 93,
-      "lines": 39,
-      "auditedAt": "2026-12-19T02:51:19.981Z"
-    },
-    {
-      "id": "plugin-litestar-org-litestar-skills",
-      "title": "litestar-skills",
+      "id": "plugin-blowhorn-ai-blowhorn-mcp",
+      "title": "blowhorn-mcp",
       "kind": "plugin",
       "grade": "B",
       "score": 83,
-      "lines": 283,
-      "auditedAt": "2026-12-19T02:51:19.833Z"
+      "lines": 65,
+      "auditedAt": "2026-12-19T08:44:48.322Z"
     },
     {
-      "id": "skill-taxueseek-plugin-fast-adapt",
-      "title": "plugin-fast-adapt",
+      "id": "plugin-s977043-river-review",
+      "title": "river-review",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 153,
+      "auditedAt": "2026-12-19T08:44:48.253Z"
+    },
+    {
+      "id": "plugin-abhibotsx-seed-protocol-mcp",
+      "title": "seed-protocol-mcp",
+      "kind": "plugin",
+      "grade": "A",
+      "score": 93,
+      "lines": 48,
+      "auditedAt": "2026-12-19T08:44:47.902Z"
+    },
+    {
+      "id": "plugin-irshadio-figmcp",
+      "title": "figmcp",
+      "kind": "plugin",
+      "grade": "B",
+      "score": 83,
+      "lines": 94,
+      "auditedAt": "2026-12-19T08:44:47.456Z"
+    },
+    {
+      "id": "skill-igapyon-igapyon-agent-skills",
+      "title": "igapyon-agent-skills",
       "kind": "skill",
       "grade": "B",
       "score": 78,
-      "lines": 152,
-      "auditedAt": "2026-12-19T02:51:18.763Z"
+      "lines": 13,
+      "auditedAt": "2026-12-19T08:44:44.625Z"
     }
   ]
 }
