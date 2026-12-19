@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-19T02:52:03.994Z",
-  "total": 27556,
+  "generatedAt": "2026-12-19T05:31:27.677Z",
+  "total": 27552,
   "canonicalTaxonomySize": 16,
   "categories": [
     {
@@ -13,7 +13,7 @@
     {
       "name": "AI & Agents",
       "slug": "ai-agents",
-      "count": 3274,
+      "count": 3273,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ai-agents.json"
     },
     {
@@ -25,19 +25,19 @@
     {
       "name": "Developer Tools",
       "slug": "developer-tools",
-      "count": 2074,
+      "count": 2068,
       "url": "https://skilltrust.pages.dev/api/v1/categories/developer-tools.json"
     },
     {
       "name": "UI / UX & Media",
       "slug": "ui-ux-media",
-      "count": 1405,
+      "count": 1406,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ui-ux-media.json"
     },
     {
       "name": "Payments & Commerce",
       "slug": "payments-commerce",
-      "count": 1384,
+      "count": 1383,
       "url": "https://skilltrust.pages.dev/api/v1/categories/payments-commerce.json"
     },
     {
@@ -61,7 +61,7 @@
     {
       "name": "Communication",
       "slug": "communication",
-      "count": 972,
+      "count": 973,
       "url": "https://skilltrust.pages.dev/api/v1/categories/communication.json"
     },
     {
@@ -73,13 +73,13 @@
     {
       "name": "Security",
       "slug": "security",
-      "count": 595,
+      "count": 598,
       "url": "https://skilltrust.pages.dev/api/v1/categories/security.json"
     },
     {
       "name": "Blockchain & Web3",
       "slug": "blockchain-web3",
-      "count": 273,
+      "count": 272,
       "url": "https://skilltrust.pages.dev/api/v1/categories/blockchain-web3.json"
     },
     {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-19T02:52:03.994Z",
-  "count": 957,
+  "generatedAt": "2026-12-19T05:31:27.677Z",
+  "count": 961,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -10125,17 +10125,6 @@
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
-      "id": "mcp-com-crontoenglish-cron-translator",
-      "title": "Cron Translator",
-      "kind": "mcp",
-      "owner": "bwalvoord",
-      "repo": "gumball",
-      "repoUrl": "https://github.com/bwalvoord/gumball",
-      "category": "General",
-      "crawledAt": "2026-12-13T03:41:25.298Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
       "id": "mcp-402signalhq-402signal",
       "title": "402signalhq/402signal",
       "kind": "mcp",
@@ -10276,6 +10265,61 @@
       "repoUrl": "https://github.com/icohangar-ops/codesentinel",
       "category": "Developer Tools",
       "crawledAt": "2026-12-19T02:51:25.677Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-jaggernaut007-nexus-mcp",
+      "title": "jaggernaut007/Nexus-MCP",
+      "kind": "mcp",
+      "owner": "jaggernaut007",
+      "repo": "Nexus-MCP",
+      "repoUrl": "https://github.com/jaggernaut007/Nexus-MCP",
+      "category": "Developer Tools",
+      "crawledAt": "2026-12-19T05:30:49.393Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-kyisaiah47-compound-mcp",
+      "title": "kyisaiah47/compound-mcp",
+      "kind": "mcp",
+      "owner": "kyisaiah47",
+      "repo": "compound-mcp",
+      "repoUrl": "https://github.com/kyisaiah47/compound-mcp",
+      "category": "Developer Tools",
+      "crawledAt": "2026-12-19T05:30:49.971Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-michael-whitecapdata-ollama-handoff",
+      "title": "Michael-WhiteCapData/ollama-handoff",
+      "kind": "mcp",
+      "owner": "Michael-WhiteCapData",
+      "repo": "ollama-handoff",
+      "repoUrl": "https://github.com/Michael-WhiteCapData/ollama-handoff",
+      "category": "Developer Tools",
+      "crawledAt": "2026-12-19T05:30:50.293Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-saurav61091-mcp-openapi",
+      "title": "saurav61091/mcp-openapi",
+      "kind": "mcp",
+      "owner": "saurav61091",
+      "repo": "mcp-openapi",
+      "repoUrl": "https://github.com/saurav61091/mcp-openapi",
+      "category": "Developer Tools",
+      "crawledAt": "2026-12-19T05:30:51.572Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-gbatistuta0-appfactory",
+      "title": "gbatistuta0/appfactory",
+      "kind": "mcp",
+      "owner": "gbatistuta0",
+      "repo": "appfactory",
+      "repoUrl": "https://github.com/gbatistuta0/appfactory",
+      "category": "Developer Tools",
+      "crawledAt": "2026-12-19T05:30:52.663Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
