@@ -1,13 +1,13 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-19T10:20:17.284Z",
-  "total": 27570,
+  "generatedAt": "2026-12-19T12:37:20.232Z",
+  "total": 27563,
   "canonicalTaxonomySize": 16,
   "categories": [
     {
       "name": "General",
       "slug": "general",
-      "count": 10046,
+      "count": 10049,
       "url": "https://skilltrust.pages.dev/api/v1/categories/general.json"
     },
     {
@@ -19,7 +19,7 @@
     {
       "name": "Web & Browser",
       "slug": "web-browser",
-      "count": 2620,
+      "count": 2621,
       "url": "https://skilltrust.pages.dev/api/v1/categories/web-browser.json"
     },
     {
@@ -31,13 +31,13 @@
     {
       "name": "UI / UX & Media",
       "slug": "ui-ux-media",
-      "count": 1409,
+      "count": 1410,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ui-ux-media.json"
     },
     {
       "name": "Payments & Commerce",
       "slug": "payments-commerce",
-      "count": 1383,
+      "count": 1376,
       "url": "https://skilltrust.pages.dev/api/v1/categories/payments-commerce.json"
     },
     {
@@ -49,7 +49,7 @@
     {
       "name": "Productivity",
       "slug": "productivity",
-      "count": 1312,
+      "count": 1313,
       "url": "https://skilltrust.pages.dev/api/v1/categories/productivity.json"
     },
     {
@@ -61,19 +61,19 @@
     {
       "name": "Communication",
       "slug": "communication",
-      "count": 974,
+      "count": 972,
       "url": "https://skilltrust.pages.dev/api/v1/categories/communication.json"
     },
     {
       "name": "Cloud & DevOps",
       "slug": "cloud-devops",
-      "count": 891,
+      "count": 890,
       "url": "https://skilltrust.pages.dev/api/v1/categories/cloud-devops.json"
     },
     {
       "name": "Security",
       "slug": "security",
-      "count": 600,
+      "count": 598,
       "url": "https://skilltrust.pages.dev/api/v1/categories/security.json"
     },
     {
@@ -85,7 +85,7 @@
     {
       "name": "Testing & QA",
       "slug": "testing-qa",
-      "count": 171,
+      "count": 170,
       "url": "https://skilltrust.pages.dev/api/v1/categories/testing-qa.json"
     },
     {

@@ -1,8 +1,8 @@
 # SkillTrust — Extended Global AI Skills, MCP Servers & Plugins Security Catalog
 
-Generated: 2026-12-19T10:20:17.284Z
+Generated: 2026-12-19T12:37:20.232Z
 Portal: https://skilltrust.pages.dev/
-Total Indexed: 27,570 (18,778 MCPs · 7,889 Skills · 903 Plugins)
+Total Indexed: 27,563 (18,771 MCPs · 7,889 Skills · 903 Plugins)
 
 ## Security Scoring Methodology (4 Deterministic Pillars · 0–100)
 1. Source Provenance (25 pts): Official org verification, repository ownership, popularity.

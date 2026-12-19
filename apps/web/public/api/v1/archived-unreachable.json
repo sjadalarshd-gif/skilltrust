@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-19T10:20:17.284Z",
-  "count": 967,
+  "generatedAt": "2026-12-19T12:37:20.232Z",
+  "count": 974,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -10386,6 +10386,83 @@
       "repoUrl": "https://github.com/zovo-one/mcp-price-tracker",
       "category": "Payments & Commerce",
       "crawledAt": "2026-12-19T08:44:51.616Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-calera-labs-finsec-mcp",
+      "title": "Calera-Labs/finsec-mcp",
+      "kind": "mcp",
+      "owner": "Calera-Labs",
+      "repo": "finsec-mcp",
+      "repoUrl": "https://github.com/Calera-Labs/finsec-mcp",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T12:36:40.798Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-zydanny-x402-intel-engine",
+      "title": "Zydanny/x402-intel-engine",
+      "kind": "mcp",
+      "owner": "Zydanny",
+      "repo": "x402-intel-engine",
+      "repoUrl": "https://github.com/Zydanny/x402-intel-engine",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T12:36:40.678Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-genesiscode2026-velqiris-alexa-market-truth",
+      "title": "genesiscode2026/velqiris-alexa-market-truth",
+      "kind": "mcp",
+      "owner": "genesiscode2026",
+      "repo": "velqiris-alexa-market-truth",
+      "repoUrl": "https://github.com/genesiscode2026/velqiris-alexa-market-truth",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T12:36:40.828Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-bolivian-peru-baozi-mcp",
+      "title": "bolivian-peru/baozi-mcp",
+      "kind": "mcp",
+      "owner": "bolivian-peru",
+      "repo": "baozi-mcp",
+      "repoUrl": "https://github.com/bolivian-peru/baozi-mcp",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T12:36:41.390Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-cloudquant-backtrader-mcp",
+      "title": "cloudQuant/backtrader-mcp",
+      "kind": "mcp",
+      "owner": "cloudQuant",
+      "repo": "backtrader-mcp",
+      "repoUrl": "https://github.com/cloudQuant/backtrader-mcp",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T12:36:41.402Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-cubiczan-chp-mcp",
+      "title": "Cubiczan/chp-mcp",
+      "kind": "mcp",
+      "owner": "Cubiczan",
+      "repo": "chp-mcp",
+      "repoUrl": "https://github.com/Cubiczan/chp-mcp",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T12:36:41.967Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-emblemcompany-agent-skills",
+      "title": "EmblemCompany/Agent-skills",
+      "kind": "mcp",
+      "owner": "EmblemCompany",
+      "repo": "Agent-skills",
+      "repoUrl": "https://github.com/EmblemCompany/Agent-skills",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T12:36:42.238Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
