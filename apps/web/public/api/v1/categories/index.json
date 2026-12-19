@@ -1,25 +1,25 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-19T12:37:20.232Z",
-  "total": 27563,
+  "generatedAt": "2026-12-19T14:47:53.528Z",
+  "total": 27587,
   "canonicalTaxonomySize": 16,
   "categories": [
     {
       "name": "General",
       "slug": "general",
-      "count": 10049,
+      "count": 10051,
       "url": "https://skilltrust.pages.dev/api/v1/categories/general.json"
     },
     {
       "name": "AI & Agents",
       "slug": "ai-agents",
-      "count": 3294,
+      "count": 3325,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ai-agents.json"
     },
     {
       "name": "Web & Browser",
       "slug": "web-browser",
-      "count": 2621,
+      "count": 2624,
       "url": "https://skilltrust.pages.dev/api/v1/categories/web-browser.json"
     },
     {
@@ -31,43 +31,43 @@
     {
       "name": "UI / UX & Media",
       "slug": "ui-ux-media",
-      "count": 1410,
+      "count": 1408,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ui-ux-media.json"
     },
     {
       "name": "Payments & Commerce",
       "slug": "payments-commerce",
-      "count": 1376,
+      "count": 1368,
       "url": "https://skilltrust.pages.dev/api/v1/categories/payments-commerce.json"
     },
     {
       "name": "Data & Analytics",
       "slug": "data-analytics",
-      "count": 1313,
+      "count": 1315,
       "url": "https://skilltrust.pages.dev/api/v1/categories/data-analytics.json"
     },
     {
       "name": "Productivity",
       "slug": "productivity",
-      "count": 1313,
+      "count": 1312,
       "url": "https://skilltrust.pages.dev/api/v1/categories/productivity.json"
     },
     {
       "name": "Documents",
       "slug": "documents",
-      "count": 1014,
+      "count": 1013,
       "url": "https://skilltrust.pages.dev/api/v1/categories/documents.json"
     },
     {
       "name": "Communication",
       "slug": "communication",
-      "count": 972,
+      "count": 971,
       "url": "https://skilltrust.pages.dev/api/v1/categories/communication.json"
     },
     {
       "name": "Cloud & DevOps",
       "slug": "cloud-devops",
-      "count": 890,
+      "count": 889,
       "url": "https://skilltrust.pages.dev/api/v1/categories/cloud-devops.json"
     },
     {

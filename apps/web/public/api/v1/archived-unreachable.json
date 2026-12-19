@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-19T12:37:20.232Z",
-  "count": 974,
+  "generatedAt": "2026-12-19T14:47:53.528Z",
+  "count": 979,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -2855,12 +2855,12 @@
     },
     {
       "id": "mcp-ai-veida-veida-mcp",
-      "title": "ai.veida/veida-mcp",
+      "title": "Veida AI",
       "kind": "mcp",
-      "owner": "hanshs474",
-      "repo": "veida-mcp",
-      "repoUrl": "https://github.com/hanshs474/veida-mcp",
-      "category": "Developer Tools",
+      "owner": "Kirandai",
+      "repo": "veida-mcp-bridge",
+      "repoUrl": "https://github.com/Kirandai/veida-mcp-bridge",
+      "category": "Web & Browser",
       "crawledAt": "2026-12-09T08:57:18.094Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
@@ -9733,8 +9733,8 @@
       "title": "CiteMaterial",
       "kind": "mcp",
       "owner": "polo94131-coder",
-      "repo": "rawsignal",
-      "repoUrl": "https://github.com/polo94131-coder/rawsignal",
+      "repo": "citematerial-mcp",
+      "repoUrl": "https://github.com/polo94131-coder/citematerial-mcp",
       "category": "General",
       "crawledAt": "2026-12-13T20:30:11.962Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
@@ -10463,6 +10463,61 @@
       "repoUrl": "https://github.com/EmblemCompany/Agent-skills",
       "category": "Payments & Commerce",
       "crawledAt": "2026-12-19T12:36:42.238Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-kindrat86-agentmail",
+      "title": "kindrat86/agentmail",
+      "kind": "mcp",
+      "owner": "kindrat86",
+      "repo": "agentmail",
+      "repoUrl": "https://github.com/kindrat86/agentmail",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T14:47:09.730Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-kindrat86-mcp-deal-flow-signal",
+      "title": "kindrat86/mcp-deal-flow-signal",
+      "kind": "mcp",
+      "owner": "kindrat86",
+      "repo": "mcp-deal-flow-signal",
+      "repoUrl": "https://github.com/kindrat86/mcp-deal-flow-signal",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T14:47:09.853Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-sailorpepe-undesirables-mcp-server",
+      "title": "sailorpepe/undesirables-mcp-server",
+      "kind": "mcp",
+      "owner": "sailorpepe",
+      "repo": "undesirables-mcp-server",
+      "repoUrl": "https://github.com/sailorpepe/undesirables-mcp-server",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T14:47:11.900Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-theluckystrike-mcp-statement-of-account",
+      "title": "theluckystrike/mcp-statement-of-account",
+      "kind": "mcp",
+      "owner": "theluckystrike",
+      "repo": "mcp-statement-of-account",
+      "repoUrl": "https://github.com/theluckystrike/mcp-statement-of-account",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T14:47:11.782Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-tunedforai-x402-mcp",
+      "title": "tunedforai/x402-mcp",
+      "kind": "mcp",
+      "owner": "tunedforai",
+      "repo": "x402-mcp",
+      "repoUrl": "https://github.com/tunedforai/x402-mcp",
+      "category": "Payments & Commerce",
+      "crawledAt": "2026-12-19T14:47:12.522Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
