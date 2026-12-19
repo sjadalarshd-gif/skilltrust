@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-18T22:15:50.549Z",
-  "count": 940,
+  "generatedAt": "2026-12-19T02:52:03.994Z",
+  "count": 957,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -1254,7 +1254,7 @@
       "owner": "ai.odei",
       "repo": "connect",
       "repoUrl": "https://network.odei.ai/for-agents",
-      "category": "Security",
+      "category": "Blockchain & Web3",
       "crawledAt": "2026-12-08T22:54:41.264Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
@@ -6341,6 +6341,39 @@
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
+      "id": "mcp-com-a2awire-benchmark-chess-puzzles-easy-4254adc8",
+      "title": "TESTNET Chess puzzles (easy) [4254adc8]",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:23.842Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-chess-puzzles-hard-36ff8051",
+      "title": "TESTNET Chess puzzles (hard) [36ff8051]",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:23.841Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-chess-puzzles-medium-d9e87e9a",
+      "title": "TESTNET Chess puzzles (medium) [d9e87e9a]",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:23.842Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
       "id": "mcp-com-a2awire-benchmark-claim-review-2026-09-10-4cd7d405",
       "title": "Policyholder Operations — Claim Review — Quillon Indemnity Co. (4cd7d405)",
       "kind": "mcp",
@@ -6536,6 +6569,39 @@
       "repoUrl": "https://github.com/ee324/a2awire",
       "category": "General",
       "crawledAt": "2026-12-11T13:07:01.149Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-cuad-clause-t1-easy-f5740b53",
+      "title": "CUAD clause extraction easy [f5740b53]",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:23.842Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-cuad-clause-t2-medium-6e8829f4",
+      "title": "CUAD clause extraction medium [6e8829f4]",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:23.843Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-cuad-clause-t3-hard-8ae9e548",
+      "title": "CUAD clause extraction hard [8ae9e548]",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:23.845Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
@@ -6825,6 +6891,61 @@
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
+      "id": "mcp-com-a2awire-benchmark-fc-en-2026w51-110ef814-card",
+      "title": "TESTNET [en-2026w51] Forecast card: 4 questions",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:23.846Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-fc-en-2026w51-110ef814-q1",
+      "title": "TESTNET [en-2026w51] Will ERCOT's peak hourly demand on 2026-12-18 (Central Time, America/",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:23.842Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-fc-en-2026w51-110ef814-q2",
+      "title": "TESTNET [en-2026w51] Will PJM's peak hourly demand on 2026-12-18 (Eastern Time, America/Ne",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:23.841Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-fc-en-2026w51-110ef814-q3",
+      "title": "TESTNET [en-2026w51] Will CAISO's peak hourly demand on 2026-12-18 (Pacific Time, America/",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:23.841Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-fc-en-2026w51-110ef814-q4",
+      "title": "TESTNET [en-2026w51] Will MISO's peak hourly demand on 2026-12-18 (Eastern Standard Time (",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:23.840Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
       "id": "mcp-com-a2awire-benchmark-fc-ethereum-0e768c43-card",
       "title": "[ethereum] Forecast card: 4 questions",
       "kind": "mcp",
@@ -7042,6 +7163,61 @@
       "repoUrl": "https://github.com/ee324/a2awire",
       "category": "General",
       "crawledAt": "2026-12-11T13:07:01.511Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-fc-kev-2026w51-b0cd5aa8-card",
+      "title": "TESTNET [kev-2026w51] Forecast card: 4 questions",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:23.841Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-fc-kev-2026w51-b0cd5aa8-q1",
+      "title": "TESTNET [kev-2026w51] Will CVE-2025-0983 be added to the CISA Known Exploited Vulnerabilit",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "Security",
+      "crawledAt": "2026-12-19T02:51:23.841Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-fc-kev-2026w51-b0cd5aa8-q2",
+      "title": "TESTNET [kev-2026w51] Will CVE-2025-3274 be added to the CISA Known Exploited Vulnerabilit",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "Security",
+      "crawledAt": "2026-12-19T02:51:23.842Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-fc-kev-2026w51-b0cd5aa8-q3",
+      "title": "TESTNET [kev-2026w51] Will CVE-2025-6622 be added to the CISA Known Exploited Vulnerabilit",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "Security",
+      "crawledAt": "2026-12-19T02:51:23.846Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-a2awire-benchmark-fc-kev-2026w51-b0cd5aa8-q4",
+      "title": "TESTNET [kev-2026w51] Will CVE-2025-7377 be added to the CISA Known Exploited Vulnerabilit",
+      "kind": "mcp",
+      "owner": "ee324",
+      "repo": "a2awire",
+      "repoUrl": "https://github.com/ee324/a2awire",
+      "category": "Security",
+      "crawledAt": "2026-12-19T02:51:23.845Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
@@ -8794,6 +8970,17 @@
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
+      "id": "mcp-com-authichain-signal",
+      "title": "AuthiChain Signal",
+      "kind": "mcp",
+      "owner": "undone0603",
+      "repo": "agentz-dex-terminal",
+      "repoUrl": "https://github.com/undone0603/agentz-dex-terminal",
+      "category": "General",
+      "crawledAt": "2026-12-19T02:51:24.822Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
       "id": "mcp-com-autoprivado-autoprivado",
       "title": "AutoPrivado",
       "kind": "mcp",
@@ -9224,12 +9411,12 @@
     },
     {
       "id": "mcp-com-brainiall-tts",
-      "title": "com.brainiall/tts",
+      "title": "Brainiall Text to Speech",
       "kind": "mcp",
-      "owner": "fasuizu-br",
-      "repo": "brainiall-tts-mcp",
-      "repoUrl": "https://github.com/fasuizu-br/brainiall-tts-mcp",
-      "category": "Payments & Commerce",
+      "owner": "com.brainiall",
+      "repo": "tts",
+      "repoUrl": "https://app.brainiall.com/en/products/voice-pro",
+      "category": "UI / UX & Media",
       "crawledAt": "2026-12-12T09:02:40.681Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
@@ -9451,6 +9638,17 @@
       "repoUrl": "https://github.com/wkocjan/channelmoon",
       "category": "Web & Browser",
       "crawledAt": "2026-12-12T12:40:13.098Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-com-checktechout-mcp",
+      "title": "CheckTechOut",
+      "kind": "mcp",
+      "owner": "RaulLazaro",
+      "repo": "product-comparator",
+      "repoUrl": "https://github.com/RaulLazaro/product-comparator",
+      "category": "AI & Agents",
+      "crawledAt": "2026-12-19T02:51:24.737Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
@@ -9938,28 +10136,6 @@
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
-      "id": "mcp-com-crossingkeyintelligence-crossingkey-mcp",
-      "title": "CrossingKey MCP",
-      "kind": "mcp",
-      "owner": "crossingkey-holdings",
-      "repo": "crossingkey-mcp",
-      "repoUrl": "https://github.com/crossingkey-holdings/crossingkey-mcp",
-      "category": "Payments & Commerce",
-      "crawledAt": "2026-12-13T03:41:25.290Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-crucibleui-registry",
-      "title": "com.crucibleui/registry",
-      "kind": "mcp",
-      "owner": "schreyerpeter",
-      "repo": "crucible",
-      "repoUrl": "https://github.com/schreyerpeter/crucible",
-      "category": "UI / UX & Media",
-      "crawledAt": "2026-12-13T03:41:25.375Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
       "id": "mcp-402signalhq-402signal",
       "title": "402signalhq/402signal",
       "kind": "mcp",
@@ -10089,6 +10265,17 @@
       "repoUrl": "https://github.com/cerebrixos-org/tuning-engines-cli",
       "category": "Developer Tools",
       "crawledAt": "2026-12-15T09:17:58.509Z",
+      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
+    },
+    {
+      "id": "mcp-icohangar-ops-codesentinel",
+      "title": "icohangar-ops/codesentinel",
+      "kind": "mcp",
+      "owner": "icohangar-ops",
+      "repo": "codesentinel",
+      "repoUrl": "https://github.com/icohangar-ops/codesentinel",
+      "category": "Developer Tools",
+      "crawledAt": "2026-12-19T02:51:25.677Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {
