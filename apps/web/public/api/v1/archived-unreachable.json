@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-19T08:45:29.633Z",
-  "count": 968,
+  "generatedAt": "2026-12-19T10:20:17.284Z",
+  "count": 967,
   "note": "Repositories isolated from the active directory after returning 404/410 or unreachable during rolling source audits.",
   "items": [
     {
@@ -10122,17 +10122,6 @@
       "repoUrl": "https://github.com/craftsw-rjso/craftablewebsite",
       "category": "Documents",
       "crawledAt": "2026-12-13T03:41:25.137Z",
-      "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
-    },
-    {
-      "id": "mcp-com-crimemetric-crime-index",
-      "title": "CrimeMetric",
-      "kind": "mcp",
-      "owner": "vorplabs",
-      "repo": "crimemetric",
-      "repoUrl": "https://github.com/vorplabs/crimemetric",
-      "category": "General",
-      "crawledAt": "2026-12-13T03:41:25.257Z",
       "reason": "Repository unreachable (404/410 or missing default branch) during rolling source audit"
     },
     {

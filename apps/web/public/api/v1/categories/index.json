@@ -1,25 +1,25 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAt": "2026-12-19T08:45:29.633Z",
-  "total": 27569,
+  "generatedAt": "2026-12-19T10:20:17.284Z",
+  "total": 27570,
   "canonicalTaxonomySize": 16,
   "categories": [
     {
       "name": "General",
       "slug": "general",
-      "count": 10044,
+      "count": 10046,
       "url": "https://skilltrust.pages.dev/api/v1/categories/general.json"
     },
     {
       "name": "AI & Agents",
       "slug": "ai-agents",
-      "count": 3295,
+      "count": 3294,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ai-agents.json"
     },
     {
       "name": "Web & Browser",
       "slug": "web-browser",
-      "count": 2621,
+      "count": 2620,
       "url": "https://skilltrust.pages.dev/api/v1/categories/web-browser.json"
     },
     {
@@ -31,25 +31,25 @@
     {
       "name": "UI / UX & Media",
       "slug": "ui-ux-media",
-      "count": 1408,
+      "count": 1409,
       "url": "https://skilltrust.pages.dev/api/v1/categories/ui-ux-media.json"
     },
     {
       "name": "Payments & Commerce",
       "slug": "payments-commerce",
-      "count": 1382,
+      "count": 1383,
       "url": "https://skilltrust.pages.dev/api/v1/categories/payments-commerce.json"
     },
     {
       "name": "Data & Analytics",
       "slug": "data-analytics",
-      "count": 1315,
+      "count": 1313,
       "url": "https://skilltrust.pages.dev/api/v1/categories/data-analytics.json"
     },
     {
       "name": "Productivity",
       "slug": "productivity",
-      "count": 1311,
+      "count": 1312,
       "url": "https://skilltrust.pages.dev/api/v1/categories/productivity.json"
     },
     {
@@ -61,7 +61,7 @@
     {
       "name": "Communication",
       "slug": "communication",
-      "count": 973,
+      "count": 974,
       "url": "https://skilltrust.pages.dev/api/v1/categories/communication.json"
     },
     {
@@ -79,7 +79,7 @@
     {
       "name": "Blockchain & Web3",
       "slug": "blockchain-web3",
-      "count": 270,
+      "count": 268,
       "url": "https://skilltrust.pages.dev/api/v1/categories/blockchain-web3.json"
     },
     {
@@ -97,7 +97,7 @@
     {
       "name": "MENA & Arabic",
       "slug": "mena-arabic",
-      "count": 46,
+      "count": 47,
       "url": "https://skilltrust.pages.dev/api/v1/categories/mena-arabic.json"
     }
   ]
